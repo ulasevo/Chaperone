@@ -1,0 +1,474 @@
+/* Artist room: one identity field, grouped albums, then remaining signals. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: #f2f2f2;
+  font-family: var(--gsi-reading-font, Arial, sans-serif);
+  background: radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--art-primary, #ff4fa3), transparent 72%), transparent 34%),
+              repeating-linear-gradient(90deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 14px),
+              #0d0d0f;
+}
+main {
+  width: min(1180px, calc(100% - 36px));
+  margin: auto;
+  padding: 24px 0 80px;
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+main::before,
+main::after {
+  content: none;
+  background: none;
+  border: none;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  max-width: 100%;
+  padding: 13px 16px;
+  border: 1px solid color-mix(in srgb, var(--art-primary, #ff4fa3), white 20%);
+  border-radius: 12px;
+  background: rgba(13, 13, 15, .85);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1.45;
+  letter-spacing: .14em;
+}
+nav [hidden] {
+  display: none;
+}
+nav a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: color-mix(in srgb, var(--art-primary, #ff4fa3), white 35%);
+  text-decoration: none;
+}
+nav span {
+  color: rgba(255, 255, 255, .35);
+}
+nav strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: rgba(255, 255, 255, .72);
+  font-size: 11px;
+  letter-spacing: .14em;
+}
+
+/* Header & Artist Artwork Hero */
+.artist-heading {
+  padding: clamp(28px, 5vw, 56px) 0 32px;
+}
+.artist-heading > span,
+.artist-heading-copy > span {
+  display: block;
+  color: color-mix(in srgb, var(--art-control, var(--art-primary, #ff4fa3)), #f8f5ef 40%);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: .18em;
+}
+.artist-heading h1 {
+  max-width: 900px;
+  margin: 12px 0 8px;
+  font-size: clamp(48px, 8vw, 108px);
+  line-height: .94;
+  letter-spacing: -.06em;
+  overflow-wrap: anywhere;
+}
+.artist-heading.has-artist-image {
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 56px);
+  align-items: center;
+  padding: clamp(24px, 4vw, 52px) 0 36px;
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.artist-heading.has-artist-image::before,
+.artist-heading.has-artist-image::after {
+  content: none;
+  background: none;
+  border: none;
+}
+.artist-image-header {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.artist-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  aspect-ratio: auto;
+  border: 2px solid color-mix(in srgb, var(--art-primary, #ff4fa3), white 24%);
+  border-radius: 16px;
+  box-shadow: 0 0 34px color-mix(in srgb, var(--art-primary, #ff4fa3), transparent 65%);
+  transition: transform 220ms var(--ease-out, cubic-bezier(.23,1,.32,1)), box-shadow 220ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .artist-image:hover {
+    transform: scale(1.015);
+    box-shadow: 0 0 44px color-mix(in srgb, var(--art-primary, #ff4fa3), transparent 50%);
+  }
+}
+.artist-heading-copy {
+  min-width: 0;
+}
+
+/* Artist note styled like album note for harmonization */
+.artist-note {
+  max-width: 700px;
+  margin: 22px 0 0;
+  padding: 18px 22px;
+  border-inline-start: 3px solid color-mix(in srgb, var(--art-control, var(--art-primary, #ff4fa3)), #f8f5ef 30%);
+  border-radius: 12px;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--art-primary, #ff4fa3), #0d0d12 76%), color-mix(in srgb, var(--art-dark-surface, #17151b), transparent 12%));
+  color: rgba(255, 255, 255, .92);
+  font-size: clamp(15px, 2vw, 18px);
+  line-height: 1.5;
+}
+.artist-note p {
+  margin: 0;
+}
+
+/* Album Stacks (Grouped releases in artist room) */
+.album-stack {
+  margin: 0 0 16px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent, #ff4fa3), white 22%);
+  border-radius: 16px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent, #ff4fa3), transparent 86%), rgba(13, 13, 15, .95));
+}
+.album-stack > header {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent, #ff4fa3), transparent 68%);
+}
+.album-stack > header img {
+  width: 116px;
+  height: 116px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.album-stack-kicker,
+.album-stack > header span {
+  display: block;
+  margin-bottom: 6px;
+  color: color-mix(in srgb, var(--accent, var(--art-control, #ff4fa3)), #f8f5ef 65%);
+  font-size: 9.5px;
+  font-weight: 950;
+  letter-spacing: .18em;
+}
+.album-stack > header h2 {
+  margin: 0;
+  font-size: clamp(28px, 4.5vw, 52px);
+  line-height: .94;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+.album-stack > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  padding: 14px;
+}
+
+/* Album Title Links */
+.album-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+.album-title-link:focus-visible {
+  color: color-mix(in srgb, var(--accent, #ff4fa3), white 28%);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .album-title-link:hover {
+    color: color-mix(in srgb, var(--accent, #ff4fa3), white 28%);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+}
+
+/* Nested Album Entry rows (compact) */
+.album-entry {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 16px;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid color-mix(in srgb, var(--accent, #ff4fa3), white 18%);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, .22);
+  transition: transform 200ms var(--ease-out, cubic-bezier(.23,1,.32,1)), background 200ms ease;
+}
+.album-entry-mark {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent, #ff4fa3), white 34%);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent, #ff4fa3), transparent 45%);
+}
+.album-entry-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.album-entry h3 {
+  min-width: 0;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.album-entry-arc {
+  font-size: 10.5px;
+  font-weight: 850;
+  letter-spacing: .12em;
+  color: color-mix(in srgb, var(--accent, #eee), white 60%);
+  text-shadow: 0 1px 3px rgba(0,0,0,.6);
+}
+.album-entry b,
+.album-entry-chevron {
+  display: block;
+  padding-left: 8px;
+  color: color-mix(in srgb, var(--accent, #ff4fa3), white 34%);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform 200ms var(--ease-out, cubic-bezier(.23,1,.32,1));
+}
+.album-entry:focus-visible .album-entry-chevron {
+  transform: translateX(3px);
+}
+.album-entry:focus-visible {
+  transform: translateX(5px);
+  background: rgba(255, 255, 255, .08);
+}
+@media (hover: hover) and (pointer: fine) {
+  .album-entry:hover .album-entry-chevron {
+    transform: translateX(3px);
+  }
+  .album-entry:hover {
+    transform: translateX(5px);
+    background: rgba(255, 255, 255, .08);
+  }
+}
+.album-entry:active {
+  transform: scale(0.985);
+  transition: transform 80ms ease-out;
+}
+
+/* Individual Artist Signal Cards (Harmonized with album-song in album-room) */
+.artist-signals {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 900px) {
+  .artist-signals {
+    grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+    gap: 14px;
+  }
+}
+.artist-signal {
+  display: grid;
+  grid-template-columns: 88px 1fr auto;
+  align-items: center;
+  gap: 18px;
+  min-height: 96px;
+  padding: 10px 20px 10px 10px;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid color-mix(in srgb, var(--accent, #ff4fa3), white 18%);
+  border-radius: 12px;
+  background: linear-gradient(110deg, color-mix(in srgb, var(--accent, #ff4fa3), transparent 86%), rgba(13, 13, 15, .88));
+  transition: transform 200ms var(--ease-out, cubic-bezier(.23,1,.32,1)), background 200ms ease;
+}
+.artist-signal img {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.artist-signal-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.artist-signal h2 {
+  margin: 0;
+  font-size: clamp(20px, 3vw, 30px);
+  font-weight: 850;
+  line-height: .98;
+  overflow-wrap: anywhere;
+}
+.artist-signal p {
+  margin: 0;
+  color: rgba(255, 255, 255, .55);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.artist-signal-arc {
+  font-size: 10.5px;
+  font-weight: 850;
+  letter-spacing: .12em;
+  color: color-mix(in srgb, var(--accent, #eee), white 60%);
+  text-shadow: 0 1px 3px rgba(0,0,0,.6);
+}
+.artist-signal b {
+  color: color-mix(in srgb, var(--accent, #ff4fa3), white 34%);
+  font-size: 9px;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+.artist-signal:focus-visible {
+  transform: translateX(6px);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--accent, #ff4fa3), transparent 76%), rgba(13, 13, 15, .88));
+}
+@media (hover: hover) and (pointer: fine) {
+  .artist-signal:hover {
+    transform: translateX(6px);
+    background: linear-gradient(110deg, color-mix(in srgb, var(--accent, #ff4fa3), transparent 76%), rgba(13, 13, 15, .88));
+  }
+}
+.artist-signal:active {
+  transform: scale(0.985);
+  transition: transform 80ms ease-out;
+}
+
+@media (max-width: 760px) {
+  main {
+    padding-top: calc(70px + env(safe-area-inset-top, 0px));
+  }
+}
+
+@media (max-width: 700px) {
+  main {
+    width: min(100% - 24px, 580px);
+    padding-top: calc(70px + env(safe-area-inset-top, 0px));
+  }
+  .artist-heading.has-artist-image {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px 0 20px;
+    text-align: center;
+  }
+  .artist-image-header {
+    max-width: 220px;
+    max-height: 220px;
+    margin: 0 auto;
+  }
+  .artist-image {
+    max-height: 200px;
+    max-width: 100%;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--art-primary, #ff4fa3), transparent 60%);
+  }
+  .artist-heading-copy {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .artist-heading-copy > span {
+    font-size: 9.5px;
+    letter-spacing: .16em;
+  }
+  .artist-heading h1 {
+    font-size: clamp(34px, 9vw, 46px);
+    margin: 6px 0 4px;
+    line-height: .94;
+  }
+  .artist-note {
+    margin: 12px auto 0;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    line-height: 1.42;
+    max-width: 480px;
+    text-align: left;
+    border-radius: 10px;
+  }
+  .album-stack > header {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+  .album-stack > header img {
+    width: 76px;
+    height: 76px;
+    border-radius: 8px;
+  }
+  .album-stack > header h2 {
+    font-size: 26px;
+    line-height: 1;
+  }
+  .album-stack > div {
+    grid-template-columns: 1fr;
+  }
+  .artist-signal {
+    grid-template-columns: 60px 1fr;
+    gap: 10px;
+    padding: 8px 12px 8px 8px;
+  }
+  .artist-signal img {
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+  }
+  .artist-signal b {
+    display: none;
+  }
+  .album-entry b {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity, color, background-color, border-color !important;
+    transition-duration: 150ms !important;
+  }
+  .artist-image:hover,
+  .album-entry:hover,
+  .album-entry:focus-visible,
+  .album-entry:active,
+  .album-entry:hover .album-entry-chevron,
+  .album-entry:focus-visible .album-entry-chevron,
+  .artist-signal:hover,
+  .artist-signal:focus-visible,
+  .artist-signal:active {
+    transform: none !important;
+  }
+}

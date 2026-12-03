@@ -1,0 +1,59 @@
+<!-- Artist template: identity field, grouped albums, and remaining signals. -->
+<!DOCTYPE html>
+<html lang="en" data-season="winter" data-season-config="winter"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0d0d0f"><link rel="preload" href="../fonts/SpaceGrotesk-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin><script>
+    (() => {
+        try {
+            const root = document.documentElement;
+            const qs = new URLSearchParams(window.location.search);
+            const safeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+            const param = qs.get("theme");
+            const stored = safeGet("gsi-theme");
+            const choice = param || stored || "dark";
+            root.dataset.gsiTheme = (choice === "light") ? "light" : "dark";
+            const normSeason = (v) => {
+                const c = String(v || "").trim().toLowerCase();
+                return (c === "none" || c === "off" || c === "normal") ? "default" : c;
+            };
+            const inWinterRange = () => {
+                const d = new Date();
+                const md = (d.getMonth() + 1) * 100 + d.getDate();
+                return md >= 1201 || md <= 105;
+            };
+            const qSeason = normSeason(qs.get("season"));
+            const sSeason = normSeason(safeGet("gsi-season-override"));
+            const cSeason = normSeason(root.dataset.seasonConfig);
+            if (qSeason === "auto") {
+                root.dataset.season = inWinterRange() ? "winter" : "default";
+            } else if (qSeason) {
+                root.dataset.season = qSeason;
+            } else if (sSeason && sSeason !== "auto") {
+                root.dataset.season = sSeason;
+            } else if (cSeason && cSeason !== "auto") {
+                root.dataset.season = cSeason;
+            } else {
+                root.dataset.season = inWinterRange() ? "winter" : "default";
+            }
+            if ((qs.get("id") || qs.get("gift") || "").trim()) {
+                root.dataset.giftGate = "pending";
+                const wraps = {
+                    gluhwein: "#240811",
+                    evergreen: "#0b1e16",
+                    "black-ice": "#0a1019",
+                    tinsel: "#1a120a",
+                    "archival-frost": "#ece7df",
+                };
+                const w = String(qs.get("w") || "").trim().toLowerCase();
+                if (wraps[w]) root.style.setProperty("--gift-pending-bg", wraps[w]);
+            }
+        } catch {}
+    })();
+    </script>
+    <script src="../scripts/season-registry.js" defer></script>
+    <script src="../scripts/motion.js?v=5e768202ab" blocking="render"></script><script src="../scripts/theme-mode.js?v=f67544db12" defer></script><link rel="icon" href="../covers/GSI_favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles/gsi-tokens.css?v=d82e318a87"><link rel="stylesheet" href="../styles/art-room.css?v=898cb03faf"><title>Yeah Yeah Yeahs — Chaperone</title><link rel="stylesheet" href="../styles/artist-room.css?v=720068bd7f"><link rel="stylesheet" href="../styles/artist-art.css?v=711ec7d102"><link rel="stylesheet" href="../styles/theme-mode.css?v=60eca49970"></head><body class="art-room artist-room" style="--art-primary:#010000;--art-secondary:#cb0202;--art-field:#010000;--art-field-soft:#4e0101;--art-field-ink:#f8f5ef;--art-edge-top:#000000;--art-edge-right:#010000;--art-edge-bottom:#010101;--art-edge-left:#000000;--art-rim-gradient:radial-gradient(ellipse at 8% 3%, color-mix(in srgb, #000000, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 8%, color-mix(in srgb, #0e0a0e, transparent 62%), transparent 52%),radial-gradient(ellipse at 8% 97%, color-mix(in srgb, #835641, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 8%, color-mix(in srgb, #000000, transparent 62%), transparent 52%),radial-gradient(ellipse at 20% 3%, color-mix(in srgb, #000000, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 20%, color-mix(in srgb, #40364d, transparent 62%), transparent 52%),radial-gradient(ellipse at 20% 97%, color-mix(in srgb, #c7834d, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 20%, color-mix(in srgb, #000000, transparent 62%), transparent 52%),radial-gradient(ellipse at 32% 3%, color-mix(in srgb, #27181c, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 32%, color-mix(in srgb, #411526, transparent 62%), transparent 52%),radial-gradient(ellipse at 32% 97%, color-mix(in srgb, #231010, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 32%, color-mix(in srgb, #000000, transparent 62%), transparent 52%),radial-gradient(ellipse at 44% 3%, color-mix(in srgb, #201106, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 44%, color-mix(in srgb, #240e12, transparent 62%), transparent 52%),radial-gradient(ellipse at 44% 97%, color-mix(in srgb, #723831, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 44%, color-mix(in srgb, #251c20, transparent 62%), transparent 52%),radial-gradient(ellipse at 56% 3%, color-mix(in srgb, #462935, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 56%, color-mix(in srgb, #6a1f34, transparent 62%), transparent 52%),radial-gradient(ellipse at 56% 97%, color-mix(in srgb, #aa2929, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 56%, color-mix(in srgb, #271f1a, transparent 62%), transparent 52%),radial-gradient(ellipse at 68% 3%, color-mix(in srgb, #2a0f15, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 68%, color-mix(in srgb, #700d0f, transparent 62%), transparent 52%),radial-gradient(ellipse at 68% 97%, color-mix(in srgb, #aa6032, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 68%, color-mix(in srgb, #3c0c16, transparent 62%), transparent 52%),radial-gradient(ellipse at 80% 3%, color-mix(in srgb, #855166, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 80%, color-mix(in srgb, #424b15, transparent 62%), transparent 52%),radial-gradient(ellipse at 80% 97%, color-mix(in srgb, #a56634, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 80%, color-mix(in srgb, #543622, transparent 62%), transparent 52%),radial-gradient(ellipse at 92% 3%, color-mix(in srgb, #15121a, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 92%, color-mix(in srgb, #21030f, transparent 62%), transparent 52%),radial-gradient(ellipse at 92% 97%, color-mix(in srgb, #010000, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 92%, color-mix(in srgb, #4e1d28, transparent 62%), transparent 52%);--art-section-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #000000, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #010000, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #010101, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #000000, transparent 62%), transparent 52%);--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #000000, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #010000, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #010101, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #000000, transparent 62%), transparent 52%);--art-surface:#08080b;--art-soft:#626161;--art-ink:#f8f5ef;--art-glow:#480101;--art-light-surface:#8f8f8f;--art-light-surface-2:#e89090;--art-dark-surface:#08070a;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#a4a3a3;--art-control-hover:#808080;--art-control-ink:#1f1420;--art-edge:#484747;--art-focus:#f8f5ef;--art-image:url(&quot;../artist-assets/yeah-yeah-yeahs.jpg&quot;);"><a class="skip-link" href="#main-content">Skip to artist</a><main id="main-content"><nav class="artist-path floating-path" aria-label="Chaperone path"><a id="artist-archive-return" href="../index.html" aria-label="Chaperone home" title="Chaperone"><span class="gsi-home-mark" data-gsi-mark="favicon-slot"><span class="gsi-home-mark-icon" aria-hidden="true"><img src="../covers/GSI_favicon.svg" alt="" width="19" height="19" loading="eager" decoding="async"></span></span></a><span id="artist-context-separator" class="trace-separator" hidden aria-hidden="true">→</span><a id="artist-filter-return" hidden href="../index.html"></a></nav><header class="artist-heading has-artist-image"><figure class="artist-image-header"><img class="artist-image" src="../artist-assets/yeah-yeah-yeahs.jpg" alt="Yeah Yeah Yeahs artist image" width="1000" height="1000" loading="eager" fetchpriority="high" decoding="async"></figure><div class="artist-heading-copy"><span>ARTIST SIGNALS / 01</span><h1 dir="auto">Yeah Yeah Yeahs</h1></div></header><section class="album-stack" style="--accent:#dce32c">
+                <header><img src="../covers/yeah-yeah-yeahs-slave.jpg" alt="Mosquito (Deluxe Edition) cover" loading="lazy" decoding="async" width="600" height="600"><div style="min-width:0"><span class="album-stack-kicker" style="display:block;margin-bottom:6px;font-size:9px;font-weight:950;letter-spacing:.18em">ALBUM</span><h2 dir="auto"><a class="album-title-link" data-context-base-href="../albums/yeah-yeah-yeahs-mosquito-deluxe-edition.html" href="../albums/yeah-yeah-yeahs-mosquito-deluxe-edition.html">Mosquito (Deluxe Edition)</a></h2></div></header>
+                <div><a class="album-entry" data-entry-kind="transmission" data-entry-base-href="../p53/yeah-yeah-yeahs-slave.html" href="../p53/yeah-yeah-yeahs-slave.html?artist=yeah-yeah-yeahs" style="--accent:#dce32c">
+                    <span class="album-entry-mark" aria-hidden="true"></span>
+                    <div class="album-entry-meta"><h3>Slave</h3><small class="album-entry-arc">TRACK 05 OF 15</small></div>
+                    <b class="album-entry-chevron" aria-hidden="true">›</b>
+                </a></div>
+            </section><section class="artist-signals"></section></main><script id="artist-room-data" type="application/json">{"filterKeys":["personal","bassline","ulas","dreamy","bite","pop","distortion","p53"],"filterLabels":{"personal":"Personal","bassline":"Bassline","ulas":"Selection","dreamy":"Dreamy","bite":"Bite","pop":"Pop","distortion":"Distortion","p53":"P53"},"artistSlug":"yeah-yeah-yeahs"}</script><script src="../scripts/gsi-context.js?v=d4220fb163"></script><script src="../scripts/artist-room.js?v=ba85324f2d"></script></body></html>

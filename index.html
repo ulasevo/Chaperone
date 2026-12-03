@@ -1,0 +1,1294 @@
+<!-- Homepage template: Python supplies cards and filter data; scripts add state. -->
+<!DOCTYPE html>
+<html lang="en" data-season="winter" data-season-config="winter">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="dark light">
+    <meta name="description" content="Interactive music archive">
+    <meta name="theme-color" content="#0d0d0f">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Chaperone">
+    <meta property="og:title" content="Chaperone — Interactive music archive">
+    <meta property="og:description" content="Interactive music archive">
+    <link rel="canonical" href="https://ulasevo.github.io/Chaperone/">
+    <meta property="og:url" content="https://ulasevo.github.io/Chaperone/">
+    
+    <meta property="og:image" content="https://ulasevo.github.io/Chaperone/covers/GSI_share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <link rel="icon" href="covers/GSI_favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/SpaceGrotesk-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+    <script>
+    (() => {
+        try {
+            const root = document.documentElement;
+            const qs = new URLSearchParams(window.location.search);
+            const safeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+            const param = qs.get("theme");
+            const stored = safeGet("gsi-theme");
+            const choice = param || stored || "dark";
+            root.dataset.gsiTheme = (choice === "light") ? "light" : "dark";
+            const normSeason = (v) => {
+                const c = String(v || "").trim().toLowerCase();
+                return (c === "none" || c === "off" || c === "normal") ? "default" : c;
+            };
+            const inWinterRange = () => {
+                const d = new Date();
+                const md = (d.getMonth() + 1) * 100 + d.getDate();
+                return md >= 1201 || md <= 105;
+            };
+            const qSeason = normSeason(qs.get("season"));
+            const sSeason = normSeason(safeGet("gsi-season-override"));
+            const cSeason = normSeason(root.dataset.seasonConfig);
+            if (qSeason === "auto") {
+                root.dataset.season = inWinterRange() ? "winter" : "default";
+            } else if (qSeason) {
+                root.dataset.season = qSeason;
+            } else if (sSeason && sSeason !== "auto") {
+                root.dataset.season = sSeason;
+            } else if (cSeason && cSeason !== "auto") {
+                root.dataset.season = cSeason;
+            } else {
+                root.dataset.season = inWinterRange() ? "winter" : "default";
+            }
+            if ((qs.get("id") || qs.get("gift") || "").trim()) {
+                root.dataset.giftGate = "pending";
+                const wraps = {
+                    gluhwein: "#240811",
+                    evergreen: "#0b1e16",
+                    "black-ice": "#0a1019",
+                    tinsel: "#1a120a",
+                    "archival-frost": "#ece7df",
+                };
+                const w = String(qs.get("w") || "").trim().toLowerCase();
+                if (wraps[w]) root.style.setProperty("--gift-pending-bg", wraps[w]);
+            }
+        } catch {}
+    })();
+    </script>
+    <script src="scripts/season-registry.js" defer></script>
+    <script src="scripts/motion.js?v=5e768202ab" blocking="render"></script>
+    <script src="scripts/theme-mode.js?v=f67544db12" defer></script>
+    <link rel="stylesheet" href="styles/gsi-tokens.css?v=d82e318a87">
+    <link rel="stylesheet" href="styles/gsi-home.css?v=7025034f0f">
+    <link rel="stylesheet" href="styles/wnt-bot.css?v=62e82b10f9">
+    <link rel="stylesheet" href="styles/theme-mode.css?v=60eca49970">
+    <link rel="stylesheet" href="styles/winter-edition.css?v=3773e68962">
+    <title>Chaperone — Interactive music archive</title>
+</head>
+<body data-view="wall" data-format="songs">
+    <a class="skip-link" href="#main-content">Skip to archive</a>
+    <div class="signal-transform" aria-hidden="true"></div>
+    <header class="site-hero">
+        <div class="site-masthead">
+            <div class="site-branding">
+                <h1 class="wordmark" aria-label="Chaperone"><span class="wordmark-lead-c">C<svg class="wordmark-winter-hat" viewBox="0 0 44 30" width="34" height="23" fill="none" focusable="false" aria-hidden="true"><path class="wordmark-hat-crown" d="M7 20.5C9.5 9.5 18.5 3.5 28.5 5.2C34 6.1 37.8 9.6 39.2 14.2C35.2 12.2 31.2 12.1 27.6 13.8C24.5 15.2 22.8 18 22.2 20.5Z" /><path class="wordmark-hat-shade" d="M22.2 20.5C23.4 16.5 26.8 13.4 31.8 12.6C34.5 12.2 37.2 12.8 39.2 14.2C36.6 10.6 33.4 8.7 29.2 8.7C23.5 8.7 19.6 13.5 18.4 20.5Z" /><rect class="wordmark-hat-brim" x="4.5" y="18.2" width="22.5" height="6.2" rx="3.1" /><circle class="wordmark-hat-pom" cx="39.2" cy="15.2" r="3.4" /></svg></span><span class="wordmark-rest">haperone</span></h1>
+                <p class="intro">Interactive music archive</p>
+            </div>
+            <div class="header-actions">
+                <a class="recommend-link" href="recommend.html" title="Recommend a song"><span class="recommend-text">Recommend</span><span class="recommend-arrow" aria-hidden="true">↗</span></a>
+                <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to LIT mode">
+                    <span class="theme-toggle__track" aria-hidden="true"><span class="theme-toggle__icon"></span></span>
+                    <span class="theme-toggle__label">DIM</span>
+                </button>
+            </div>
+        </div>
+        
+        <a class="p53-broadcast p53-broadcast--winter" data-base-href="p53/index.html" href="p53/index.html" aria-label="Open Radio P53: current and previous transmissions" style="--signal-accent:#8b9d73;--p53-accent:#8b9d73;--art-primary:#8b9d73;--art-secondary:#3c1b3b;--art-field:#c6c8ac;--art-field-soft:#928681;--art-field-ink:#1f1420;--art-edge-top:#f8edde;--art-edge-right:#f6ecdc;--art-edge-bottom:#f6ecdb;--art-edge-left:#f2e6d3;--art-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #f8edde, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #f6ecdc, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #f6ecdb, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #f2e6d3, transparent 62%), transparent 52%);--art-section-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #f8edde, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #f6ecdc, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #f6ecdb, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #f2e6d3, transparent 62%), transparent 52%);--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #f8edde, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #f6ecdc, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #f6ecdb, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #f2e6d3, transparent 62%), transparent 52%);--art-surface:#262a24;--art-soft:#b7c2a8;--art-ink:#f8f5ef;--art-glow:#6f705f;--art-light-surface:#c3cab8;--art-light-surface-2:#a99ba9;--art-dark-surface:#3c4336;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#d1d8c9;--art-control-hover:#c5ceb9;--art-control-ink:#1f1420;--art-edge:#abb89a;--art-focus:#1f1420;--art-image:url(&quot;covers/P53_cover-runtime.webp&quot;);">
+            <div class="p53-art">
+                <img src="covers/P53_cover-runtime.webp" alt="P53 protein artwork" loading="eager" fetchpriority="high" decoding="async" width="1200" height="1200">
+            </div>
+            <div class="p53-overlay">
+                <div class="p53-ribbon-lead">
+                    <div class="p53-radio">RADIO P53</div>
+                </div>
+                <div class="p53-ribbon-track">
+                    <img class="p53-album" src="covers/matt-maeson-stubborn-as-religion.jpg" alt="A Quiet And Harmless Living cover" loading="lazy" decoding="async" width="600" height="600">
+                    <div class="p53-signal-copy">
+                        <strong>Stubborn As Religion</strong>
+                        <small>Matt Maeson</small>
+                    </div>
+                    <span class="p53-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10"/></svg></span>
+                </div>
+            </div>
+        </a>
+    </header>
+    <main id="main-content">
+    
+    <section class="filter-panel filter-panel--collapsed" id="filter-panel" aria-label="Filter archive">
+        <div class="filter-panel-head">
+            <button class="filter-drawer-toggle" id="filter-drawer-toggle" type="button" aria-expanded="false" aria-controls="filter-drawer-body">
+                <span class="filter-drawer-lead">
+                    <span class="filter-guide-label">FILTER TO BEGIN</span>
+                </span>
+                <span class="filter-drawer-caret" id="filter-drawer-caret" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7.5L10 13L15.5 7.5"/></svg></span>
+            </button>
+            <button class="filter-clear-quick-btn" id="filter-clear-quick-btn" type="button" aria-label="Clear active filter" hidden>×</button>
+        </div>
+        <div class="filter-drawer-body" id="filter-drawer-body" aria-hidden="true" inert>
+            <div class="filter-drawer-inner">
+                <div class="filter-row">
+                    <button class="filter-btn filter-personal" type="button" data-filter="personal" aria-pressed="false" style="--filter-color: #d64b6a;"><span class="filter-name">Personal</span><sup class="filter-pill-count" aria-hidden="true">09</sup></button><button class="filter-btn filter-bassline" type="button" data-filter="bassline" aria-pressed="false" style="--filter-color: #7b5cff;"><span class="filter-name">Bassline</span><sup class="filter-pill-count" aria-hidden="true">06</sup></button><button class="filter-btn filter-ulas" type="button" data-filter="ulas" aria-pressed="false" style="--filter-color: #ff6b35;"><span class="filter-name">Selection</span><sup class="filter-pill-count" aria-hidden="true">02</sup></button><button class="filter-btn filter-dreamy" type="button" data-filter="dreamy" aria-pressed="false" style="--filter-color: #c5c9d6;"><span class="filter-name">Dreamy</span><sup class="filter-pill-count" aria-hidden="true">06</sup></button><button class="filter-btn filter-bite" type="button" data-filter="bite" aria-pressed="false" style="--filter-color: #d8d34a;"><span class="filter-name">Bite</span><sup class="filter-pill-count" aria-hidden="true">02</sup></button><button class="filter-btn filter-pop" type="button" data-filter="pop" aria-pressed="false" style="--filter-color: #49d9ef;"><span class="filter-name">Pop</span><sup class="filter-pill-count" aria-hidden="true">01</sup></button><button class="filter-btn filter-distortion" type="button" data-filter="distortion" aria-pressed="false" style="--filter-color: #665cf0;"><span class="filter-name">Distortion</span><sup class="filter-pill-count" aria-hidden="true">05</sup></button><button class="filter-btn filter-p53" type="button" data-filter="p53" aria-pressed="false" style="--filter-color: #ff4fa3;"><span class="filter-name">P53</span><sup class="filter-pill-count" aria-hidden="true">18</sup></button>
+                </div>
+            </div>
+        </div>
+        <div class="filter-description hidden" id="filter-description-box" hidden aria-hidden="true">
+            <div class="filter-room-label" id="filter-room-label" aria-hidden="true"></div>
+            <div class="filter-decor" id="filter-decor" aria-hidden="true"></div>
+            <div class="filter-copy">
+                <h2 id="filter-title"></h2>
+                <p id="filter-description"></p>
+            </div>
+            <a class="playlist-card hidden" id="playlist-card" href="#" target="_blank" rel="noopener noreferrer" hidden aria-hidden="true">
+                <img id="playlist-cover" alt="Playlist cover" loading="lazy" decoding="async">
+                <div class="playlist-card-copy">
+                    <span class="playlist-card-eyebrow">APPLE MUSIC ↗</span>
+                    <span class="playlist-card-text" id="playlist-cta"></span>
+                </div>
+            </a>
+        </div>
+    </section>
+    <div class="layout-format-controls">
+      <div class="segmented-control format-segmented" role="group" aria-label="Format">
+        <button class="format-option active" data-format-option="songs" type="button" aria-pressed="true">Songs</button>
+        <button class="format-option" data-format-option="albums" type="button" aria-pressed="false">Albums</button>
+      </div>
+      <div class="toolbar-count" id="toolbar-count" aria-live="polite"></div>
+      <div class="segmented-control view-segmented" role="group" aria-label="Layout density">
+        <button class="view-btn" data-view="poster" type="button" aria-pressed="false" aria-label="Poster view (zoomed in)" title="Poster view">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <rect x="2.5" y="1" width="9" height="12" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+            <rect x="4.5" y="9.5" width="5" height="1" rx="0.5" fill="currentColor"/>
+          </svg>
+        </button>
+        <button class="view-btn active" data-view="wall" type="button" aria-pressed="true" aria-label="Wall view (default)" title="Wall view">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="4.5" height="3.5" rx="0.5" fill="currentColor"/>
+            <rect x="1.5" y="5.8" width="3.5" height="0.8" rx="0.4" fill="currentColor"/>
+            <rect x="8" y="1.5" width="4.5" height="3.5" rx="0.5" fill="currentColor"/>
+            <rect x="8" y="5.8" width="3.5" height="0.8" rx="0.4" fill="currentColor"/>
+            <rect x="1.5" y="7.8" width="4.5" height="3.5" rx="0.5" fill="currentColor"/>
+            <rect x="1.5" y="12.1" width="3.5" height="0.8" rx="0.4" fill="currentColor"/>
+            <rect x="8" y="7.8" width="4.5" height="3.5" rx="0.5" fill="currentColor"/>
+            <rect x="8" y="12.1" width="3.5" height="0.8" rx="0.4" fill="currentColor"/>
+          </svg>
+        </button>
+        <button class="view-btn" data-view="gallery" type="button" aria-pressed="false" aria-label="Gallery view (zoomed out)" title="Gallery view">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="3" height="3" rx="0.5" fill="currentColor"/>
+            <rect x="5.5" y="1.5" width="3" height="3" rx="0.5" fill="currentColor"/>
+            <rect x="9.5" y="1.5" width="3" height="3" rx="0.5" fill="currentColor"/>
+            <rect x="1.5" y="5.5" width="3" height="3" rx="0.5" fill="currentColor"/>
+            <rect x="5.5" y="5.5" width="3" height="3" rx="0.5" fill="currentColor"/>
+            <rect x="9.5" y="5.5" width="3" height="3" rx="0.5" fill="currentColor"/>
+            <rect x="1.5" y="9.5" width="3" height="3" rx="0.5" fill="currentColor"/>
+            <rect x="5.5" y="9.5" width="3" height="3" rx="0.5" fill="currentColor"/>
+            <rect x="9.5" y="9.5" width="3" height="3" rx="0.5" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="grid">
+        
+        <a class="card"
+            data-tags="personal"
+            data-artist="Metric"
+            data-album="Live It Out"
+            data-album-href="albums/metric-live-it-out.html"
+            data-track-number="1"
+            data-p53-order="999"
+            aria-label="Empty — Metric"
+            title="Empty — Metric"
+            data-base-href="entries/metric-empty.html"
+            href="entries/metric-empty.html" style="--accent: #ff2f92; --p53-order: 999; --art-primary:#e42c86;--art-secondary:#ea6ba3;--art-field:#68153e;--art-field-soft:#993664;--art-field-ink:#f8f5ef;--art-edge-top:#f8f7f5;--art-edge-right:#040404;--art-edge-bottom:#f8f7f5;--art-edge-left:#f8f7f4;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #f8f7f5, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #040404, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #f8f7f5, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #f8f7f4, transparent 62%), transparent 52%);--art-surface:#3a1128;--art-soft:#ee7cb4;--art-ink:#f8f5ef;--art-glow:#e64290;--art-light-surface:#f3a2ca;--art-light-surface-2:#e8b3cb;--art-dark-surface:#5e183d;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#f5b3d3;--art-control-hover:#f296c3;--art-control-ink:#1f1420;--art-edge:#ec67a8;--art-focus:#1f1420;">
+            <img src="covers/metric-empty.jpg" alt="Live It Out cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Empty</h2>
+                <p dir="auto">Metric</p>
+                <span dir="auto">Live It Out</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="dreamy"
+            data-artist="Beach House"
+            data-album="Bloom"
+            data-album-href="albums/beach-house-bloom.html"
+            data-track-number="8"
+            data-p53-order="999"
+            aria-label="Wishes — Beach House"
+            title="Wishes — Beach House"
+            data-base-href="entries/beach-house-wishes.html"
+            href="entries/beach-house-wishes.html" style="--accent: #010101; --p53-order: 999; --art-primary:#8c8c8c;--art-secondary:#646464;--art-field:#404040;--art-field-soft:#4e4e4e;--art-field-ink:#f8f5ef;--art-edge-top:#020202;--art-edge-right:#010101;--art-edge-bottom:#010101;--art-edge-left:#010101;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #020202, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #010101, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #010101, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #010101, transparent 62%), transparent 52%);--art-surface:#27272a;--art-soft:#b8b8b8;--art-ink:#f8f5ef;--art-glow:#7e7e7e;--art-light-surface:#c6c6c6;--art-light-surface-2:#bbbbbb;--art-dark-surface:#3d3d3f;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#d4d4d4;--art-control-hover:#c6c6c6;--art-control-ink:#1f1420;--art-edge:#acacac;--art-focus:#1f1420;">
+            <img src="covers/beach-house-wishes.jpg" alt="Bloom cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Wishes</h2>
+                <p dir="auto">Beach House</p>
+                <span dir="auto">Bloom</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="personal"
+            data-artist="Matt Maeson"
+            data-album="A Quiet And Harmless Living"
+            data-album-href="albums/matt-maeson-a-quiet-and-harmless-living.html"
+            data-track-number="9"
+            data-p53-order="999"
+            aria-label="Year After Year — Matt Maeson"
+            title="Year After Year — Matt Maeson"
+            data-base-href="entries/matt-maeson-year-after-year.html"
+            href="entries/matt-maeson-year-after-year.html" style="--accent: #028aae; --p53-order: 999; --art-primary:#028aae;--art-secondary:#02010d;--art-field:#40aec2;--art-field-soft:#286c7d;--art-field-ink:#1f1420;--art-edge-top:#02010d;--art-edge-right:#028aae;--art-edge-bottom:#74ccd1;--art-edge-left:#010003;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #02010d, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #028aae, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #74ccd1, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #010003, transparent 62%), transparent 52%);--art-surface:#082631;--art-soft:#62b6cd;--art-ink:#f8f5ef;--art-glow:#025a76;--art-light-surface:#90ccdb;--art-light-surface-2:#908f95;--art-dark-surface:#083c4c;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#a4d5e2;--art-control-hover:#81c5d7;--art-control-ink:#1f1420;--art-edge:#49abc5;--art-focus:#1f1420;">
+            <img src="covers/matt-maeson-stubborn-as-religion.jpg" alt="A Quiet And Harmless Living cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Year After Year</h2>
+                <p dir="auto">Matt Maeson</p>
+                <span dir="auto">A Quiet And Harmless Living</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="dreamy"
+            data-artist="Tame Impala"
+            data-album="Currents"
+            data-album-href="albums/tame-impala-currents.html"
+            data-track-number="1"
+            data-p53-order="999"
+            aria-label="Let It Happen — Tame Impala"
+            title="Let It Happen — Tame Impala"
+            data-base-href="entries/tame-impala-let-it-happen.html"
+            href="entries/tame-impala-let-it-happen.html" style="--accent: #5d4b63; --p53-order: 999; --art-primary:#65526b;--art-secondary:#12130d;--art-field:#65536a;--art-field-soft:#453b47;--art-field-ink:#f8f5ef;--art-edge-top:#12130d;--art-edge-right:#12130d;--art-edge-bottom:#5c4c63;--art-edge-left:#5d4d63;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #12130d, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #12130d, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #5c4c63, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #5d4d63, transparent 62%), transparent 52%);--art-surface:#1e1a22;--art-soft:#a094a3;--art-ink:#f8f5ef;--art-glow:#483c4a;--art-light-surface:#bbb3be;--art-light-surface-2:#979795;--art-dark-surface:#2e2733;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#c8c1ca;--art-control-hover:#b2a9b5;--art-control-ink:#1f1420;--art-edge:#908294;--art-focus:#f8f5ef;">
+            <img src="covers/tame-impala-let-it-happen.jpg" alt="Currents cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Let It Happen</h2>
+                <p dir="auto">Tame Impala</p>
+                <span dir="auto">Currents</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="personal bassline"
+            data-artist="Travis Scott"
+            data-album="ASTROWORLD"
+            data-album-href="albums/travis-scott-astroworld.html"
+            data-track-number="17"
+            data-p53-order="999"
+            aria-label="Coffee Bean — Travis Scott"
+            title="Coffee Bean — Travis Scott"
+            data-base-href="entries/travis-scott-coffee-bean.html"
+            href="entries/travis-scott-coffee-bean.html" style="--accent: #d9a441; --p53-order: 999; --art-primary:#94b4cb;--art-secondary:#836444;--art-field:#8b8881;--art-field-soft:#887a6a;--art-field-ink:#1f1420;--art-edge-top:#7ca3c4;--art-edge-right:#abbdcc;--art-edge-bottom:#b49a74;--art-edge-left:#a4bacb;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #7ca3c4, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #abbdcc, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #b49a74, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #a4bacb, transparent 62%), transparent 52%);--art-surface:#282f38;--art-soft:#bdd1df;--art-ink:#f8f5ef;--art-glow:#8e989c;--art-light-surface:#bcc9d2;--art-light-surface-2:#c8bbad;--art-dark-surface:#404c57;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#cbd7de;--art-control-hover:#becdd8;--art-control-ink:#1f1420;--art-edge:#b2c9da;--art-focus:#1f1420;">
+            <img src="covers/travis-scott-coffee-bean.jpg" alt="ASTROWORLD cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Coffee Bean</h2>
+                <p dir="auto">Travis Scott</p>
+                <span dir="auto">ASTROWORLD</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="personal"
+            data-artist="Metric"
+            data-album="Old World Underground, Where Are You Now?"
+            data-album-href="albums/metric-old-world-underground-where-are-you-now.html"
+            data-track-number="4"
+            data-p53-order="999"
+            aria-label="Combat Baby — Metric"
+            title="Combat Baby — Metric"
+            data-base-href="entries/metric-combat-baby.html"
+            href="entries/metric-combat-baby.html" style="--accent: #eaff26; --p53-order: 999; --art-primary:#eaff26;--art-secondary:#010203;--art-field:#6d7715;--art-field-soft:#444b0e;--art-field-ink:#f8f5ef;--art-edge-top:#55a1c5;--art-edge-right:#ffffff;--art-edge-bottom:#060807;--art-edge-left:#eaff26;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #55a1c5, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #ffffff, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #060807, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #eaff26, transparent 62%), transparent 52%);--art-surface:#3b4013;--art-soft:#f2ff78;--art-ink:#f8f5ef;--art-glow:#98a61a;--art-light-surface:#cad183;--art-light-surface-2:#8f9090;--art-dark-surface:#606818;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#d7de9a;--art-control-hover:#ced77c;--art-control-ink:#1f1420;--art-edge:#f0ff63;--art-focus:#1f1420;">
+            <img src="covers/metric-combat-baby.jpg" alt="Old World Underground, Where Are You Now? cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Combat Baby</h2>
+                <p dir="auto">Metric</p>
+                <span dir="auto">Old World Underground, Where Are You Now?</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="personal p53"
+            data-artist="Metric"
+            data-album="Live It Out"
+            data-album-href="albums/metric-live-it-out.html"
+            data-track-number="4"
+            data-p53-order="7"
+            aria-label="Too Little Too Late — Metric"
+            title="Too Little Too Late — Metric"
+            data-base-href="entries/metric-too-little-too-late.html"
+            href="entries/metric-too-little-too-late.html" style="--accent: #ff2f92; --p53-order: 7; --art-primary:#e42c86;--art-secondary:#ea6ba3;--art-field:#68153e;--art-field-soft:#993664;--art-field-ink:#f8f5ef;--art-edge-top:#f8f7f5;--art-edge-right:#040404;--art-edge-bottom:#f8f7f5;--art-edge-left:#f8f7f4;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #f8f7f5, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #040404, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #f8f7f5, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #f8f7f4, transparent 62%), transparent 52%);--art-surface:#3a1128;--art-soft:#ee7cb4;--art-ink:#f8f5ef;--art-glow:#e64290;--art-light-surface:#f3a2ca;--art-light-surface-2:#e8b3cb;--art-dark-surface:#5e183d;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#f5b3d3;--art-control-hover:#f296c3;--art-control-ink:#1f1420;--art-edge:#ec67a8;--art-focus:#1f1420;">
+            <img src="covers/metric-empty.jpg" alt="Live It Out cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Too Little Too Late</h2>
+                <p dir="auto">Metric</p>
+                <span dir="auto">Live It Out</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="personal"
+            data-artist="Metric"
+            data-album="Live It Out"
+            data-album-href="albums/metric-live-it-out.html"
+            data-track-number="5"
+            data-p53-order="999"
+            aria-label="Poster of a Girl — Metric"
+            title="Poster of a Girl — Metric"
+            data-base-href="entries/metric-poster-of-a-girl.html"
+            href="entries/metric-poster-of-a-girl.html" style="--accent: #ff2f92; --p53-order: 999; --art-primary:#e42c86;--art-secondary:#ea6ba3;--art-field:#68153e;--art-field-soft:#993664;--art-field-ink:#f8f5ef;--art-edge-top:#f8f7f5;--art-edge-right:#040404;--art-edge-bottom:#f8f7f5;--art-edge-left:#f8f7f4;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #f8f7f5, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #040404, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #f8f7f5, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #f8f7f4, transparent 62%), transparent 52%);--art-surface:#3a1128;--art-soft:#ee7cb4;--art-ink:#f8f5ef;--art-glow:#e64290;--art-light-surface:#f3a2ca;--art-light-surface-2:#e8b3cb;--art-dark-surface:#5e183d;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#f5b3d3;--art-control-hover:#f296c3;--art-control-ink:#1f1420;--art-edge:#ec67a8;--art-focus:#1f1420;">
+            <img src="covers/metric-empty.jpg" alt="Live It Out cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Poster of a Girl</h2>
+                <p dir="auto">Metric</p>
+                <span dir="auto">Live It Out</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="personal ulas"
+            data-artist="K.Flay"
+            data-album="Life as a Dog"
+            data-album-href="albums/k-flay-life-as-a-dog.html"
+            data-track-number="1"
+            data-p53-order="999"
+            aria-label="Time For You — K.Flay"
+            title="Time For You — K.Flay"
+            data-base-href="entries/k-flay-time-for-you.html"
+            href="entries/k-flay-time-for-you.html" style="--accent: #f38b65; --p53-order: 999; --art-primary:#f38b65;--art-secondary:#85c2c4;--art-field:#ef8863;--art-field-soft:#c79e88;--art-field-ink:#1f1420;--art-edge-top:#f38d66;--art-edge-right:#f28a64;--art-edge-bottom:#ec8662;--art-edge-left:#f28c66;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #f38d66, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #f28a64, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #ec8662, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #f28c66, transparent 62%), transparent 52%);--art-surface:#3d2621;--art-soft:#f8b7a0;--art-ink:#f8f5ef;--art-glow:#cd9e86;--art-light-surface:#e5bbac;--art-light-surface-2:#b5cdce;--art-dark-surface:#643c30;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#efcbbe;--art-control-hover:#efbdab;--art-control-ink:#1f1420;--art-edge:#f6ab90;--art-focus:#1f1420;">
+            <img src="covers/k-flay-time-for-you.jpg" alt="Life as a Dog cover" loading="lazy" decoding="async" width="1200" height="1200">
+            <div class="info">
+                <h2 dir="auto">Time For You</h2>
+                <p dir="auto">K.Flay</p>
+                <span dir="auto">Life as a Dog</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="bassline"
+            data-artist="Kendrick Lamar"
+            data-album="GNX"
+            data-album-href="albums/kendrick-lamar-gnx.html"
+            data-track-number="7"
+            data-p53-order="999"
+            aria-label="TV Off — Kendrick Lamar"
+            title="TV Off — Kendrick Lamar"
+            data-base-href="entries/kendrick-lamar-tv-off.html"
+            href="entries/kendrick-lamar-tv-off.html" style="--accent: #c7c7c7; --p53-order: 999; --art-primary:#e4e4e3;--art-secondary:#0c0d12;--art-field:#6d6e70;--art-field-soft:#48494c;--art-field-ink:#f8f5ef;--art-edge-top:#dbdada;--art-edge-right:#e4e4e2;--art-edge-bottom:#090a0e;--art-edge-left:#bcbcbc;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #dbdada, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #e4e4e2, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #090a0e, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #bcbcbc, transparent 62%), transparent 52%);--art-surface:#3a3a3d;--art-soft:#eeeeee;--art-ink:#f8f5ef;--art-glow:#98999a;--art-light-surface:#c6c6c6;--art-light-surface-2:#949597;--art-dark-surface:#5e5e60;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#d4d4d4;--art-control-hover:#cacac9;--art-control-ink:#1f1420;--art-edge:#ececeb;--art-focus:#1f1420;">
+            <img src="covers/kendrick-lamar-tv-off.jpg" alt="GNX cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">TV Off</h2>
+                <p dir="auto">Kendrick Lamar</p>
+                <span dir="auto">GNX</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="bassline"
+            data-artist="Travis Scott"
+            data-album="Birds In The Trap Sing McKnight"
+            data-album-href="albums/travis-scott-birds-in-the-trap-sing-mcknight.html"
+            data-track-number="4"
+            data-p53-order="999"
+            aria-label="Through the Late Night — Travis Scott"
+            title="Through the Late Night — Travis Scott"
+            data-base-href="entries/travis-scott-through-the-late-night.html"
+            href="entries/travis-scott-through-the-late-night.html" style="--accent: #bc7e79; --p53-order: 999; --art-primary:#000001;--art-secondary:#bd756c;--art-field:#000001;--art-field-soft:#482c2a;--art-field-ink:#f8f5ef;--art-edge-top:#141511;--art-edge-right:#bc7e79;--art-edge-bottom:#000001;--art-edge-left:#000000;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #141511, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #bc7e79, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #000001, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #000000, transparent 62%), transparent 52%);--art-surface:#08080b;--art-soft:#616162;--art-ink:#f8f5ef;--art-glow:#422926;--art-light-surface:#8f8f8f;--art-light-surface-2:#dcbdb9;--art-dark-surface:#07070a;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#a3a3a4;--art-control-hover:#808080;--art-control-ink:#1f1420;--art-edge:#474748;--art-focus:#f8f5ef;">
+            <img src="covers/travis-scott-through-the-late-night.jpg" alt="Birds In The Trap Sing McKnight cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Through the Late Night</h2>
+                <p dir="auto">Travis Scott</p>
+                <span dir="auto">Birds In The Trap Sing McKnight</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="bassline"
+            data-artist="James Blake"
+            data-album="Assume Form (Deluxe)"
+            data-album-href="albums/james-blake-assume-form-deluxe.html"
+            data-track-number="5"
+            data-p53-order="999"
+            aria-label="Barefoot in the Park (feat. ROSALÍA) — James Blake"
+            title="Barefoot in the Park (feat. ROSALÍA) — James Blake"
+            data-base-href="entries/james-blake-barefoot-in-the-park-feat-rosal-a.html"
+            href="entries/james-blake-barefoot-in-the-park-feat-rosal-a.html" style="--accent: #bc927d; --p53-order: 999; --art-primary:#19131f;--art-secondary:#59555e;--art-field:#19131f;--art-field-soft:#312c37;--art-field-ink:#f8f5ef;--art-edge-top:#212325;--art-edge-right:#1b1521;--art-edge-bottom:#1a1520;--art-edge-left:#18131e;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #212325, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #1b1521, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #1a1520, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #18131e, transparent 62%), transparent 52%);--art-surface:#0d0c12;--art-soft:#706d74;--art-ink:#f8f5ef;--art-glow:#2f2a35;--art-light-surface:#9a979c;--art-light-surface-2:#b6b4b8;--art-dark-surface:#110f16;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#acaaae;--art-control-hover:#8c898f;--art-control-ink:#1f1420;--art-edge:#59555e;--art-focus:#f8f5ef;">
+            <img src="covers/james-blake-barefoot-in-the-park-feat-rosal-a.jpg" alt="Assume Form (Deluxe) cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Barefoot in the Park (feat. ROSALÍA)</h2>
+                <p dir="auto">James Blake</p>
+                <span dir="auto">Assume Form (Deluxe)</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="bassline"
+            data-artist="Tyler, The Creator"
+            data-album="Flower Boy"
+            data-album-href="albums/tyler-the-creator-flower-boy.html"
+            data-track-number="14"
+            data-p53-order="999"
+            aria-label="November — Tyler, The Creator"
+            title="November — Tyler, The Creator"
+            data-base-href="entries/tyler-the-creator-november.html"
+            href="entries/tyler-the-creator-november.html" style="--accent: #feab25; --p53-order: 999; --art-primary:#feab25;--art-secondary:#444323;--art-field:#825818;--art-field-soft:#6a501c;--art-field-ink:#f8f5ef;--art-edge-top:#feb32b;--art-edge-right:#fea423;--art-edge-bottom:#1c140d;--art-edge-left:#434323;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #feb32b, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #fea423, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #1c140d, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #434323, transparent 62%), transparent 52%);--art-surface:#402d13;--art-soft:#fecb78;--art-ink:#f8f5ef;--art-glow:#bd8724;--art-light-surface:#e3c28e;--art-light-surface-2:#adac9e;--art-dark-surface:#684818;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#edd1a4;--art-control-hover:#ecc587;--art-control-ink:#1f1420;--art-edge:#fec362;--art-focus:#1f1420;">
+            <img src="covers/tyler-the-creator-november.jpg" alt="Flower Boy cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">November</h2>
+                <p dir="auto">Tyler, The Creator</p>
+                <span dir="auto">Flower Boy</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="bassline"
+            data-artist="Kanye West"
+            data-album="Graduation"
+            data-album-href="albums/kanye-west-graduation.html"
+            data-track-number="2"
+            data-p53-order="999"
+            aria-label="Champion — Kanye West"
+            title="Champion — Kanye West"
+            data-base-href="entries/kanye-west-champion.html"
+            href="entries/kanye-west-champion.html" style="--accent: #73328a; --p53-order: 999; --art-primary:#73328a;--art-secondary:#b2538a;--art-field:#9f5176;--art-field-soft:#a6527e;--art-field-ink:#f8f5ef;--art-edge-top:#5c3186;--art-edge-right:#83338a;--art-edge-bottom:#cd7a65;--art-edge-left:#b1538a;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #5c3186, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #83338a, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #cd7a65, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #b1538a, transparent 62%), transparent 52%);--art-surface:#211329;--art-soft:#a880b6;--art-ink:#f8f5ef;--art-glow:#893e8a;--art-light-surface:#c1a5cc;--art-light-surface-2:#ddb3cc;--art-dark-surface:#331a3e;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#cdb5d5;--art-control-hover:#b999c5;--art-control-ink:#1f1420;--art-edge:#9a6bab;--art-focus:#f8f5ef;">
+            <img src="covers/kanye-west-champion.jpg" alt="Graduation cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Champion</h2>
+                <p dir="auto">Kanye West</p>
+                <span dir="auto">Graduation</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="dreamy"
+            data-artist="Slowdive"
+            data-album="Slowdive"
+            data-album-href="albums/slowdive-slowdive.html"
+            data-track-number="4"
+            data-p53-order="999"
+            aria-label="Sugar for the Pill — Slowdive"
+            title="Sugar for the Pill — Slowdive"
+            data-base-href="entries/slowdive-sugar-for-the-pill.html"
+            href="entries/slowdive-sugar-for-the-pill.html" style="--accent: #000000; --p53-order: 999; --art-primary:#dbdbdb;--art-secondary:#acacac;--art-field:#636363;--art-field-soft:#7f7f7f;--art-field-ink:#f8f5ef;--art-edge-top:#010101;--art-edge-right:#010101;--art-edge-bottom:#010101;--art-edge-left:#000000;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #010101, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #010101, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #010101, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #000000, transparent 62%), transparent 52%);--art-surface:#38383b;--art-soft:#e9e9e9;--art-ink:#f8f5ef;--art-glow:#cbcbcb;--art-light-surface:#c6c6c6;--art-light-surface-2:#c6c6c6;--art-dark-surface:#5b5b5d;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#d4d4d4;--art-control-hover:#cacaca;--art-control-ink:#1f1420;--art-edge:#e5e5e5;--art-focus:#1f1420;">
+            <img src="covers/slowdive-sugar-for-the-pill.jpg" alt="Slowdive cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Sugar for the Pill</h2>
+                <p dir="auto">Slowdive</p>
+                <span dir="auto">Slowdive</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="dreamy"
+            data-artist="Broken Social Scene"
+            data-album="Remember The Humans"
+            data-album-href="albums/broken-social-scene-remember-the-humans.html"
+            data-track-number="7"
+            data-p53-order="999"
+            aria-label="This Briefest Kiss — Broken Social Scene"
+            title="This Briefest Kiss — Broken Social Scene"
+            data-base-href="entries/broken-social-scene-this-briefest-kiss.html"
+            href="entries/broken-social-scene-this-briefest-kiss.html" style="--accent: #346ca2; --p53-order: 999; --art-primary:#346ca2;--art-secondary:#7b94b4;--art-field:#7a86a3;--art-field-soft:#7a8ba9;--art-field-ink:#1f1420;--art-edge-top:#838ca3;--art-edge-right:#7a94b4;--art-edge-bottom:#b49aa2;--art-edge-left:#ac9ba5;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #838ca3, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #7a94b4, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #b49aa2, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #ac9ba5, transparent 62%), transparent 52%);--art-surface:#13202f;--art-soft:#81a4c5;--art-ink:#f8f5ef;--art-glow:#4d7aa8;--art-light-surface:#a6bed6;--art-light-surface-2:#bdc8d5;--art-dark-surface:#1b3047;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#b6cade;--art-control-hover:#9ab6d1;--art-control-ink:#1f1420;--art-edge:#6d95bc;--art-focus:#1f1420;">
+            <img src="covers/broken-social-scene-this-briefest-kiss.jpg" alt="Remember The Humans cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">This Briefest Kiss</h2>
+                <p dir="auto">Broken Social Scene</p>
+                <span dir="auto">Remember The Humans</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="distortion"
+            data-artist="Muse"
+            data-album="Absolution"
+            data-album-href="albums/muse-absolution.html"
+            data-track-number="4"
+            data-p53-order="999"
+            aria-label="Sing For Absolution — Muse"
+            title="Sing For Absolution — Muse"
+            data-base-href="entries/muse-sing-for-absolution.html"
+            href="entries/muse-sing-for-absolution.html" style="--accent: #c3c4c3; --p53-order: 999; --art-primary:#c3c4c4;--art-secondary:#d4d5d5;--art-field:#babcbb;--art-field-soft:#c4c6c5;--art-field-ink:#1f1420;--art-edge-top:#c3c6ca;--art-edge-right:#babcbc;--art-edge-bottom:#b3b5b3;--art-edge-left:#b2b4b4;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #c3c6ca, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #babcbc, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #b3b5b3, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #b2b4b4, transparent 62%), transparent 52%);--art-surface:#333336;--art-soft:#dadada;--art-ink:#f8f5ef;--art-glow:#c9caca;--art-light-surface:#c6c6c6;--art-light-surface-2:#c5c6c6;--art-dark-surface:#525254;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#d3d4d4;--art-control-hover:#c9caca;--art-control-ink:#1f1420;--art-edge:#d4d5d5;--art-focus:#1f1420;">
+            <img src="covers/muse-sing-for-absolution.jpg" alt="Absolution cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Sing For Absolution</h2>
+                <p dir="auto">Muse</p>
+                <span dir="auto">Absolution</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="distortion"
+            data-artist="Mitski"
+            data-album="Bury Me At Makeout Creek"
+            data-album-href="albums/mitski-bury-me-at-makeout-creek.html"
+            data-track-number="3"
+            data-p53-order="999"
+            aria-label="First Love/Late Spring — Mitski"
+            title="First Love/Late Spring — Mitski"
+            data-base-href="entries/mitski-first-love-late-spring.html"
+            href="entries/mitski-first-love-late-spring.html" style="--accent: #fefefe; --p53-order: 999; --art-primary:#e2e3e3;--art-secondary:#3c3b43;--art-field:#f1f2f2;--art-field-soft:#acacb0;--art-field-ink:#1f1420;--art-edge-top:#fefefe;--art-edge-right:#fefefe;--art-edge-bottom:#fefefe;--art-edge-left:#fefefe;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #fefefe, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #fefefe, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #fefefe, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #fefefe, transparent 62%), transparent 52%);--art-surface:#3a3a3d;--art-soft:#edeeee;--art-ink:#f8f5ef;--art-glow:#a8a8ab;--art-light-surface:#c5c6c6;--art-light-surface-2:#a9a9ac;--art-dark-surface:#5d5e60;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#d4d4d4;--art-control-hover:#cacaca;--art-control-ink:#1f1420;--art-edge:#eaebeb;--art-focus:#1f1420;">
+            <img src="covers/mitski-first-love-late-spring.jpg" alt="Bury Me At Makeout Creek cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">First Love/Late Spring</h2>
+                <p dir="auto">Mitski</p>
+                <span dir="auto">Bury Me At Makeout Creek</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="distortion"
+            data-artist="Silversun Pickups"
+            data-album="Neck of the Woods"
+            data-album-href="albums/silversun-pickups-neck-of-the-woods.html"
+            data-track-number="1"
+            data-p53-order="999"
+            aria-label="Skin Graph — Silversun Pickups"
+            title="Skin Graph — Silversun Pickups"
+            data-base-href="entries/silversun-pickups-skin-graph.html"
+            href="entries/silversun-pickups-skin-graph.html" style="--accent: #3c4c42; --p53-order: 999; --art-primary:#010201;--art-secondary:#cbbc9b;--art-field:#010101;--art-field-soft:#4e483c;--art-field-ink:#f8f5ef;--art-edge-top:#3b4c42;--art-edge-right:#010101;--art-edge-bottom:#6c6345;--art-edge-left:#010101;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #3b4c42, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #010101, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #6c6345, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #010101, transparent 62%), transparent 52%);--art-surface:#08080b;--art-soft:#626262;--art-ink:#f8f5ef;--art-glow:#484337;--art-light-surface:#8f908f;--art-light-surface-2:#cbc6b9;--art-dark-surface:#08080a;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#a4a4a4;--art-control-hover:#808180;--art-control-ink:#1f1420;--art-edge:#484948;--art-focus:#f8f5ef;">
+            <img src="covers/silversun-pickups-skin-graph.jpg" alt="Neck of the Woods cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Skin Graph</h2>
+                <p dir="auto">Silversun Pickups</p>
+                <span dir="auto">Neck of the Woods</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="pop"
+            data-artist="Michael Jackson"
+            data-album="Thriller"
+            data-album-href="albums/michael-jackson-thriller.html"
+            data-track-number="4"
+            data-p53-order="999"
+            aria-label="Thriller — Michael Jackson"
+            title="Thriller — Michael Jackson"
+            data-base-href="entries/michael-jackson-thriller.html"
+            href="entries/michael-jackson-thriller.html" style="--accent: #0e1113; --p53-order: 999; --art-primary:#141b23;--art-secondary:#dcdccc;--art-field:#13181e;--art-field-soft:#5f6260;--art-field-ink:#f8f5ef;--art-edge-top:#0f1012;--art-edge-right:#0f1012;--art-edge-bottom:#13151a;--art-edge-left:#0e1115;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #0f1012, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #0f1012, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #13151a, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #0e1115, transparent 62%), transparent 52%);--art-surface:#0c0e13;--art-soft:#6d7277;--art-ink:#f8f5ef;--art-glow:#5a5f5e;--art-light-surface:#989b9e;--art-light-surface-2:#c7c7c1;--art-dark-surface:#0f1217;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#aaadb0;--art-control-hover:#8a8d91;--art-control-ink:#1f1420;--art-edge:#565b61;--art-focus:#f8f5ef;">
+            <img src="covers/michael-jackson-thriller.jpg" alt="Thriller cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Thriller</h2>
+                <p dir="auto">Michael Jackson</p>
+                <span dir="auto">Thriller</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="bite"
+            data-artist="Arctic Monkeys"
+            data-album="Whatever People Say I Am, That&#x27;s What I&#x27;m Not"
+            data-album-href="albums/arctic-monkeys-whatever-people-say-i-am-that-s-what-i-m-not.html"
+            data-track-number="10"
+            data-p53-order="999"
+            aria-label="Perhaps Vampires Is a Bit Strong But... — Arctic Monkeys"
+            title="Perhaps Vampires Is a Bit Strong But... — Arctic Monkeys"
+            data-base-href="entries/arctic-monkeys-perhaps-vampires-is-a-bit-strong-but.html"
+            href="entries/arctic-monkeys-perhaps-vampires-is-a-bit-strong-but.html" style="--accent: #1d3233; --p53-order: 999; --art-primary:#000405;--art-secondary:#132424;--art-field:#6c7676;--art-field-soft:#4a5757;--art-field-ink:#f8f5ef;--art-edge-top:#1d3333;--art-edge-right:#1d3233;--art-edge-bottom:#c4d3d3;--art-edge-left:#132424;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #1d3333, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #1d3233, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #c4d3d3, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #132424, transparent 62%), transparent 52%);--art-surface:#08090c;--art-soft:#616364;--art-ink:#f8f5ef;--art-glow:#070f10;--art-light-surface:#8f9191;--art-light-surface-2:#979f9f;--art-dark-surface:#07090c;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#a3a5a5;--art-control-hover:#808282;--art-control-ink:#1f1420;--art-edge:#474a4b;--art-focus:#f8f5ef;">
+            <img src="covers/arctic-monkeys-perhaps-vampires-is-a-bit-strong-but.jpg" alt="Whatever People Say I Am, That's What I'm Not cover" loading="lazy" decoding="async" width="591" height="591">
+            <div class="info">
+                <h2 dir="auto">Perhaps Vampires Is a Bit Strong But...</h2>
+                <p dir="auto">Arctic Monkeys</p>
+                <span dir="auto">Whatever People Say I Am, That's What I'm Not</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="personal p53"
+            data-artist="Wet Leg"
+            data-album="Moisturizer"
+            data-album-href="albums/wet-leg-moisturizer.html"
+            data-track-number="3"
+            data-p53-order="3"
+            aria-label="mangetout — Wet Leg"
+            title="mangetout — Wet Leg"
+            data-base-href="entries/wet-leg-mangetout.html"
+            href="entries/wet-leg-mangetout.html" style="--accent: #baab8d; --p53-order: 3; --art-primary:#b5a58a;--art-secondary:#d3dacc;--art-field:#b5a58a;--art-field-soft:#c0b9a3;--art-field-ink:#1f1420;--art-edge-top:#b5bdba;--art-edge-right:#b5bab6;--art-edge-bottom:#b5a58a;--art-edge-left:#c2b395;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #b5bdba, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #b5bab6, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #b5a58a, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #c2b395, transparent 62%), transparent 52%);--art-surface:#302c29;--art-soft:#d1c7b6;--art-ink:#f8f5ef;--art-glow:#c0b8a1;--art-light-surface:#ccc5bb;--art-light-surface-2:#c5c7c2;--art-dark-surface:#4c463e;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#d8d4ca;--art-control-hover:#d1c9bd;--art-control-ink:#1f1420;--art-edge:#cabeab;--art-focus:#1f1420;">
+            <img src="covers/wet-leg-mangetout.jpg" alt="Moisturizer cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">mangetout</h2>
+                <p dir="auto">Wet Leg</p>
+                <span dir="auto">Moisturizer</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="bite p53"
+            data-artist="Arctic Monkeys"
+            data-album="Humbug (Bonus Track Version)"
+            data-album-href="albums/arctic-monkeys-humbug-bonus-track-version.html"
+            data-track-number="2"
+            data-p53-order="1"
+            aria-label="Secret Door — Arctic Monkeys"
+            title="Secret Door — Arctic Monkeys"
+            data-base-href="entries/arctic-monkeys-secret-door.html"
+            href="entries/arctic-monkeys-secret-door.html" style="--accent: #520a42; --p53-order: 1; --art-primary:#520b42;--art-secondary:#653c59;--art-field:#500a42;--art-field-soft:#581d4b;--art-field-ink:#f8f5ef;--art-edge-top:#530a42;--art-edge-right:#854b64;--art-edge-bottom:#4e0942;--art-edge-left:#e3d4bb;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #530a42, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #854b64, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #4e0942, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #e3d4bb, transparent 62%), transparent 52%);--art-surface:#1a0a19;--art-soft:#94688a;--art-ink:#f8f5ef;--art-glow:#591c4a;--art-light-surface:#b394ac;--art-light-surface-2:#bba9b6;--art-dark-surface:#270c23;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#c1a7bb;--art-control-hover:#a985a1;--art-control-ink:#1f1420;--art-edge:#824f77;--art-focus:#f8f5ef;">
+            <img src="covers/arctic-monkeys-secret-door.jpg" alt="Humbug (Bonus Track Version) cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Secret Door</h2>
+                <p dir="auto">Arctic Monkeys</p>
+                <span dir="auto">Humbug (Bonus Track Version)</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="dreamy p53"
+            data-artist="Miki Matsubara"
+            data-album="Pocket Park"
+            data-album-href="albums/miki-matsubara-pocket-park.html"
+            data-track-number="1"
+            data-p53-order="0"
+            aria-label="Mayonaka No Door ~Stay with Me — Miki Matsubara"
+            title="Mayonaka No Door ~Stay with Me — Miki Matsubara"
+            data-base-href="entries/miki-matsubara-mayonaka-no-door-stay-with-me.html"
+            href="entries/miki-matsubara-mayonaka-no-door-stay-with-me.html" style="--accent: #bb907a; --p53-order: 0; --art-primary:#5b9bab;--art-secondary:#44737d;--art-field:#425f68;--art-field-soft:#436770;--art-field-ink:#f8f5ef;--art-edge-top:#f3f6f9;--art-edge-right:#f3f6fa;--art-edge-bottom:#5b9bab;--art-edge-left:#fdfefe;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #f3f6f9, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #f3f6fa, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #5b9bab, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #fdfefe, transparent 62%), transparent 52%);--art-surface:#1c2a31;--art-soft:#99c1cb;--art-ink:#f8f5ef;--art-glow:#538d9b;--art-light-surface:#b2cdd4;--art-light-surface-2:#adc1c6;--art-dark-surface:#2a424b;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#c3dae0;--art-control-hover:#adcdd5;--art-control-ink:#1f1420;--art-edge:#89b7c3;--art-focus:#1f1420;">
+            <img src="covers/miki-matsubara-mayonaka-no-door-stay-with-me.jpg" alt="Pocket Park cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Mayonaka No Door ~Stay with Me</h2>
+                <p dir="auto">Miki Matsubara</p>
+                <span dir="auto">Pocket Park</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="ulas p53"
+            data-artist="Matt Maeson"
+            data-album="A Quiet And Harmless Living"
+            data-album-href="albums/matt-maeson-a-quiet-and-harmless-living.html"
+            data-track-number="8"
+            data-p53-order="17"
+            aria-label="Stubborn As Religion — Matt Maeson"
+            title="Stubborn As Religion — Matt Maeson"
+            data-base-href="entries/matt-maeson-stubborn-as-religion.html"
+            href="entries/matt-maeson-stubborn-as-religion.html" style="--accent: #028aae; --p53-order: 17; --art-primary:#028aae;--art-secondary:#02010d;--art-field:#40aec2;--art-field-soft:#286c7d;--art-field-ink:#1f1420;--art-edge-top:#02010d;--art-edge-right:#028aae;--art-edge-bottom:#74ccd1;--art-edge-left:#010003;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #02010d, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #028aae, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #74ccd1, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #010003, transparent 62%), transparent 52%);--art-surface:#082631;--art-soft:#62b6cd;--art-ink:#f8f5ef;--art-glow:#025a76;--art-light-surface:#90ccdb;--art-light-surface-2:#908f95;--art-dark-surface:#083c4c;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#a4d5e2;--art-control-hover:#81c5d7;--art-control-ink:#1f1420;--art-edge:#49abc5;--art-focus:#1f1420;">
+            <img src="covers/matt-maeson-stubborn-as-religion.jpg" alt="A Quiet And Harmless Living cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Stubborn As Religion</h2>
+                <p dir="auto">Matt Maeson</p>
+                <span dir="auto">A Quiet And Harmless Living</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="distortion"
+            data-artist="Royal Blood"
+            data-album="Royal Blood (10th Anniversary Edition)"
+            data-album-href="albums/royal-blood-royal-blood-10th-anniversary-edition.html"
+            data-track-number="19"
+            data-p53-order="999"
+            aria-label="Little Monster — Royal Blood"
+            title="Little Monster — Royal Blood"
+            data-base-href="entries/royal-blood-little-monster.html"
+            href="entries/royal-blood-little-monster.html" style="--accent: #cdab4b; --p53-order: 999; --art-primary:#0a0603;--art-secondary:#cdab4b;--art-field:#71582a;--art-field-soft:#947837;--art-field-ink:#f8f5ef;--art-edge-top:#0a0603;--art-edge-right:#d3ac4b;--art-edge-bottom:#aa7c35;--art-edge-left:#c59b4a;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #0a0603, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #d3ac4b, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #aa7c35, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #c59b4a, transparent 62%), transparent 52%);--art-surface:#0a090c;--art-soft:#676563;--art-ink:#f8f5ef;--art-glow:#4e401c;--art-light-surface:#939190;--art-light-surface-2:#d4c6a0;--art-dark-surface:#0b0a0b;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#a7a5a4;--art-control-hover:#858381;--art-control-ink:#1f1420;--art-edge:#4f4c4a;--art-focus:#f8f5ef;">
+            <img src="covers/royal-blood-little-monster.jpg" alt="Royal Blood (10th Anniversary Edition) cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Little Monster</h2>
+                <p dir="auto">Royal Blood</p>
+                <span dir="auto">Royal Blood (10th Anniversary Edition)</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="distortion"
+            data-artist="Royal Blood"
+            data-album="Royal Blood (10th Anniversary Edition)"
+            data-album-href="albums/royal-blood-royal-blood-10th-anniversary-edition.html"
+            data-track-number="16"
+            data-p53-order="999"
+            aria-label="Ten Tonne Skeleton — Royal Blood"
+            title="Ten Tonne Skeleton — Royal Blood"
+            data-base-href="entries/royal-blood-ten-tonne-skeleton.html"
+            href="entries/royal-blood-ten-tonne-skeleton.html" style="--accent: #c69d46; --p53-order: 999; --art-primary:#0a0603;--art-secondary:#cdab4b;--art-field:#71582a;--art-field-soft:#947837;--art-field-ink:#f8f5ef;--art-edge-top:#0a0603;--art-edge-right:#d3ac4b;--art-edge-bottom:#aa7c35;--art-edge-left:#c59b4a;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #0a0603, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #d3ac4b, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #aa7c35, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #c59b4a, transparent 62%), transparent 52%);--art-surface:#0a090c;--art-soft:#676563;--art-ink:#f8f5ef;--art-glow:#4e401c;--art-light-surface:#939190;--art-light-surface-2:#d4c6a0;--art-dark-surface:#0b0a0b;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#a7a5a4;--art-control-hover:#858381;--art-control-ink:#1f1420;--art-edge:#4f4c4a;--art-focus:#f8f5ef;">
+            <img src="covers/royal-blood-little-monster.jpg" alt="Royal Blood (10th Anniversary Edition) cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Ten Tonne Skeleton</h2>
+                <p dir="auto">Royal Blood</p>
+                <span dir="auto">Royal Blood (10th Anniversary Edition)</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="dreamy"
+            data-artist="The Black Keys"
+            data-album="Turn Blue"
+            data-album-href="albums/the-black-keys-turn-blue.html"
+            data-track-number=""
+            data-p53-order="999"
+            aria-label="10 Lovers — The Black Keys"
+            title="10 Lovers — The Black Keys"
+            data-base-href="entries/the-black-keys-10-lovers.html"
+            href="entries/the-black-keys-10-lovers.html" style="--accent: #0175b0; --p53-order: 999; --art-primary:#0175b0;--art-secondary:#eb0475;--art-field:#0175b0;--art-field-soft:#5a4a9a;--art-field-ink:#f8f5ef;--art-edge-top:#0175b0;--art-edge-right:#0175b0;--art-edge-bottom:#0175b0;--art-edge-left:#0175b0;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #0175b0, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #0175b0, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #0175b0, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #0175b0, transparent 62%), transparent 52%);--art-surface:#082232;--art-soft:#62a9ce;--art-ink:#f8f5ef;--art-glow:#534d9b;--art-light-surface:#8fc2dc;--art-light-surface-2:#f691c2;--art-dark-surface:#08344d;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#a4cde3;--art-control-hover:#80bad8;--art-control-ink:#1f1420;--art-edge:#489cc6;--art-focus:#1f1420;">
+            <img src="covers/the-black-keys-10-lovers.jpg" alt="Turn Blue cover" loading="lazy" decoding="async" width="1200" height="1200">
+            <div class="info">
+                <h2 dir="auto">10 Lovers</h2>
+                <p dir="auto">The Black Keys</p>
+                <span dir="auto">Turn Blue</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="personal"
+            data-artist="Metric"
+            data-album="Romanticize The Dive"
+            data-album-href="albums/metric-romanticize-the-dive.html"
+            data-track-number="1"
+            data-p53-order="999"
+            aria-label="Victim Of Luck — Metric"
+            title="Victim Of Luck — Metric"
+            data-base-href="entries/metric-victim-of-luck.html"
+            href="entries/metric-victim-of-luck.html" style="--accent: #1d2c33; --p53-order: 999; --art-primary:#1d2c33;--art-secondary:#635c4c;--art-field:#1d2c33;--art-field-soft:#383e3d;--art-field-ink:#f8f5ef;--art-edge-top:#333a3c;--art-edge-right:#1d2c33;--art-edge-bottom:#1d2c33;--art-edge-left:#343a39;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #333a3c, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #1d2c33, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #1d2c33, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #343a39, transparent 62%), transparent 52%);--art-surface:#0e1116;--art-soft:#737c81;--art-ink:#f8f5ef;--art-glow:#363d3c;--art-light-surface:#9ca2a5;--art-light-surface-2:#bab7b0;--art-dark-surface:#12181d;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#aeb3b6;--art-control-hover:#8e9699;--art-control-ink:#1f1420;--art-edge:#5c676c;--art-focus:#f8f5ef;">
+            <img src="covers/metric-romanticize-the-dive.jpg" alt="Romanticize The Dive cover" loading="lazy" decoding="async" width="1200" height="1200">
+            <div class="info">
+                <h2 dir="auto">Victim Of Luck</h2>
+                <p dir="auto">Metric</p>
+                <span dir="auto">Romanticize The Dive</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags=""
+            data-artist="Metric"
+            data-album="Romanticize The Dive"
+            data-album-href="albums/metric-romanticize-the-dive.html"
+            data-track-number="2"
+            data-p53-order="999"
+            aria-label="Wild Rut — Metric"
+            title="Wild Rut — Metric"
+            data-base-href="entries/metric-wild-rut.html"
+            href="entries/metric-wild-rut.html" style="--accent: #1d2c33; --p53-order: 999; --art-primary:#1d2c33;--art-secondary:#635c4c;--art-field:#1d2c33;--art-field-soft:#383e3d;--art-field-ink:#f8f5ef;--art-edge-top:#333a3c;--art-edge-right:#1d2c33;--art-edge-bottom:#1d2c33;--art-edge-left:#343a39;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #333a3c, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #1d2c33, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #1d2c33, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #343a39, transparent 62%), transparent 52%);--art-surface:#0e1116;--art-soft:#737c81;--art-ink:#f8f5ef;--art-glow:#363d3c;--art-light-surface:#9ca2a5;--art-light-surface-2:#bab7b0;--art-dark-surface:#12181d;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#aeb3b6;--art-control-hover:#8e9699;--art-control-ink:#1f1420;--art-edge:#5c676c;--art-focus:#f8f5ef;">
+            <img src="covers/metric-romanticize-the-dive.jpg" alt="Romanticize The Dive cover" loading="lazy" decoding="async" width="1200" height="1200">
+            <div class="info">
+                <h2 dir="auto">Wild Rut</h2>
+                <p dir="auto">Metric</p>
+                <span dir="auto">Romanticize The Dive</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags=""
+            data-artist="Metric"
+            data-album="Romanticize The Dive"
+            data-album-href="albums/metric-romanticize-the-dive.html"
+            data-track-number="3"
+            data-p53-order="999"
+            aria-label="Time Is A Bomb — Metric"
+            title="Time Is A Bomb — Metric"
+            data-base-href="entries/metric-time-is-a-bomb.html"
+            href="entries/metric-time-is-a-bomb.html" style="--accent: #1d2c33; --p53-order: 999; --art-primary:#1d2c33;--art-secondary:#635c4c;--art-field:#1d2c33;--art-field-soft:#383e3d;--art-field-ink:#f8f5ef;--art-edge-top:#333a3c;--art-edge-right:#1d2c33;--art-edge-bottom:#1d2c33;--art-edge-left:#343a39;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #333a3c, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #1d2c33, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #1d2c33, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #343a39, transparent 62%), transparent 52%);--art-surface:#0e1116;--art-soft:#737c81;--art-ink:#f8f5ef;--art-glow:#363d3c;--art-light-surface:#9ca2a5;--art-light-surface-2:#bab7b0;--art-dark-surface:#12181d;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#aeb3b6;--art-control-hover:#8e9699;--art-control-ink:#1f1420;--art-edge:#5c676c;--art-focus:#f8f5ef;">
+            <img src="covers/metric-romanticize-the-dive.jpg" alt="Romanticize The Dive cover" loading="lazy" decoding="async" width="1200" height="1200">
+            <div class="info">
+                <h2 dir="auto">Time Is A Bomb</h2>
+                <p dir="auto">Metric</p>
+                <span dir="auto">Romanticize The Dive</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags=""
+            data-artist="Metric"
+            data-album="Romanticize The Dive"
+            data-album-href="albums/metric-romanticize-the-dive.html"
+            data-track-number="4"
+            data-p53-order="999"
+            aria-label="Crush Forever — Metric"
+            title="Crush Forever — Metric"
+            data-base-href="entries/metric-crush-forever.html"
+            href="entries/metric-crush-forever.html" style="--accent: #1d2c33; --p53-order: 999; --art-primary:#1d2c33;--art-secondary:#635c4c;--art-field:#1d2c33;--art-field-soft:#383e3d;--art-field-ink:#f8f5ef;--art-edge-top:#333a3c;--art-edge-right:#1d2c33;--art-edge-bottom:#1d2c33;--art-edge-left:#343a39;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #333a3c, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #1d2c33, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #1d2c33, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #343a39, transparent 62%), transparent 52%);--art-surface:#0e1116;--art-soft:#737c81;--art-ink:#f8f5ef;--art-glow:#363d3c;--art-light-surface:#9ca2a5;--art-light-surface-2:#bab7b0;--art-dark-surface:#12181d;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#aeb3b6;--art-control-hover:#8e9699;--art-control-ink:#1f1420;--art-edge:#5c676c;--art-focus:#f8f5ef;">
+            <img src="covers/metric-romanticize-the-dive.jpg" alt="Romanticize The Dive cover" loading="lazy" decoding="async" width="1200" height="1200">
+            <div class="info">
+                <h2 dir="auto">Crush Forever</h2>
+                <p dir="auto">Metric</p>
+                <span dir="auto">Romanticize The Dive</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags=""
+            data-artist="Metric"
+            data-album="Romanticize The Dive"
+            data-album-href="albums/metric-romanticize-the-dive.html"
+            data-track-number="6"
+            data-p53-order="999"
+            aria-label="Moral Compass — Metric"
+            title="Moral Compass — Metric"
+            data-base-href="entries/metric-moral-compass.html"
+            href="entries/metric-moral-compass.html" style="--accent: #1d2c33; --p53-order: 999; --art-primary:#1d2c33;--art-secondary:#635c4c;--art-field:#1d2c33;--art-field-soft:#383e3d;--art-field-ink:#f8f5ef;--art-edge-top:#333a3c;--art-edge-right:#1d2c33;--art-edge-bottom:#1d2c33;--art-edge-left:#343a39;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #333a3c, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #1d2c33, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #1d2c33, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #343a39, transparent 62%), transparent 52%);--art-surface:#0e1116;--art-soft:#737c81;--art-ink:#f8f5ef;--art-glow:#363d3c;--art-light-surface:#9ca2a5;--art-light-surface-2:#bab7b0;--art-dark-surface:#12181d;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#aeb3b6;--art-control-hover:#8e9699;--art-control-ink:#1f1420;--art-edge:#5c676c;--art-focus:#f8f5ef;">
+            <img src="covers/metric-romanticize-the-dive.jpg" alt="Romanticize The Dive cover" loading="lazy" decoding="async" width="1200" height="1200">
+            <div class="info">
+                <h2 dir="auto">Moral Compass</h2>
+                <p dir="auto">Metric</p>
+                <span dir="auto">Romanticize The Dive</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags=""
+            data-artist="Metric"
+            data-album="Romanticize The Dive"
+            data-album-href="albums/metric-romanticize-the-dive.html"
+            data-track-number="7"
+            data-p53-order="999"
+            aria-label="As If You&#x27;re Here — Metric"
+            title="As If You&#x27;re Here — Metric"
+            data-base-href="entries/metric-as-if-you-re-here.html"
+            href="entries/metric-as-if-you-re-here.html" style="--accent: #1d2c33; --p53-order: 999; --art-primary:#1d2c33;--art-secondary:#635c4c;--art-field:#1d2c33;--art-field-soft:#383e3d;--art-field-ink:#f8f5ef;--art-edge-top:#333a3c;--art-edge-right:#1d2c33;--art-edge-bottom:#1d2c33;--art-edge-left:#343a39;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #333a3c, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #1d2c33, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #1d2c33, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #343a39, transparent 62%), transparent 52%);--art-surface:#0e1116;--art-soft:#737c81;--art-ink:#f8f5ef;--art-glow:#363d3c;--art-light-surface:#9ca2a5;--art-light-surface-2:#bab7b0;--art-dark-surface:#12181d;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#aeb3b6;--art-control-hover:#8e9699;--art-control-ink:#1f1420;--art-edge:#5c676c;--art-focus:#f8f5ef;">
+            <img src="covers/metric-romanticize-the-dive.jpg" alt="Romanticize The Dive cover" loading="lazy" decoding="async" width="1200" height="1200">
+            <div class="info">
+                <h2 dir="auto">As If You're Here</h2>
+                <p dir="auto">Metric</p>
+                <span dir="auto">Romanticize The Dive</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags=""
+            data-artist="Metric"
+            data-album="Romanticize The Dive"
+            data-album-href="albums/metric-romanticize-the-dive.html"
+            data-track-number="8"
+            data-p53-order="999"
+            aria-label="Loyal — Metric"
+            title="Loyal — Metric"
+            data-base-href="entries/metric-loyal.html"
+            href="entries/metric-loyal.html" style="--accent: #1d2c33; --p53-order: 999; --art-primary:#1d2c33;--art-secondary:#635c4c;--art-field:#1d2c33;--art-field-soft:#383e3d;--art-field-ink:#f8f5ef;--art-edge-top:#333a3c;--art-edge-right:#1d2c33;--art-edge-bottom:#1d2c33;--art-edge-left:#343a39;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #333a3c, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #1d2c33, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #1d2c33, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #343a39, transparent 62%), transparent 52%);--art-surface:#0e1116;--art-soft:#737c81;--art-ink:#f8f5ef;--art-glow:#363d3c;--art-light-surface:#9ca2a5;--art-light-surface-2:#bab7b0;--art-dark-surface:#12181d;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#aeb3b6;--art-control-hover:#8e9699;--art-control-ink:#1f1420;--art-edge:#5c676c;--art-focus:#f8f5ef;">
+            <img src="covers/metric-romanticize-the-dive.jpg" alt="Romanticize The Dive cover" loading="lazy" decoding="async" width="1200" height="1200">
+            <div class="info">
+                <h2 dir="auto">Loyal</h2>
+                <p dir="auto">Metric</p>
+                <span dir="auto">Romanticize The Dive</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags=""
+            data-artist="Metric"
+            data-album="Romanticize The Dive"
+            data-album-href="albums/metric-romanticize-the-dive.html"
+            data-track-number="9"
+            data-p53-order="999"
+            aria-label="Antigravity — Metric"
+            title="Antigravity — Metric"
+            data-base-href="entries/metric-antigravity.html"
+            href="entries/metric-antigravity.html" style="--accent: #1d2c33; --p53-order: 999; --art-primary:#1d2c33;--art-secondary:#635c4c;--art-field:#1d2c33;--art-field-soft:#383e3d;--art-field-ink:#f8f5ef;--art-edge-top:#333a3c;--art-edge-right:#1d2c33;--art-edge-bottom:#1d2c33;--art-edge-left:#343a39;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #333a3c, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #1d2c33, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #1d2c33, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #343a39, transparent 62%), transparent 52%);--art-surface:#0e1116;--art-soft:#737c81;--art-ink:#f8f5ef;--art-glow:#363d3c;--art-light-surface:#9ca2a5;--art-light-surface-2:#bab7b0;--art-dark-surface:#12181d;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#aeb3b6;--art-control-hover:#8e9699;--art-control-ink:#1f1420;--art-edge:#5c676c;--art-focus:#f8f5ef;">
+            <img src="covers/metric-romanticize-the-dive.jpg" alt="Romanticize The Dive cover" loading="lazy" decoding="async" width="1200" height="1200">
+            <div class="info">
+                <h2 dir="auto">Antigravity</h2>
+                <p dir="auto">Metric</p>
+                <span dir="auto">Romanticize The Dive</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags=""
+            data-artist="Metric"
+            data-album="Romanticize The Dive"
+            data-album-href="albums/metric-romanticize-the-dive.html"
+            data-track-number="10"
+            data-p53-order="999"
+            aria-label="Clouds To Break — Metric"
+            title="Clouds To Break — Metric"
+            data-base-href="entries/metric-clouds-to-break.html"
+            href="entries/metric-clouds-to-break.html" style="--accent: #1d2c33; --p53-order: 999; --art-primary:#1d2c33;--art-secondary:#635c4c;--art-field:#1d2c33;--art-field-soft:#383e3d;--art-field-ink:#f8f5ef;--art-edge-top:#333a3c;--art-edge-right:#1d2c33;--art-edge-bottom:#1d2c33;--art-edge-left:#343a39;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #333a3c, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #1d2c33, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #1d2c33, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #343a39, transparent 62%), transparent 52%);--art-surface:#0e1116;--art-soft:#737c81;--art-ink:#f8f5ef;--art-glow:#363d3c;--art-light-surface:#9ca2a5;--art-light-surface-2:#bab7b0;--art-dark-surface:#12181d;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#aeb3b6;--art-control-hover:#8e9699;--art-control-ink:#1f1420;--art-edge:#5c676c;--art-focus:#f8f5ef;">
+            <img src="covers/metric-romanticize-the-dive.jpg" alt="Romanticize The Dive cover" loading="lazy" decoding="async" width="1200" height="1200">
+            <div class="info">
+                <h2 dir="auto">Clouds To Break</h2>
+                <p dir="auto">Metric</p>
+                <span dir="auto">Romanticize The Dive</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="p53"
+            data-artist="Yeah Yeah Yeahs"
+            data-album="Mosquito (Deluxe Edition)"
+            data-album-href="albums/yeah-yeah-yeahs-mosquito-deluxe-edition.html"
+            data-track-number="5"
+            data-p53-order="2"
+            aria-label="Slave — Yeah Yeah Yeahs"
+            title="Slave — Yeah Yeah Yeahs"
+            data-base-href="p53/yeah-yeah-yeahs-slave.html"
+            href="p53/yeah-yeah-yeahs-slave.html" style="--accent: #dce32c; --p53-order: 2; --art-primary:#010000;--art-secondary:#cb0202;--art-field:#010000;--art-field-soft:#4e0101;--art-field-ink:#f8f5ef;--art-edge-top:#000000;--art-edge-right:#010000;--art-edge-bottom:#010101;--art-edge-left:#000000;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #000000, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #010000, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #010101, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #000000, transparent 62%), transparent 52%);--art-surface:#08080b;--art-soft:#626161;--art-ink:#f8f5ef;--art-glow:#480101;--art-light-surface:#8f8f8f;--art-light-surface-2:#e89090;--art-dark-surface:#08070a;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#a4a3a3;--art-control-hover:#808080;--art-control-ink:#1f1420;--art-edge:#484747;--art-focus:#f8f5ef;">
+            <img src="covers/yeah-yeah-yeahs-slave.jpg" alt="Mosquito (Deluxe Edition) cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Slave</h2>
+                <p dir="auto">Yeah Yeah Yeahs</p>
+                <span dir="auto">Mosquito (Deluxe Edition)</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="p53"
+            data-artist="Beach House"
+            data-album="Bloom"
+            data-album-href="albums/beach-house-bloom.html"
+            data-track-number="7"
+            data-p53-order="4"
+            aria-label="New Year — Beach House"
+            title="New Year — Beach House"
+            data-base-href="p53/beach-house-new-year.html"
+            href="p53/beach-house-new-year.html" style="--accent: #010101; --p53-order: 4; --art-primary:#8c8c8c;--art-secondary:#646464;--art-field:#404040;--art-field-soft:#4e4e4e;--art-field-ink:#f8f5ef;--art-edge-top:#020202;--art-edge-right:#010101;--art-edge-bottom:#010101;--art-edge-left:#010101;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #020202, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #010101, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #010101, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #010101, transparent 62%), transparent 52%);--art-surface:#27272a;--art-soft:#b8b8b8;--art-ink:#f8f5ef;--art-glow:#7e7e7e;--art-light-surface:#c6c6c6;--art-light-surface-2:#bbbbbb;--art-dark-surface:#3d3d3f;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#d4d4d4;--art-control-hover:#c6c6c6;--art-control-ink:#1f1420;--art-edge:#acacac;--art-focus:#1f1420;">
+            <img src="covers/beach-house-wishes.jpg" alt="Bloom cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">New Year</h2>
+                <p dir="auto">Beach House</p>
+                <span dir="auto">Bloom</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="p53"
+            data-artist="David Bowie"
+            data-album="Blackstar"
+            data-album-href="albums/david-bowie-blackstar.html"
+            data-track-number="3"
+            data-p53-order="5"
+            aria-label="Lazarus — David Bowie"
+            title="Lazarus — David Bowie"
+            data-base-href="p53/david-bowie-lazarus.html"
+            href="p53/david-bowie-lazarus.html" style="--accent: #ffffff; --p53-order: 5; --art-primary:#211f20;--art-secondary:#ebebeb;--art-field:#9b9a9b;--art-field-soft:#b9b9b9;--art-field-ink:#1f1420;--art-edge-top:#ffffff;--art-edge-right:#ffffff;--art-edge-bottom:#ffffff;--art-edge-left:#ffffff;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #ffffff, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #ffffff, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #ffffff, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #ffffff, transparent 62%), transparent 52%);--art-surface:#0f0f12;--art-soft:#757475;--art-ink:#f8f5ef;--art-glow:#686667;--art-light-surface:#9d9c9d;--art-light-surface-2:#c6c6c6;--art-dark-surface:#141316;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#afaeaf;--art-control-hover:#908f90;--art-control-ink:#1f1420;--art-edge:#5f5e5e;--art-focus:#f8f5ef;">
+            <img src="covers/david-bowie-lazarus.jpg" alt="Blackstar cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Lazarus</h2>
+                <p dir="auto">David Bowie</p>
+                <span dir="auto">Blackstar</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="p53"
+            data-artist="Depeche Mode"
+            data-album="Violator (Deluxe)"
+            data-album-href="albums/depeche-mode-violator-deluxe.html"
+            data-track-number="3"
+            data-p53-order="6"
+            aria-label="Personal Jesus — Depeche Mode"
+            title="Personal Jesus — Depeche Mode"
+            data-base-href="p53/depeche-mode-personal-jesus.html"
+            href="p53/depeche-mode-personal-jesus.html" style="--accent: #8c0a0c; --p53-order: 6; --art-primary:#010006;--art-secondary:#8c0a0b;--art-field:#010006;--art-field-soft:#360408;--art-field-ink:#f8f5ef;--art-edge-top:#010006;--art-edge-right:#010006;--art-edge-bottom:#010006;--art-edge-left:#010006;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #010006, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #010006, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #010006, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #010006, transparent 62%), transparent 52%);--art-surface:#08080c;--art-soft:#626165;--art-ink:#f8f5ef;--art-glow:#320408;--art-light-surface:#8f8f91;--art-light-surface-2:#cc9394;--art-dark-surface:#08070c;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#a4a3a5;--art-control-hover:#808083;--art-control-ink:#1f1420;--art-edge:#48474c;--art-focus:#f8f5ef;">
+            <img src="covers/depeche-mode-personal-jesus.jpg" alt="Violator (Deluxe) cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Personal Jesus</h2>
+                <p dir="auto">Depeche Mode</p>
+                <span dir="auto">Violator (Deluxe)</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="p53"
+            data-artist="Peter Murphy"
+            data-album="Ninth"
+            data-album-href="albums/peter-murphy-ninth.html"
+            data-track-number="7"
+            data-p53-order="8"
+            aria-label="The Prince &amp; Old Lady Shade — Peter Murphy"
+            title="The Prince &amp; Old Lady Shade — Peter Murphy"
+            data-base-href="p53/peter-murphy-the-prince-old-lady-shade.html"
+            href="p53/peter-murphy-the-prince-old-lady-shade.html" style="--accent: #3c332c; --p53-order: 8; --art-primary:#040001;--art-secondary:#3c332c;--art-field:#040001;--art-field-soft:#191311;--art-field-ink:#f8f5ef;--art-edge-top:#040001;--art-edge-right:#040001;--art-edge-bottom:#040001;--art-edge-left:#040001;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #040001, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #040001, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #040001, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #040001, transparent 62%), transparent 52%);--art-surface:#09080b;--art-soft:#636162;--art-ink:#f8f5ef;--art-glow:#181210;--art-light-surface:#918f8f;--art-light-surface-2:#a9a5a2;--art-dark-surface:#09070a;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#a5a3a4;--art-control-hover:#828080;--art-control-ink:#1f1420;--art-edge:#4a4748;--art-focus:#f8f5ef;">
+            <img src="covers/peter-murphy-the-prince-old-lady-shade.jpg" alt="Ninth cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">The Prince &amp; Old Lady Shade</h2>
+                <p dir="auto">Peter Murphy</p>
+                <span dir="auto">Ninth</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="p53"
+            data-artist="Kendrick Lamar"
+            data-album="DAMN."
+            data-album-href="albums/kendrick-lamar-damn.html"
+            data-track-number="13"
+            data-p53-order="9"
+            aria-label="GOD. — Kendrick Lamar"
+            title="GOD. — Kendrick Lamar"
+            data-base-href="p53/kendrick-lamar-god.html"
+            href="p53/kendrick-lamar-god.html" style="--accent: #fd0303; --p53-order: 9; --art-primary:#fd0303;--art-secondary:#733c4a;--art-field:#ea7a83;--art-field-soft:#bd626d;--art-field-ink:#1f1420;--art-edge-top:#fd0304;--art-edge-right:#4c2a33;--art-edge-bottom:#cbccdc;--art-edge-left:#643a46;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #fd0304, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #4c2a33, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #cbccdc, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #643a46, transparent 62%), transparent 52%);--art-surface:#3f080c;--art-soft:#fe6363;--art-ink:#f8f5ef;--art-glow:#cd171c;--art-light-surface:#fe9090;--art-light-surface-2:#c1a9af;--art-dark-surface:#68090b;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#fea4a4;--art-control-hover:#fe8181;--art-control-ink:#1f1420;--art-edge:#fe4a4a;--art-focus:#1f1420;">
+            <img src="covers/kendrick-lamar-god.jpg" alt="DAMN. cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">GOD.</h2>
+                <p dir="auto">Kendrick Lamar</p>
+                <span dir="auto">DAMN.</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="p53"
+            data-artist="Massive Attack"
+            data-album="Heligoland (Deluxe Edition)"
+            data-album-href="albums/massive-attack-heligoland-deluxe-edition.html"
+            data-track-number="5"
+            data-p53-order="10"
+            aria-label="Psyche — Massive Attack"
+            title="Psyche — Massive Attack"
+            data-base-href="p53/massive-attack-psyche.html"
+            href="p53/massive-attack-psyche.html" style="--accent: #f2941b; --p53-order: 10; --art-primary:#f2931b;--art-secondary:#130c14;--art-field:#ee8a13;--art-field-soft:#9b5a13;--art-field-ink:#1f1420;--art-edge-top:#f2941c;--art-edge-right:#ec830d;--art-edge-bottom:#e4840c;--art-edge-left:#f28a0e;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #f2941c, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #ec830d, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #e4840c, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #f28a0e, transparent 62%), transparent 52%);--art-surface:#3d2811;--art-soft:#f7bc72;--art-ink:#f8f5ef;--art-glow:#a46419;--art-light-surface:#e7c090;--art-light-surface-2:#979498;--art-dark-surface:#633f14;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#f0cfa6;--art-control-hover:#f1c389;--art-control-ink:#1f1420;--art-edge:#f6b15b;--art-focus:#1f1420;">
+            <img src="covers/massive-attack-psyche.jpg" alt="Heligoland (Deluxe Edition) cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Psyche</h2>
+                <p dir="auto">Massive Attack</p>
+                <span dir="auto">Heligoland (Deluxe Edition)</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="p53"
+            data-artist="Metric"
+            data-album="Grow Up and Blow Away"
+            data-album-href="albums/metric-grow-up-and-blow-away.html"
+            data-track-number="4"
+            data-p53-order="11"
+            aria-label="The Twist — Metric"
+            title="The Twist — Metric"
+            data-base-href="p53/metric-the-twist.html"
+            href="p53/metric-the-twist.html" style="--accent: #1ab4e4; --p53-order: 11; --art-primary:#1ab4e4;--art-secondary:#fab31e;--art-field:#1f5b7e;--art-field-soft:#727c5a;--art-field-ink:#f8f5ef;--art-edge-top:#1ab3e5;--art-edge-right:#23132b;--art-edge-bottom:#24122a;--art-edge-left:#fab31e;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #1ab3e5, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #23132b, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #24122a, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #fab31e, transparent 62%), transparent 52%);--art-surface:#0e2f3d;--art-soft:#71d1ee;--art-ink:#f8f5ef;--art-glow:#68b49f;--art-light-surface:#95d7ec;--art-light-surface-2:#e0c48a;--art-dark-surface:#114c61;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#ace2f3;--art-control-hover:#8ddaf2;--art-control-ink:#1f1420;--art-edge:#5ac9ec;--art-focus:#1f1420;">
+            <img src="covers/metric-the-twist.jpg" alt="Grow Up and Blow Away cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">The Twist</h2>
+                <p dir="auto">Metric</p>
+                <span dir="auto">Grow Up and Blow Away</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="p53"
+            data-artist="Mitski"
+            data-album="Laurel Hell"
+            data-album-href="albums/mitski-laurel-hell.html"
+            data-track-number="9"
+            data-p53-order="12"
+            aria-label="Should&#x27;ve Been Me — Mitski"
+            title="Should&#x27;ve Been Me — Mitski"
+            data-base-href="p53/mitski-shouldve-been-me.html"
+            href="p53/mitski-shouldve-been-me.html" style="--accent: #ac222a; --p53-order: 12; --art-primary:#ac222a;--art-secondary:#4b2925;--art-field:#581a1e;--art-field-soft:#532021;--art-field-ink:#f8f5ef;--art-edge-top:#0b0b0b;--art-edge-right:#332423;--art-edge-bottom:#141414;--art-edge-left:#030303;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #0b0b0b, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #332423, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #141414, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #030303, transparent 62%), transparent 52%);--art-surface:#2e0f14;--art-soft:#cc767b;--art-ink:#f8f5ef;--art-glow:#8a2428;--art-light-surface:#da9ea1;--art-light-surface-2:#b0a19f;--art-dark-surface:#49141a;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#e1afb2;--art-control-hover:#d69195;--art-control-ink:#1f1420;--art-edge:#c36066;--art-focus:#f8f5ef;">
+            <img src="covers/mitski-shouldve-been-me.jpg" alt="Laurel Hell cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Should've Been Me</h2>
+                <p dir="auto">Mitski</p>
+                <span dir="auto">Laurel Hell</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="p53"
+            data-artist="A$AP Rocky"
+            data-album="AT.LONG.LAST.A$AP"
+            data-album-href="albums/a-ap-rocky-at-long-last-a-ap.html"
+            data-track-number="1"
+            data-p53-order="13"
+            aria-label="Holy Ghost (feat. Joe Fox) — A$AP Rocky"
+            title="Holy Ghost (feat. Joe Fox) — A$AP Rocky"
+            data-base-href="p53/asap-rocky-holy-ghost-feat-joe-fox.html"
+            href="p53/asap-rocky-holy-ghost-feat-joe-fox.html" style="--accent: #141413; --p53-order: 13; --art-primary:#e3e3e3;--art-secondary:#040304;--art-field:#6d6d6d;--art-field-soft:#454545;--art-field-ink:#f8f5ef;--art-edge-top:#1c1c1b;--art-edge-right:#1d1c1b;--art-edge-bottom:#040404;--art-edge-left:#e3e3e3;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #1c1c1b, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #1d1c1b, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #040404, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #e3e3e3, transparent 62%), transparent 52%);--art-surface:#3a3a3d;--art-soft:#eeeeee;--art-ink:#f8f5ef;--art-glow:#959595;--art-light-surface:#c6c6c6;--art-light-surface-2:#919091;--art-dark-surface:#5e5e60;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#d4d4d4;--art-control-hover:#cacaca;--art-control-ink:#1f1420;--art-edge:#ebebeb;--art-focus:#1f1420;">
+            <img src="covers/asap-rocky-holy-ghost-feat-joe-fox.jpg" alt="AT.LONG.LAST.A$AP cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Holy Ghost (feat. Joe Fox)</h2>
+                <p dir="auto">A$AP Rocky</p>
+                <span dir="auto">AT.LONG.LAST.A$AP</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="p53"
+            data-artist="Emily Haines &amp; The Soft Skeleton"
+            data-album="Knives Don&#x27;t Have Your Back"
+            data-album-href="albums/emily-haines-the-soft-skeleton-knives-don-t-have-your-back.html"
+            data-track-number="2"
+            data-p53-order="14"
+            aria-label="Doctor Blind — Emily Haines &amp; The Soft Skeleton"
+            title="Doctor Blind — Emily Haines &amp; The Soft Skeleton"
+            data-base-href="p53/emily-haines-the-soft-skeleton-doctor-blind.html"
+            href="p53/emily-haines-the-soft-skeleton-doctor-blind.html" style="--accent: #bb9b6a; --p53-order: 14; --art-primary:#bb9b6a;--art-secondary:#4d3e2a;--art-field:#bb9b6a;--art-field-soft:#917852;--art-field-ink:#1f1420;--art-edge-top:#bb9b6a;--art-edge-right:#bb9b6a;--art-edge-bottom:#bb9b6a;--art-edge-left:#bb9b6a;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #bb9b6a, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #bb9b6a, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #bb9b6a, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #bb9b6a, transparent 62%), transparent 52%);--art-surface:#312a22;--art-soft:#d5c1a3;--art-ink:#f8f5ef;--art-glow:#957a54;--art-light-surface:#d1c4b0;--art-light-surface-2:#b1aaa1;--art-dark-surface:#4f4232;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#ded3c1;--art-control-hover:#d8c8b1;--art-control-ink:#1f1420;--art-edge:#ceb794;--art-focus:#1f1420;">
+            <img src="covers/emily-haines-the-soft-skeleton-doctor-blind.jpg" alt="Knives Don't Have Your Back cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Doctor Blind</h2>
+                <p dir="auto">Emily Haines &amp; The Soft Skeleton</p>
+                <span dir="auto">Knives Don't Have Your Back</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="p53"
+            data-artist="Phantogram"
+            data-album="Memory Of A Day (Deluxe)"
+            data-album-href="albums/phantogram-memory-of-a-day-deluxe.html"
+            data-track-number="6"
+            data-p53-order="15"
+            aria-label="Running Through Colors — Phantogram"
+            title="Running Through Colors — Phantogram"
+            data-base-href="p53/phantogram-running-through-colors.html"
+            href="p53/phantogram-running-through-colors.html" style="--accent: #0a9b73; --p53-order: 15; --art-primary:#0a9b73;--art-secondary:#d40a1c;--art-field:#0a8e67;--art-field-soft:#575c4b;--art-field-ink:#1f1420;--art-edge-top:#930a3c;--art-edge-right:#0a9b73;--art-edge-bottom:#0a835c;--art-edge-left:#0a8b64;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #930a3c, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #0a9b73, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #0a835c, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #0a8b64, transparent 62%), transparent 52%);--art-surface:#0a2a24;--art-soft:#67c1a8;--art-ink:#f8f5ef;--art-glow:#516855;--art-light-surface:#93d3c1;--art-light-surface-2:#ec939b;--art-dark-surface:#0b4236;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#a7dbcd;--art-control-hover:#85cdb9;--art-control-ink:#1f1420;--art-edge:#4fb79a;--art-focus:#1f1420;">
+            <img src="covers/phantogram-running-through-colors.jpg" alt="Memory Of A Day (Deluxe) cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Running Through Colors</h2>
+                <p dir="auto">Phantogram</p>
+                <span dir="auto">Memory Of A Day (Deluxe)</span>
+            </div>
+        </a>
+        <a class="card"
+            data-tags="p53"
+            data-artist="Emily Haines &amp; The Soft Skeleton"
+            data-album="Choir of the Mind"
+            data-album-href="albums/emily-haines-the-soft-skeleton-choir-of-the-mind.html"
+            data-track-number=""
+            data-p53-order="16"
+            aria-label="Minefield of Memory — Emily Haines &amp; The Soft Skeleton"
+            title="Minefield of Memory — Emily Haines &amp; The Soft Skeleton"
+            data-base-href="p53/emily-haines-the-soft-skeleton-minefield-of-memory.html"
+            href="p53/emily-haines-the-soft-skeleton-minefield-of-memory.html" style="--accent: #d5a494; --p53-order: 16; --art-primary:#d5a494;--art-secondary:#0a3bb4;--art-field:#cc9885;--art-field-soft:#827597;--art-field-ink:#1f1420;--art-edge-top:#d5a494;--art-edge-right:#c4917d;--art-edge-bottom:#c48e7a;--art-edge-left:#d4a393;--art-rim-gradient:;--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #d5a494, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #c4917d, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #c48e7a, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #d4a393, transparent 62%), transparent 52%);--art-surface:#372c2b;--art-soft:#e5c7bd;--art-ink:#f8f5ef;--art-glow:#8e7f9f;--art-light-surface:#d5c1bb;--art-light-surface-2:#93a9de;--art-dark-surface:#584642;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#e0d0ca;--art-control-hover:#dbc4bd;--art-control-ink:#1f1420;--art-edge:#e1bdb2;--art-focus:#1f1420;">
+            <img src="covers/emily-haines-the-soft-skeleton-minefield-of-memory.jpg" alt="Choir of the Mind cover" loading="lazy" decoding="async" width="600" height="600">
+            <div class="info">
+                <h2 dir="auto">Minefield of Memory</h2>
+                <p dir="auto">Emily Haines &amp; The Soft Skeleton</p>
+                <span dir="auto">Choir of the Mind</span>
+            </div>
+        </a>
+    </div>
+    <div class="grid-empty-state" id="grid-empty-state" hidden>
+        <p>No signals match this filter yet.</p>
+        <button type="button" id="empty-clear-filter-btn">Clear filter</button>
+    </div>
+    </main>
+    <div class="wnt-dock" id="wnt-dock">
+        <section class="wnt-popover" id="wnt-popover" role="dialog" aria-labelledby="wnt-popover-title" hidden>
+            <header class="wnt-popover-head">
+                <h2 class="wnt-popover-title" id="wnt-popover-title">Ask Wnt Bot to guide you!</h2>
+                <button type="button" class="wnt-close-btn" id="wnt-close-btn" aria-label="Close WNT Bot">×</button>
+            </header>
+            <form class="wnt-form" id="wnt-bar-form" novalidate>
+                <input
+                    type="text"
+                    id="wnt-search-input"
+                    class="wnt-input"
+                    placeholder="Describe a mood, season, or sound..."
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-label="Ask Wnt Bot to guide you"
+                >
+                <button type="submit" class="wnt-submit-btn" id="wnt-ask-btn" aria-label="Ask Wnt Bot" title="Ask Wnt Bot">↵</button>
+            </form>
+            <div class="wnt-prompts" id="wnt-prompts" aria-label="Example prompts">
+                <button type="button" class="wnt-prompt-chip" data-wnt-prompt="A song that feels like December snow"><span class="wnt-prompt-arrow" aria-hidden="true">→</span><span class="wnt-prompt-text">A song that feels like December snow</span></button>
+                <button type="button" class="wnt-prompt-chip" data-wnt-prompt="Warm headphones on a freezing walk"><span class="wnt-prompt-arrow" aria-hidden="true">→</span><span class="wnt-prompt-text">Warm headphones on a freezing walk</span></button>
+                <button type="button" class="wnt-prompt-chip" data-wnt-prompt="Midnight static by a frosted window"><span class="wnt-prompt-arrow" aria-hidden="true">→</span><span class="wnt-prompt-text">Midnight static by a frosted window</span></button>
+            </div>
+            <div class="wnt-result-tray" id="wnt-result-tray" hidden aria-live="polite"></div>
+        </section>
+        <button
+            type="button"
+            class="wnt-fab"
+            id="wnt-fab"
+            aria-expanded="false"
+            aria-controls="wnt-popover"
+            aria-label="Ask Wnt Bot to guide you!"
+            title="Ask Wnt Bot to guide you!"
+        >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 64 64"
+              width="34"
+              height="34"
+              fill="none"
+              role="img"
+              aria-hidden="true"
+              class="wnt-bot"
+              id="wnt-bot-svg"
+              data-state="idle"
+            >
+              <style>
+                .wnt-bot {
+                  --wnt-ink: #18181b;
+                  --wnt-accent: #3b82f6;
+                  color: var(--wnt-ink);
+                }
+
+                @media (prefers-color-scheme: dark) {
+                  .wnt-bot:not([data-theme="light"]):not(.light) {
+                    --wnt-ink: #f4f4f5;
+                    --wnt-accent: #60a5fa;
+                  }
+                }
+
+                html[data-gsi-theme="dark"] .wnt-bot,
+                .wnt-bot[data-theme="dark"],
+                .wnt-bot.dark,
+                .dark .wnt-bot,
+                [data-theme="dark"] .wnt-bot {
+                  --wnt-ink: #f4f4f5;
+                  --wnt-accent: #60a5fa;
+                }
+
+                html[data-gsi-theme="light"] .wnt-bot,
+                .wnt-bot[data-theme="light"],
+                .wnt-bot.light,
+                .light .wnt-bot,
+                [data-theme="light"] .wnt-bot {
+                  --wnt-ink: #18181b;
+                  --wnt-accent: #3b82f6;
+                }
+
+                .wnt-stroke {
+                  fill: none;
+                  stroke: var(--wnt-ink);
+                  stroke-linecap: round;
+                  stroke-linejoin: round;
+                }
+                .wnt-head {
+                  fill: none;
+                  stroke: var(--wnt-ink);
+                  stroke-width: 4;
+                }
+                .wnt-fill,
+                .wnt-spark {
+                  fill: var(--wnt-ink);
+                  stroke: none;
+                }
+                .wnt-spark,
+                .wnt-eye,
+                .wnt-mouth,
+                .wnt-ear {
+                  transform-box: fill-box;
+                  transform-origin: center;
+                }
+                .wnt-spark {
+                  transition: fill 0.25s ease;
+                }
+
+                .wnt-bot[data-state="idle"] .wnt-eye,
+                .wnt-bot.is-idle .wnt-eye {
+                  animation: wnt-blink 4.6s infinite;
+                }
+                .wnt-bot[data-state="idle"] .wnt-spark,
+                .wnt-bot.is-idle .wnt-spark {
+                  animation: wnt-idle-breathe 3.6s ease-in-out infinite;
+                }
+
+                .wnt-bot[data-state="generating"] .wnt-spark,
+                .wnt-bot.is-generating .wnt-spark {
+                  fill: var(--wnt-accent);
+                  animation: wnt-spark-active 1.1s ease-in-out infinite;
+                }
+                .wnt-bot[data-state="generating"] .wnt-eye-left,
+                .wnt-bot.is-generating .wnt-eye-left {
+                  animation: wnt-think-eye 0.9s ease-in-out infinite;
+                }
+                .wnt-bot[data-state="generating"] .wnt-eye-right,
+                .wnt-bot.is-generating .wnt-eye-right {
+                  animation: wnt-think-eye 0.9s ease-in-out 0.22s infinite;
+                }
+                .wnt-bot[data-state="generating"] .wnt-ear,
+                .wnt-bot.is-generating .wnt-ear {
+                  animation: wnt-ear-pulse 1.1s ease-in-out infinite;
+                }
+                .wnt-bot[data-state="generating"] .wnt-mouth,
+                .wnt-bot.is-generating .wnt-mouth {
+                  animation: wnt-mouth-pulse 1.1s ease-in-out infinite;
+                }
+
+                @keyframes wnt-blink {
+                  0%, 92%, 100% { transform: scaleY(1); }
+                  95% { transform: scaleY(0.12); }
+                  98% { transform: scaleY(1); }
+                }
+                @keyframes wnt-idle-breathe {
+                  0%, 100% { transform: scale(1); opacity: 1; }
+                  50% { transform: scale(0.92); opacity: 0.78; }
+                }
+                @keyframes wnt-spark-active {
+                  0% { transform: scale(0.9) rotate(0deg); opacity: 0.85; }
+                  50% { transform: scale(1.22) rotate(90deg); opacity: 1; }
+                  100% { transform: scale(0.9) rotate(180deg); opacity: 0.85; }
+                }
+                @keyframes wnt-think-eye {
+                  0%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+                  50% { transform: translateY(-1.8px) scale(1.1); opacity: 0.65; }
+                }
+                @keyframes wnt-ear-pulse {
+                  0%, 100% { opacity: 1; transform: scaleY(1); }
+                  50% { opacity: 0.45; transform: scaleY(0.82); }
+                }
+                @keyframes wnt-mouth-pulse {
+                  0%, 100% { transform: scale(1); }
+                  50% { transform: scale(1.06, 0.92); }
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+                  .wnt-bot * { animation: none !important; }
+                }
+              </style>
+              <g class="wnt-top-winter"><g class="wnt-snowflake" aria-hidden="true"><path d="M32 2.5 V12.5 M27.7 5 L36.3 10 M36.3 5 L27.7 10" /></g><path class="wnt-stroke" d="M32 12.5 V15.5" stroke-width="3" /><path class="wnt-winter-cuff" d="M16 19.5 C21 16, 43 16, 48 19.5 L48 22.5 C42 20, 22 20, 16 22.5 Z" /><path class="wnt-winter-hat" d="M15.5 20 C18 13.5, 46 13.5, 48.5 20" /><path class="wnt-winter-hat" d="M14.5 21.2 C22 19, 42 19, 49.5 21.2" /></g><g class="wnt-top-default"><path class="wnt-spark" d="M32 3 C32 6 34 8 37 8 C34 8 32 10 32 13 C32 10 30 8 27 8 C30 8 32 6 32 3 Z" /><path class="wnt-stroke" d="M32 13 V18" stroke-width="3.5" /></g>
+              <rect class="wnt-fill wnt-ear" x="5.5" y="30" width="4.5" height="12" rx="2.25" />
+              <rect class="wnt-fill wnt-ear" x="54" y="30" width="4.5" height="12" rx="2.25" />
+              <rect class="wnt-head" x="12" y="18" width="40" height="36" rx="12" />
+              <circle class="wnt-fill wnt-eye wnt-eye-left" cx="24" cy="33" r="3.5" />
+              <circle class="wnt-fill wnt-eye wnt-eye-right" cx="40" cy="33" r="3.5" />
+              <path
+                class="wnt-stroke wnt-mouth"
+                d="M25 42 L28 46.5 C28.5 47.2 29.5 47.2 30 46.5 L32 43.5 L34 46.5 C34.5 47.2 35.5 47.2 36 46.5 L39 42"
+                stroke-width="3"
+              />
+            </svg>
+        </button>
+    </div>
+<script src="scripts/gsi-context.js?v=d4220fb163"></script>
+<script id="gsi-filter-data" type="application/json">{"personal":{"label":"Personal","description":"Songs that got tangled with memory, body, recovery, desire or some version of me.","color":"#d64b6a","playlist_url":"https://music.apple.com/tr/playlist/hip/pl.u-V9D7mR9F3pNDNqy?ls","playlist_cover":"","playlist_color":"#d64b6a","playlist_cta":"CHECK OUT THE PLAYLIST","count":9,"room_label_lines":["PERSONAL"]},"bassline":{"label":"Bassline","description":"the type'a bass that makes you zone out and vibe in. Click and figure out what makes each song special","color":"#7b5cff","playlist_url":"https://music.apple.com/tr/playlist/hip/pl.u-V9D7mR9F3pNDNqy?ls","playlist_cover":"covers/bassline-playlist.png","playlist_color":"#1e003e","playlist_cta":"CHECK OUT THE PLAYLIST","count":6,"room_label_lines":["BASSLINE"]},"ulas":{"label":"Selection","description":"the ever changing list of songs that I hand-picked for you to delve into","color":"#ff6b35","playlist_url":"https://music.apple.com/tr/playlist/hip/pl.u-V9D7mR9F3pNDNqy?ls","playlist_cover":"","playlist_color":"#ff6b35","playlist_cta":"CHECK OUT THE PLAYLIST","count":2,"room_label_lines":["SELECTION"]},"dreamy":{"label":"Dreamy","description":"A song carries the potential to make you feel like you're not breathing the same air for its duration, these songs make full use of that potential and promise to be packed with their own atmosphere.","color":"#c5c9d6","playlist_url":"https://music.apple.com/tr/playlist/dup/pl.u-mJy8gPDFN50d0Go","playlist_cover":"covers/dup_playlist_cover.webp","playlist_color":"#eeeeee","playlist_cta":"CHECK OUT THE PLAYLIST","count":6,"room_label_lines":["DREAMY"]},"bite":{"label":"Bite","description":"Careful, these songs have teeth! But they're quite fun to listen to if you keep your distance. Please do not feed them, though.","color":"#d8d34a","playlist_url":"https://music.apple.com/tr/playlist/bite/pl.u-76oNl2mTvXYjY4g","playlist_cover":"covers/bite_playlist_cover.webp","playlist_color":"#c4c34a","playlist_cta":"CHECK OUT THE PLAYLIST","count":2,"room_label_lines":["BITE","BITE","BITE"]},"pop":{"label":"Pop","description":"Uplifting, beautifully mixed, stupid but with identity","color":"#49d9ef","playlist_url":"https://music.apple.com/tr/playlist/pl.u-aZb0k79F1Mr5r9W?a=join&it=vpMwQBYSvA1x1GjfgN1DG&l=tr","playlist_cover":"covers/POP_playlist_cover.webp","playlist_color":"#3fd0ff","playlist_cta":"CHECK OUT THE PLAYLIST","count":1,"room_label_lines":["POP"]},"distortion":{"label":"Distortion","description":"Tracks that let the riffs breathe, sometimes so much so that you won't hear the lyrics. But that's part of the fun, right?","color":"#665cf0","playlist_url":"https://music.apple.com/tr/playlist/bop/pl.u-DdAN8AdC0VX2XyW","playlist_cover":"covers/bop_playlist_cover.webp","playlist_color":"#00003f","playlist_cta":"CHECK OUT THE PLAYLIST","count":5,"room_label_lines":["DISTORTION"]},"p53":{"label":"P53","description":"Songs that have made an appearance on the radio, all in one place. Read more about them, or check out their transmissions.","color":"#ff4fa3","playlist_url":"https://music.apple.com/tr/playlist/radio-p53/pl.u-DdAN8P6t0VX2XyW","playlist_cover":"covers/P53_cover-runtime.webp","playlist_color":"#8b9d73","playlist_cta":"CHECK OUT THE PLAYLIST","count":18,"room_label_lines":["P53"]}}</script>
+<script src="scripts/home-state.js?v=d53ceb9ecf"></script>
+<script src="scripts/home-layout.js?v=6d09d4470e"></script>
+<script src="scripts/home-format.js?v=c4861a0f55"></script>
+<script src="scripts/home-filters.js?v=fbdfaaa180"></script>
+<script src="scripts/wnt-bot.js?v=7aebf5fc45"></script>
+<script src="scripts/home-page.js?v=e50687688a"></script>
+<script src="scripts/ambient-canvas.js?v=08054d8861" defer></script>
+<script src="scripts/winter-edition.js?v=5459d934d3" defer></script>
+</body>
+</html>

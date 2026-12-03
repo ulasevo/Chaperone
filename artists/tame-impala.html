@@ -1,0 +1,59 @@
+<!-- Artist template: identity field, grouped albums, and remaining signals. -->
+<!DOCTYPE html>
+<html lang="en" data-season="winter" data-season-config="winter"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0d0d0f"><link rel="preload" href="../fonts/SpaceGrotesk-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin><script>
+    (() => {
+        try {
+            const root = document.documentElement;
+            const qs = new URLSearchParams(window.location.search);
+            const safeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+            const param = qs.get("theme");
+            const stored = safeGet("gsi-theme");
+            const choice = param || stored || "dark";
+            root.dataset.gsiTheme = (choice === "light") ? "light" : "dark";
+            const normSeason = (v) => {
+                const c = String(v || "").trim().toLowerCase();
+                return (c === "none" || c === "off" || c === "normal") ? "default" : c;
+            };
+            const inWinterRange = () => {
+                const d = new Date();
+                const md = (d.getMonth() + 1) * 100 + d.getDate();
+                return md >= 1201 || md <= 105;
+            };
+            const qSeason = normSeason(qs.get("season"));
+            const sSeason = normSeason(safeGet("gsi-season-override"));
+            const cSeason = normSeason(root.dataset.seasonConfig);
+            if (qSeason === "auto") {
+                root.dataset.season = inWinterRange() ? "winter" : "default";
+            } else if (qSeason) {
+                root.dataset.season = qSeason;
+            } else if (sSeason && sSeason !== "auto") {
+                root.dataset.season = sSeason;
+            } else if (cSeason && cSeason !== "auto") {
+                root.dataset.season = cSeason;
+            } else {
+                root.dataset.season = inWinterRange() ? "winter" : "default";
+            }
+            if ((qs.get("id") || qs.get("gift") || "").trim()) {
+                root.dataset.giftGate = "pending";
+                const wraps = {
+                    gluhwein: "#240811",
+                    evergreen: "#0b1e16",
+                    "black-ice": "#0a1019",
+                    tinsel: "#1a120a",
+                    "archival-frost": "#ece7df",
+                };
+                const w = String(qs.get("w") || "").trim().toLowerCase();
+                if (wraps[w]) root.style.setProperty("--gift-pending-bg", wraps[w]);
+            }
+        } catch {}
+    })();
+    </script>
+    <script src="../scripts/season-registry.js" defer></script>
+    <script src="../scripts/motion.js?v=5e768202ab" blocking="render"></script><script src="../scripts/theme-mode.js?v=f67544db12" defer></script><link rel="icon" href="../covers/GSI_favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles/gsi-tokens.css?v=d82e318a87"><link rel="stylesheet" href="../styles/art-room.css?v=898cb03faf"><title>Tame Impala — Chaperone</title><link rel="stylesheet" href="../styles/artist-room.css?v=720068bd7f"><link rel="stylesheet" href="../styles/artist-art.css?v=711ec7d102"><link rel="stylesheet" href="../styles/theme-mode.css?v=60eca49970"></head><body class="art-room artist-room" style="--art-primary:#65526b;--art-secondary:#12130d;--art-field:#65536a;--art-field-soft:#453b47;--art-field-ink:#f8f5ef;--art-edge-top:#12130d;--art-edge-right:#12130d;--art-edge-bottom:#5c4c63;--art-edge-left:#5d4d63;--art-rim-gradient:radial-gradient(ellipse at 8% 3%, color-mix(in srgb, #785e54, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 8%, color-mix(in srgb, #1d1b1c, transparent 62%), transparent 52%),radial-gradient(ellipse at 8% 97%, color-mix(in srgb, #554758, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 8%, color-mix(in srgb, #4c3555, transparent 62%), transparent 52%),radial-gradient(ellipse at 20% 3%, color-mix(in srgb, #5d4751, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 20%, color-mix(in srgb, #342841, transparent 62%), transparent 52%),radial-gradient(ellipse at 20% 97%, color-mix(in srgb, #5c4e63, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 20%, color-mix(in srgb, #6c455b, transparent 62%), transparent 52%),radial-gradient(ellipse at 32% 3%, color-mix(in srgb, #3f3054, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 32%, color-mix(in srgb, #56465c, transparent 62%), transparent 52%),radial-gradient(ellipse at 32% 97%, color-mix(in srgb, #69566e, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 32%, color-mix(in srgb, #625167, transparent 62%), transparent 52%),radial-gradient(ellipse at 44% 3%, color-mix(in srgb, #46325a, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 44%, color-mix(in srgb, #614f66, transparent 62%), transparent 52%),radial-gradient(ellipse at 44% 97%, color-mix(in srgb, #725a7a, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 44%, color-mix(in srgb, #615066, transparent 62%), transparent 52%),radial-gradient(ellipse at 56% 3%, color-mix(in srgb, #3e2e4f, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 56%, color-mix(in srgb, #594960, transparent 62%), transparent 52%),radial-gradient(ellipse at 56% 97%, color-mix(in srgb, #876d8b, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 56%, color-mix(in srgb, #5e4f63, transparent 62%), transparent 52%),radial-gradient(ellipse at 68% 3%, color-mix(in srgb, #2f263b, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 68%, color-mix(in srgb, #725c76, transparent 62%), transparent 52%),radial-gradient(ellipse at 68% 97%, color-mix(in srgb, #816047, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 68%, color-mix(in srgb, #564959, transparent 62%), transparent 52%),radial-gradient(ellipse at 80% 3%, color-mix(in srgb, #6a543f, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 80%, color-mix(in srgb, #6c5671, transparent 62%), transparent 52%),radial-gradient(ellipse at 80% 97%, color-mix(in srgb, #4a3f49, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 80%, color-mix(in srgb, #554759, transparent 62%), transparent 52%),radial-gradient(ellipse at 92% 3%, color-mix(in srgb, #1b1a17, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 92%, color-mix(in srgb, #6f5b74, transparent 62%), transparent 52%),radial-gradient(ellipse at 92% 97%, color-mix(in srgb, #634f68, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 92%, color-mix(in srgb, #625566, transparent 62%), transparent 52%);--art-section-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #12130d, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #12130d, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #5c4c63, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #5d4d63, transparent 62%), transparent 52%);--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #12130d, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #12130d, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #5c4c63, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #5d4d63, transparent 62%), transparent 52%);--art-surface:#1e1a22;--art-soft:#a094a3;--art-ink:#f8f5ef;--art-glow:#483c4a;--art-light-surface:#bbb3be;--art-light-surface-2:#979795;--art-dark-surface:#2e2733;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#c8c1ca;--art-control-hover:#b2a9b5;--art-control-ink:#1f1420;--art-edge:#908294;--art-focus:#f8f5ef;--art-image:url(&quot;../artist-assets/tame-impala.jpg&quot;);"><a class="skip-link" href="#main-content">Skip to artist</a><main id="main-content"><nav class="artist-path floating-path" aria-label="Chaperone path"><a id="artist-archive-return" href="../index.html" aria-label="Chaperone home" title="Chaperone"><span class="gsi-home-mark" data-gsi-mark="favicon-slot"><span class="gsi-home-mark-icon" aria-hidden="true"><img src="../covers/GSI_favicon.svg" alt="" width="19" height="19" loading="eager" decoding="async"></span></span></a><span id="artist-context-separator" class="trace-separator" hidden aria-hidden="true">→</span><a id="artist-filter-return" hidden href="../index.html"></a></nav><header class="artist-heading has-artist-image"><figure class="artist-image-header"><img class="artist-image" src="../artist-assets/tame-impala.jpg" alt="Tame Impala artist image" width="1000" height="1000" loading="eager" fetchpriority="high" decoding="async"></figure><div class="artist-heading-copy"><span>ARTIST SIGNALS / 01</span><h1 dir="auto">Tame Impala</h1></div></header><section class="album-stack" style="--accent:#5d4b63">
+                <header><img src="../covers/tame-impala-let-it-happen.jpg" alt="Currents cover" loading="lazy" decoding="async" width="600" height="600"><div style="min-width:0"><span class="album-stack-kicker" style="display:block;margin-bottom:6px;font-size:9px;font-weight:950;letter-spacing:.18em">ALBUM</span><h2 dir="auto"><a class="album-title-link" data-context-base-href="../albums/tame-impala-currents.html" href="../albums/tame-impala-currents.html">Currents</a></h2></div></header>
+                <div><a class="album-entry" data-entry-base-href="../entries/tame-impala-let-it-happen.html" href="../entries/tame-impala-let-it-happen.html?artist=tame-impala" style="--accent:#5d4b63">
+                    <span class="album-entry-mark" aria-hidden="true"></span>
+                    <div class="album-entry-meta"><h3>Let It Happen</h3><small class="album-entry-arc">TRACK 01 OF 13</small></div>
+                    <b class="album-entry-chevron" aria-hidden="true">›</b>
+                </a></div>
+            </section><section class="artist-signals"></section></main><script id="artist-room-data" type="application/json">{"filterKeys":["personal","bassline","ulas","dreamy","bite","pop","distortion","p53"],"filterLabels":{"personal":"Personal","bassline":"Bassline","ulas":"Selection","dreamy":"Dreamy","bite":"Bite","pop":"Pop","distortion":"Distortion","p53":"P53"},"artistSlug":"tame-impala"}</script><script src="../scripts/gsi-context.js?v=d4220fb163"></script><script src="../scripts/artist-room.js?v=ba85324f2d"></script></body></html>

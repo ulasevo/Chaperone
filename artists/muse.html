@@ -1,0 +1,59 @@
+<!-- Artist template: identity field, grouped albums, and remaining signals. -->
+<!DOCTYPE html>
+<html lang="en" data-season="winter" data-season-config="winter"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0d0d0f"><link rel="preload" href="../fonts/SpaceGrotesk-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin><script>
+    (() => {
+        try {
+            const root = document.documentElement;
+            const qs = new URLSearchParams(window.location.search);
+            const safeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+            const param = qs.get("theme");
+            const stored = safeGet("gsi-theme");
+            const choice = param || stored || "dark";
+            root.dataset.gsiTheme = (choice === "light") ? "light" : "dark";
+            const normSeason = (v) => {
+                const c = String(v || "").trim().toLowerCase();
+                return (c === "none" || c === "off" || c === "normal") ? "default" : c;
+            };
+            const inWinterRange = () => {
+                const d = new Date();
+                const md = (d.getMonth() + 1) * 100 + d.getDate();
+                return md >= 1201 || md <= 105;
+            };
+            const qSeason = normSeason(qs.get("season"));
+            const sSeason = normSeason(safeGet("gsi-season-override"));
+            const cSeason = normSeason(root.dataset.seasonConfig);
+            if (qSeason === "auto") {
+                root.dataset.season = inWinterRange() ? "winter" : "default";
+            } else if (qSeason) {
+                root.dataset.season = qSeason;
+            } else if (sSeason && sSeason !== "auto") {
+                root.dataset.season = sSeason;
+            } else if (cSeason && cSeason !== "auto") {
+                root.dataset.season = cSeason;
+            } else {
+                root.dataset.season = inWinterRange() ? "winter" : "default";
+            }
+            if ((qs.get("id") || qs.get("gift") || "").trim()) {
+                root.dataset.giftGate = "pending";
+                const wraps = {
+                    gluhwein: "#240811",
+                    evergreen: "#0b1e16",
+                    "black-ice": "#0a1019",
+                    tinsel: "#1a120a",
+                    "archival-frost": "#ece7df",
+                };
+                const w = String(qs.get("w") || "").trim().toLowerCase();
+                if (wraps[w]) root.style.setProperty("--gift-pending-bg", wraps[w]);
+            }
+        } catch {}
+    })();
+    </script>
+    <script src="../scripts/season-registry.js" defer></script>
+    <script src="../scripts/motion.js?v=5e768202ab" blocking="render"></script><script src="../scripts/theme-mode.js?v=f67544db12" defer></script><link rel="icon" href="../covers/GSI_favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles/gsi-tokens.css?v=d82e318a87"><link rel="stylesheet" href="../styles/art-room.css?v=898cb03faf"><title>Muse — Chaperone</title><link rel="stylesheet" href="../styles/artist-room.css?v=720068bd7f"><link rel="stylesheet" href="../styles/artist-art.css?v=711ec7d102"><link rel="stylesheet" href="../styles/theme-mode.css?v=60eca49970"></head><body class="art-room artist-room" style="--art-primary:#c3c4c4;--art-secondary:#d4d5d5;--art-field:#babcbb;--art-field-soft:#c4c6c5;--art-field-ink:#1f1420;--art-edge-top:#c3c6ca;--art-edge-right:#babcbc;--art-edge-bottom:#b3b5b3;--art-edge-left:#b2b4b4;--art-rim-gradient:radial-gradient(ellipse at 8% 3%, color-mix(in srgb, #b6bbc4, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 8%, color-mix(in srgb, #707d8f, transparent 62%), transparent 52%),radial-gradient(ellipse at 8% 97%, color-mix(in srgb, #8c949f, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 8%, color-mix(in srgb, #abb2bd, transparent 62%), transparent 52%),radial-gradient(ellipse at 20% 3%, color-mix(in srgb, #adb3b8, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 20%, color-mix(in srgb, #999da1, transparent 62%), transparent 52%),radial-gradient(ellipse at 20% 97%, color-mix(in srgb, #abaca7, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 20%, color-mix(in srgb, #b9bdc0, transparent 62%), transparent 52%),radial-gradient(ellipse at 32% 3%, color-mix(in srgb, #c4c7ca, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 32%, color-mix(in srgb, #7c8390, transparent 62%), transparent 52%),radial-gradient(ellipse at 32% 97%, color-mix(in srgb, #7b7e86, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 32%, color-mix(in srgb, #c0c4c8, transparent 62%), transparent 52%),radial-gradient(ellipse at 44% 3%, color-mix(in srgb, #bcbebe, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 44%, color-mix(in srgb, #c4c6c8, transparent 62%), transparent 52%),radial-gradient(ellipse at 44% 97%, color-mix(in srgb, #41475b, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 44%, color-mix(in srgb, #b6b9bb, transparent 62%), transparent 52%),radial-gradient(ellipse at 56% 3%, color-mix(in srgb, #adb3b9, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 56%, color-mix(in srgb, #5e6f86, transparent 62%), transparent 52%),radial-gradient(ellipse at 56% 97%, color-mix(in srgb, #adadaa, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 56%, color-mix(in srgb, #b7babb, transparent 62%), transparent 52%),radial-gradient(ellipse at 68% 3%, color-mix(in srgb, #abafae, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 68%, color-mix(in srgb, #afb1b0, transparent 62%), transparent 52%),radial-gradient(ellipse at 68% 97%, color-mix(in srgb, #6d7582, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 68%, color-mix(in srgb, #8491a2, transparent 62%), transparent 52%),radial-gradient(ellipse at 80% 3%, color-mix(in srgb, #8c949e, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 80%, color-mix(in srgb, #838e9b, transparent 62%), transparent 52%),radial-gradient(ellipse at 80% 97%, color-mix(in srgb, #abafae, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 80%, color-mix(in srgb, #bbc1c7, transparent 62%), transparent 52%),radial-gradient(ellipse at 92% 3%, color-mix(in srgb, #818c9a, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 92%, color-mix(in srgb, #a4a7a7, transparent 62%), transparent 52%),radial-gradient(ellipse at 92% 97%, color-mix(in srgb, #979ea5, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 92%, color-mix(in srgb, #878f99, transparent 62%), transparent 52%);--art-section-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #c3c6ca, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #babcbc, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #b3b5b3, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #b2b4b4, transparent 62%), transparent 52%);--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #c3c6ca, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #babcbc, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #b3b5b3, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #b2b4b4, transparent 62%), transparent 52%);--art-surface:#333336;--art-soft:#dadada;--art-ink:#f8f5ef;--art-glow:#c9caca;--art-light-surface:#c6c6c6;--art-light-surface-2:#c5c6c6;--art-dark-surface:#525254;--art-light-ink:#1f1420;--art-section-ink:#1f1420;--art-dark-ink:#f8f5ef;--art-control:#d3d4d4;--art-control-hover:#c9caca;--art-control-ink:#1f1420;--art-edge:#d4d5d5;--art-focus:#1f1420;--art-image:url(&quot;../artist-assets/muse.jpg&quot;);"><a class="skip-link" href="#main-content">Skip to artist</a><main id="main-content"><nav class="artist-path floating-path" aria-label="Chaperone path"><a id="artist-archive-return" href="../index.html" aria-label="Chaperone home" title="Chaperone"><span class="gsi-home-mark" data-gsi-mark="favicon-slot"><span class="gsi-home-mark-icon" aria-hidden="true"><img src="../covers/GSI_favicon.svg" alt="" width="19" height="19" loading="eager" decoding="async"></span></span></a><span id="artist-context-separator" class="trace-separator" hidden aria-hidden="true">→</span><a id="artist-filter-return" hidden href="../index.html"></a></nav><header class="artist-heading has-artist-image"><figure class="artist-image-header"><img class="artist-image" src="../artist-assets/muse.jpg" alt="Muse artist image" width="1000" height="1000" loading="eager" fetchpriority="high" decoding="async"></figure><div class="artist-heading-copy"><span>ARTIST SIGNALS / 01</span><h1 dir="auto">Muse</h1></div></header><section class="album-stack" style="--accent:#c3c4c3">
+                <header><img src="../covers/muse-sing-for-absolution.jpg" alt="Absolution cover" loading="lazy" decoding="async" width="600" height="600"><div style="min-width:0"><span class="album-stack-kicker" style="display:block;margin-bottom:6px;font-size:9px;font-weight:950;letter-spacing:.18em">ALBUM</span><h2 dir="auto"><a class="album-title-link" data-context-base-href="../albums/muse-absolution.html" href="../albums/muse-absolution.html">Absolution</a></h2></div></header>
+                <div><a class="album-entry" data-entry-base-href="../entries/muse-sing-for-absolution.html" href="../entries/muse-sing-for-absolution.html?artist=muse" style="--accent:#c3c4c3">
+                    <span class="album-entry-mark" aria-hidden="true"></span>
+                    <div class="album-entry-meta"><h3>Sing For Absolution</h3><small class="album-entry-arc">TRACK 04 OF 15</small></div>
+                    <b class="album-entry-chevron" aria-hidden="true">›</b>
+                </a></div>
+            </section><section class="artist-signals"></section></main><script id="artist-room-data" type="application/json">{"filterKeys":["personal","bassline","ulas","dreamy","bite","pop","distortion","p53"],"filterLabels":{"personal":"Personal","bassline":"Bassline","ulas":"Selection","dreamy":"Dreamy","bite":"Bite","pop":"Pop","distortion":"Distortion","p53":"P53"},"artistSlug":"muse"}</script><script src="../scripts/gsi-context.js?v=d4220fb163"></script><script src="../scripts/artist-room.js?v=ba85324f2d"></script></body></html>

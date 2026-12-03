@@ -1,0 +1,723 @@
+{
+  "schema": 1,
+  "description": "Generated GSI route relationships and expected outputs; review prose is never included.",
+  "relationships": {
+    "entries": [
+      {
+        "slug": "arctic-monkeys-perhaps-vampires-is-a-bit-strong-but",
+        "signal_id": "sig-6d43a9d9fa97dd94bad0",
+        "href": "entries/arctic-monkeys-perhaps-vampires-is-a-bit-strong-but.html"
+      },
+      {
+        "slug": "arctic-monkeys-secret-door",
+        "signal_id": "sig-488417fc9197580ccefe",
+        "href": "entries/arctic-monkeys-secret-door.html"
+      },
+      {
+        "slug": "beach-house-wishes",
+        "signal_id": "sig-83e9035ff69b1b3ab293",
+        "href": "entries/beach-house-wishes.html"
+      },
+      {
+        "slug": "broken-social-scene-this-briefest-kiss",
+        "signal_id": "sig-bf810a6c238ccffd7e7d",
+        "href": "entries/broken-social-scene-this-briefest-kiss.html"
+      },
+      {
+        "slug": "james-blake-barefoot-in-the-park-feat-rosal-a",
+        "signal_id": "sig-c994e28c8aec6e515494",
+        "href": "entries/james-blake-barefoot-in-the-park-feat-rosal-a.html"
+      },
+      {
+        "slug": "k-flay-time-for-you",
+        "signal_id": "sig-0d00b65514adb29066c6",
+        "href": "entries/k-flay-time-for-you.html"
+      },
+      {
+        "slug": "kanye-west-champion",
+        "signal_id": "sig-d75b33d552c06d0c2010",
+        "href": "entries/kanye-west-champion.html"
+      },
+      {
+        "slug": "kendrick-lamar-tv-off",
+        "signal_id": "sig-179cf5fc59b11701b497",
+        "href": "entries/kendrick-lamar-tv-off.html"
+      },
+      {
+        "slug": "matt-maeson-stubborn-as-religion",
+        "signal_id": "sig-cad08a62f820d0cf19f2",
+        "href": "entries/matt-maeson-stubborn-as-religion.html"
+      },
+      {
+        "slug": "matt-maeson-year-after-year",
+        "signal_id": "sig-f914efdefe1ae05178b4",
+        "href": "entries/matt-maeson-year-after-year.html"
+      },
+      {
+        "slug": "metric-antigravity",
+        "signal_id": "sig-5cce157a10200f301fe2",
+        "href": "entries/metric-antigravity.html"
+      },
+      {
+        "slug": "metric-as-if-you-re-here",
+        "signal_id": "sig-97033b94fbb116ccbc38",
+        "href": "entries/metric-as-if-you-re-here.html"
+      },
+      {
+        "slug": "metric-clouds-to-break",
+        "signal_id": "sig-8dacc09b450df41a8e1b",
+        "href": "entries/metric-clouds-to-break.html"
+      },
+      {
+        "slug": "metric-combat-baby",
+        "signal_id": "sig-7d1e74978a7e10b57ee1",
+        "href": "entries/metric-combat-baby.html"
+      },
+      {
+        "slug": "metric-crush-forever",
+        "signal_id": "sig-e03e1d53f0f6a658ac40",
+        "href": "entries/metric-crush-forever.html"
+      },
+      {
+        "slug": "metric-empty",
+        "signal_id": "sig-77f2bab901f777614d7a",
+        "href": "entries/metric-empty.html"
+      },
+      {
+        "slug": "metric-loyal",
+        "signal_id": "sig-0e1e778d1a66f13fa417",
+        "href": "entries/metric-loyal.html"
+      },
+      {
+        "slug": "metric-moral-compass",
+        "signal_id": "sig-3cd640dd267716a95dc9",
+        "href": "entries/metric-moral-compass.html"
+      },
+      {
+        "slug": "metric-poster-of-a-girl",
+        "signal_id": "sig-19b7748819b25af0faa5",
+        "href": "entries/metric-poster-of-a-girl.html"
+      },
+      {
+        "slug": "metric-time-is-a-bomb",
+        "signal_id": "sig-6ab3d531ffd60454e93e",
+        "href": "entries/metric-time-is-a-bomb.html"
+      },
+      {
+        "slug": "metric-too-little-too-late",
+        "signal_id": "sig-c642f8e16bafd04b2a18",
+        "href": "entries/metric-too-little-too-late.html"
+      },
+      {
+        "slug": "metric-victim-of-luck",
+        "signal_id": "sig-120763fe2a870c4c799a",
+        "href": "entries/metric-victim-of-luck.html"
+      },
+      {
+        "slug": "metric-wild-rut",
+        "signal_id": "sig-6972bfb6fea54fcf2d51",
+        "href": "entries/metric-wild-rut.html"
+      },
+      {
+        "slug": "michael-jackson-thriller",
+        "signal_id": "sig-37c39743cfe83ed11df7",
+        "href": "entries/michael-jackson-thriller.html"
+      },
+      {
+        "slug": "miki-matsubara-mayonaka-no-door-stay-with-me",
+        "signal_id": "sig-bed0a3bd996d1b80b7e0",
+        "href": "entries/miki-matsubara-mayonaka-no-door-stay-with-me.html"
+      },
+      {
+        "slug": "mitski-first-love-late-spring",
+        "signal_id": "sig-72e87ce4192406d8bc61",
+        "href": "entries/mitski-first-love-late-spring.html"
+      },
+      {
+        "slug": "muse-sing-for-absolution",
+        "signal_id": "sig-1f07db54107aae82b224",
+        "href": "entries/muse-sing-for-absolution.html"
+      },
+      {
+        "slug": "royal-blood-little-monster",
+        "signal_id": "sig-c1d33af2ac7d766da276",
+        "href": "entries/royal-blood-little-monster.html"
+      },
+      {
+        "slug": "royal-blood-ten-tonne-skeleton",
+        "signal_id": "sig-c43f7513f87012ff4992",
+        "href": "entries/royal-blood-ten-tonne-skeleton.html"
+      },
+      {
+        "slug": "silversun-pickups-skin-graph",
+        "signal_id": "sig-22278768ea27940e0aa6",
+        "href": "entries/silversun-pickups-skin-graph.html"
+      },
+      {
+        "slug": "slowdive-sugar-for-the-pill",
+        "signal_id": "sig-7fba7be4a804ebf32fa5",
+        "href": "entries/slowdive-sugar-for-the-pill.html"
+      },
+      {
+        "slug": "tame-impala-let-it-happen",
+        "signal_id": "sig-90abee289953c47653c3",
+        "href": "entries/tame-impala-let-it-happen.html"
+      },
+      {
+        "slug": "the-black-keys-10-lovers",
+        "signal_id": "sig-02d3319aa5dd41e5a570",
+        "href": "entries/the-black-keys-10-lovers.html"
+      },
+      {
+        "slug": "travis-scott-coffee-bean",
+        "signal_id": "sig-08871cf06eff8ea14b6d",
+        "href": "entries/travis-scott-coffee-bean.html"
+      },
+      {
+        "slug": "travis-scott-through-the-late-night",
+        "signal_id": "sig-8588300e1ec13d082647",
+        "href": "entries/travis-scott-through-the-late-night.html"
+      },
+      {
+        "slug": "tyler-the-creator-november",
+        "signal_id": "sig-478434a3ac9d9a730cd7",
+        "href": "entries/tyler-the-creator-november.html"
+      },
+      {
+        "slug": "wet-leg-mangetout",
+        "signal_id": "sig-d8e5374800f2310ee658",
+        "href": "entries/wet-leg-mangetout.html"
+      }
+    ],
+    "p53": [
+      {
+        "slug": "arctic-monkeys-secret-door",
+        "signal_id": "sig-488417fc9197580ccefe",
+        "href": "p53/arctic-monkeys-secret-door.html"
+      },
+      {
+        "slug": "asap-rocky-holy-ghost-feat-joe-fox",
+        "signal_id": "sig-889cc54187e1b3a786e1",
+        "href": "p53/asap-rocky-holy-ghost-feat-joe-fox.html"
+      },
+      {
+        "slug": "beach-house-new-year",
+        "signal_id": "sig-375aa22843a9b34a2507",
+        "href": "p53/beach-house-new-year.html"
+      },
+      {
+        "slug": "david-bowie-lazarus",
+        "signal_id": "sig-02a36b8c8c1f22627bdc",
+        "href": "p53/david-bowie-lazarus.html"
+      },
+      {
+        "slug": "depeche-mode-personal-jesus",
+        "signal_id": "sig-219356fe89e8c7d81727",
+        "href": "p53/depeche-mode-personal-jesus.html"
+      },
+      {
+        "slug": "emily-haines-the-soft-skeleton-doctor-blind",
+        "signal_id": "sig-984b20506ec37e1bfd98",
+        "href": "p53/emily-haines-the-soft-skeleton-doctor-blind.html"
+      },
+      {
+        "slug": "emily-haines-the-soft-skeleton-minefield-of-memory",
+        "signal_id": "sig-c96186d66c941a58cfc0",
+        "href": "p53/emily-haines-the-soft-skeleton-minefield-of-memory.html"
+      },
+      {
+        "slug": "kendrick-lamar-god",
+        "signal_id": "sig-be92c2e5c2eb853ed8d5",
+        "href": "p53/kendrick-lamar-god.html"
+      },
+      {
+        "slug": "massive-attack-psyche",
+        "signal_id": "sig-dd86a3af673e0584ef35",
+        "href": "p53/massive-attack-psyche.html"
+      },
+      {
+        "slug": "matt-maeson-stubborn-as-religion",
+        "signal_id": "sig-cad08a62f820d0cf19f2",
+        "href": "p53/matt-maeson-stubborn-as-religion.html"
+      },
+      {
+        "slug": "metric-the-twist",
+        "signal_id": "sig-28ac093f9610c697695f",
+        "href": "p53/metric-the-twist.html"
+      },
+      {
+        "slug": "metric-too-little-too-late",
+        "signal_id": "sig-c642f8e16bafd04b2a18",
+        "href": "p53/metric-too-little-too-late.html"
+      },
+      {
+        "slug": "miki-matsubara-mayonaka-no-door-stay-with-me",
+        "signal_id": "sig-bed0a3bd996d1b80b7e0",
+        "href": "p53/miki-matsubara-mayonaka-no-door-stay-with-me.html"
+      },
+      {
+        "slug": "mitski-shouldve-been-me",
+        "signal_id": "sig-92320d5c5fa3df763f9b",
+        "href": "p53/mitski-shouldve-been-me.html"
+      },
+      {
+        "slug": "peter-murphy-the-prince-old-lady-shade",
+        "signal_id": "sig-545a3a2034e484d4eed1",
+        "href": "p53/peter-murphy-the-prince-old-lady-shade.html"
+      },
+      {
+        "slug": "phantogram-running-through-colors",
+        "signal_id": "sig-dfdc9ad0da83c56dff64",
+        "href": "p53/phantogram-running-through-colors.html"
+      },
+      {
+        "slug": "wet-leg-mangetout",
+        "signal_id": "sig-d8e5374800f2310ee658",
+        "href": "p53/wet-leg-mangetout.html"
+      },
+      {
+        "slug": "yeah-yeah-yeahs-slave",
+        "signal_id": "sig-c73781a45b932a554ffa",
+        "href": "p53/yeah-yeah-yeahs-slave.html"
+      }
+    ],
+    "artists": [
+      {
+        "artist": "A$AP Rocky",
+        "href": "artists/a-ap-rocky.html"
+      },
+      {
+        "artist": "Arctic Monkeys",
+        "href": "artists/arctic-monkeys.html"
+      },
+      {
+        "artist": "Beach House",
+        "href": "artists/beach-house.html"
+      },
+      {
+        "artist": "Broken Social Scene",
+        "href": "artists/broken-social-scene.html"
+      },
+      {
+        "artist": "David Bowie",
+        "href": "artists/david-bowie.html"
+      },
+      {
+        "artist": "Depeche Mode",
+        "href": "artists/depeche-mode.html"
+      },
+      {
+        "artist": "Emily Haines & The Soft Skeleton",
+        "href": "artists/emily-haines-the-soft-skeleton.html"
+      },
+      {
+        "artist": "James Blake",
+        "href": "artists/james-blake.html"
+      },
+      {
+        "artist": "K.Flay",
+        "href": "artists/k-flay.html"
+      },
+      {
+        "artist": "Kanye West",
+        "href": "artists/kanye-west.html"
+      },
+      {
+        "artist": "Kendrick Lamar",
+        "href": "artists/kendrick-lamar.html"
+      },
+      {
+        "artist": "Massive Attack",
+        "href": "artists/massive-attack.html"
+      },
+      {
+        "artist": "Matt Maeson",
+        "href": "artists/matt-maeson.html"
+      },
+      {
+        "artist": "Metric",
+        "href": "artists/metric.html"
+      },
+      {
+        "artist": "Michael Jackson",
+        "href": "artists/michael-jackson.html"
+      },
+      {
+        "artist": "Miki Matsubara",
+        "href": "artists/miki-matsubara.html"
+      },
+      {
+        "artist": "Mitski",
+        "href": "artists/mitski.html"
+      },
+      {
+        "artist": "Muse",
+        "href": "artists/muse.html"
+      },
+      {
+        "artist": "Peter Murphy",
+        "href": "artists/peter-murphy.html"
+      },
+      {
+        "artist": "Phantogram",
+        "href": "artists/phantogram.html"
+      },
+      {
+        "artist": "Royal Blood",
+        "href": "artists/royal-blood.html"
+      },
+      {
+        "artist": "Silversun Pickups",
+        "href": "artists/silversun-pickups.html"
+      },
+      {
+        "artist": "Slowdive",
+        "href": "artists/slowdive.html"
+      },
+      {
+        "artist": "Tame Impala",
+        "href": "artists/tame-impala.html"
+      },
+      {
+        "artist": "The Black Keys",
+        "href": "artists/the-black-keys.html"
+      },
+      {
+        "artist": "Travis Scott",
+        "href": "artists/travis-scott.html"
+      },
+      {
+        "artist": "Tyler, The Creator",
+        "href": "artists/tyler-the-creator.html"
+      },
+      {
+        "artist": "Wet Leg",
+        "href": "artists/wet-leg.html"
+      },
+      {
+        "artist": "Yeah Yeah Yeahs",
+        "href": "artists/yeah-yeah-yeahs.html"
+      }
+    ],
+    "albums": [
+      {
+        "artist": "A$AP Rocky",
+        "album": "AT.LONG.LAST.A$AP",
+        "href": "albums/a-ap-rocky-at-long-last-a-ap.html"
+      },
+      {
+        "artist": "Arctic Monkeys",
+        "album": "Humbug (Bonus Track Version)",
+        "href": "albums/arctic-monkeys-humbug-bonus-track-version.html"
+      },
+      {
+        "artist": "Arctic Monkeys",
+        "album": "Whatever People Say I Am, That's What I'm Not",
+        "href": "albums/arctic-monkeys-whatever-people-say-i-am-that-s-what-i-m-not.html"
+      },
+      {
+        "artist": "Beach House",
+        "album": "Bloom",
+        "href": "albums/beach-house-bloom.html"
+      },
+      {
+        "artist": "Broken Social Scene",
+        "album": "Remember The Humans",
+        "href": "albums/broken-social-scene-remember-the-humans.html"
+      },
+      {
+        "artist": "David Bowie",
+        "album": "Blackstar",
+        "href": "albums/david-bowie-blackstar.html"
+      },
+      {
+        "artist": "Depeche Mode",
+        "album": "Violator (Deluxe)",
+        "href": "albums/depeche-mode-violator-deluxe.html"
+      },
+      {
+        "artist": "Emily Haines & The Soft Skeleton",
+        "album": "Choir of the Mind",
+        "href": "albums/emily-haines-the-soft-skeleton-choir-of-the-mind.html"
+      },
+      {
+        "artist": "Emily Haines & The Soft Skeleton",
+        "album": "Knives Don't Have Your Back",
+        "href": "albums/emily-haines-the-soft-skeleton-knives-don-t-have-your-back.html"
+      },
+      {
+        "artist": "James Blake",
+        "album": "Assume Form (Deluxe)",
+        "href": "albums/james-blake-assume-form-deluxe.html"
+      },
+      {
+        "artist": "K.Flay",
+        "album": "Life as a Dog",
+        "href": "albums/k-flay-life-as-a-dog.html"
+      },
+      {
+        "artist": "Kanye West",
+        "album": "Graduation",
+        "href": "albums/kanye-west-graduation.html"
+      },
+      {
+        "artist": "Kendrick Lamar",
+        "album": "DAMN.",
+        "href": "albums/kendrick-lamar-damn.html"
+      },
+      {
+        "artist": "Kendrick Lamar",
+        "album": "GNX",
+        "href": "albums/kendrick-lamar-gnx.html"
+      },
+      {
+        "artist": "Massive Attack",
+        "album": "Heligoland (Deluxe Edition)",
+        "href": "albums/massive-attack-heligoland-deluxe-edition.html"
+      },
+      {
+        "artist": "Matt Maeson",
+        "album": "A Quiet And Harmless Living",
+        "href": "albums/matt-maeson-a-quiet-and-harmless-living.html"
+      },
+      {
+        "artist": "Metric",
+        "album": "Grow Up and Blow Away",
+        "href": "albums/metric-grow-up-and-blow-away.html"
+      },
+      {
+        "artist": "Metric",
+        "album": "Live It Out",
+        "href": "albums/metric-live-it-out.html"
+      },
+      {
+        "artist": "Metric",
+        "album": "Old World Underground, Where Are You Now?",
+        "href": "albums/metric-old-world-underground-where-are-you-now.html"
+      },
+      {
+        "artist": "Metric",
+        "album": "Romanticize The Dive",
+        "href": "albums/metric-romanticize-the-dive.html"
+      },
+      {
+        "artist": "Michael Jackson",
+        "album": "Thriller",
+        "href": "albums/michael-jackson-thriller.html"
+      },
+      {
+        "artist": "Miki Matsubara",
+        "album": "Pocket Park",
+        "href": "albums/miki-matsubara-pocket-park.html"
+      },
+      {
+        "artist": "Mitski",
+        "album": "Bury Me At Makeout Creek",
+        "href": "albums/mitski-bury-me-at-makeout-creek.html"
+      },
+      {
+        "artist": "Mitski",
+        "album": "Laurel Hell",
+        "href": "albums/mitski-laurel-hell.html"
+      },
+      {
+        "artist": "Muse",
+        "album": "Absolution",
+        "href": "albums/muse-absolution.html"
+      },
+      {
+        "artist": "Peter Murphy",
+        "album": "Ninth",
+        "href": "albums/peter-murphy-ninth.html"
+      },
+      {
+        "artist": "Phantogram",
+        "album": "Memory Of A Day (Deluxe)",
+        "href": "albums/phantogram-memory-of-a-day-deluxe.html"
+      },
+      {
+        "artist": "Royal Blood",
+        "album": "Royal Blood (10th Anniversary Edition)",
+        "href": "albums/royal-blood-royal-blood-10th-anniversary-edition.html"
+      },
+      {
+        "artist": "Silversun Pickups",
+        "album": "Neck of the Woods",
+        "href": "albums/silversun-pickups-neck-of-the-woods.html"
+      },
+      {
+        "artist": "Slowdive",
+        "album": "Slowdive",
+        "href": "albums/slowdive-slowdive.html"
+      },
+      {
+        "artist": "Tame Impala",
+        "album": "Currents",
+        "href": "albums/tame-impala-currents.html"
+      },
+      {
+        "artist": "The Black Keys",
+        "album": "Turn Blue",
+        "href": "albums/the-black-keys-turn-blue.html"
+      },
+      {
+        "artist": "Travis Scott",
+        "album": "ASTROWORLD",
+        "href": "albums/travis-scott-astroworld.html"
+      },
+      {
+        "artist": "Travis Scott",
+        "album": "Birds In The Trap Sing McKnight",
+        "href": "albums/travis-scott-birds-in-the-trap-sing-mcknight.html"
+      },
+      {
+        "artist": "Tyler, The Creator",
+        "album": "Flower Boy",
+        "href": "albums/tyler-the-creator-flower-boy.html"
+      },
+      {
+        "artist": "Wet Leg",
+        "album": "Moisturizer",
+        "href": "albums/wet-leg-moisturizer.html"
+      },
+      {
+        "artist": "Yeah Yeah Yeahs",
+        "album": "Mosquito (Deluxe Edition)",
+        "href": "albums/yeah-yeah-yeahs-mosquito-deluxe-edition.html"
+      }
+    ]
+  },
+  "expected_pages": {
+    "entries": [
+      "arctic-monkeys-perhaps-vampires-is-a-bit-strong-but.html",
+      "arctic-monkeys-secret-door.html",
+      "beach-house-wishes.html",
+      "broken-social-scene-this-briefest-kiss.html",
+      "james-blake-barefoot-in-the-park-feat-rosal-a.html",
+      "k-flay-time-for-you.html",
+      "kanye-west-champion.html",
+      "kendrick-lamar-tv-off.html",
+      "matt-maeson-stubborn-as-religion.html",
+      "matt-maeson-year-after-year.html",
+      "metric-antigravity.html",
+      "metric-as-if-you-re-here.html",
+      "metric-clouds-to-break.html",
+      "metric-combat-baby.html",
+      "metric-crush-forever.html",
+      "metric-empty.html",
+      "metric-loyal.html",
+      "metric-moral-compass.html",
+      "metric-poster-of-a-girl.html",
+      "metric-time-is-a-bomb.html",
+      "metric-too-little-too-late.html",
+      "metric-victim-of-luck.html",
+      "metric-wild-rut.html",
+      "michael-jackson-thriller.html",
+      "miki-matsubara-mayonaka-no-door-stay-with-me.html",
+      "mitski-first-love-late-spring.html",
+      "muse-sing-for-absolution.html",
+      "royal-blood-little-monster.html",
+      "royal-blood-ten-tonne-skeleton.html",
+      "silversun-pickups-skin-graph.html",
+      "slowdive-sugar-for-the-pill.html",
+      "tame-impala-let-it-happen.html",
+      "the-black-keys-10-lovers.html",
+      "travis-scott-coffee-bean.html",
+      "travis-scott-through-the-late-night.html",
+      "tyler-the-creator-november.html",
+      "wet-leg-mangetout.html"
+    ],
+    "p53": [
+      "arctic-monkeys-secret-door.html",
+      "asap-rocky-holy-ghost-feat-joe-fox.html",
+      "beach-house-new-year.html",
+      "david-bowie-lazarus.html",
+      "depeche-mode-personal-jesus.html",
+      "emily-haines-the-soft-skeleton-doctor-blind.html",
+      "emily-haines-the-soft-skeleton-minefield-of-memory.html",
+      "index.html",
+      "kendrick-lamar-god.html",
+      "latest.html",
+      "massive-attack-psyche.html",
+      "matt-maeson-stubborn-as-religion.html",
+      "metric-the-twist.html",
+      "metric-too-little-too-late.html",
+      "miki-matsubara-mayonaka-no-door-stay-with-me.html",
+      "mitski-shouldve-been-me.html",
+      "peter-murphy-the-prince-old-lady-shade.html",
+      "phantogram-running-through-colors.html",
+      "wet-leg-mangetout.html",
+      "yeah-yeah-yeahs-slave.html"
+    ],
+    "artists": [
+      "a-ap-rocky.html",
+      "arctic-monkeys.html",
+      "beach-house.html",
+      "broken-social-scene.html",
+      "david-bowie.html",
+      "depeche-mode.html",
+      "emily-haines-the-soft-skeleton.html",
+      "james-blake.html",
+      "k-flay.html",
+      "kanye-west.html",
+      "kendrick-lamar.html",
+      "massive-attack.html",
+      "matt-maeson.html",
+      "metric.html",
+      "michael-jackson.html",
+      "miki-matsubara.html",
+      "mitski.html",
+      "muse.html",
+      "peter-murphy.html",
+      "phantogram.html",
+      "royal-blood.html",
+      "silversun-pickups.html",
+      "slowdive.html",
+      "tame-impala.html",
+      "the-black-keys.html",
+      "travis-scott.html",
+      "tyler-the-creator.html",
+      "wet-leg.html",
+      "yeah-yeah-yeahs.html"
+    ],
+    "albums": [
+      "a-ap-rocky-at-long-last-a-ap.html",
+      "arctic-monkeys-humbug-bonus-track-version.html",
+      "arctic-monkeys-whatever-people-say-i-am-that-s-what-i-m-not.html",
+      "beach-house-bloom.html",
+      "broken-social-scene-remember-the-humans.html",
+      "david-bowie-blackstar.html",
+      "depeche-mode-violator-deluxe.html",
+      "emily-haines-the-soft-skeleton-choir-of-the-mind.html",
+      "emily-haines-the-soft-skeleton-knives-don-t-have-your-back.html",
+      "james-blake-assume-form-deluxe.html",
+      "k-flay-life-as-a-dog.html",
+      "kanye-west-graduation.html",
+      "kendrick-lamar-damn.html",
+      "kendrick-lamar-gnx.html",
+      "massive-attack-heligoland-deluxe-edition.html",
+      "matt-maeson-a-quiet-and-harmless-living.html",
+      "metric-grow-up-and-blow-away.html",
+      "metric-live-it-out.html",
+      "metric-old-world-underground-where-are-you-now.html",
+      "metric-romanticize-the-dive.html",
+      "michael-jackson-thriller.html",
+      "miki-matsubara-pocket-park.html",
+      "mitski-bury-me-at-makeout-creek.html",
+      "mitski-laurel-hell.html",
+      "muse-absolution.html",
+      "peter-murphy-ninth.html",
+      "phantogram-memory-of-a-day-deluxe.html",
+      "royal-blood-royal-blood-10th-anniversary-edition.html",
+      "silversun-pickups-neck-of-the-woods.html",
+      "slowdive-slowdive.html",
+      "tame-impala-currents.html",
+      "the-black-keys-turn-blue.html",
+      "travis-scott-astroworld.html",
+      "travis-scott-birds-in-the-trap-sing-mcknight.html",
+      "tyler-the-creator-flower-boy.html",
+      "wet-leg-moisturizer.html",
+      "yeah-yeah-yeahs-mosquito-deluxe-edition.html"
+    ]
+  }
+}

@@ -1,0 +1,314 @@
+/*
+ * Shared visual vocabulary. These are the few values every room may trust;
+ * page-specific styles can add detail without redefining the whole language.
+ */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../fonts/SpaceGrotesk-VariableFont_wght.ttf") format("truetype");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --gsi-bg: #0d0d0f;
+  --gsi-paper: #f2f2f2;
+  --gsi-muted: rgba(255, 255, 255, .68);
+  --gsi-display-font: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --gsi-ui-font: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --gsi-reading-font: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --gsi-content-max: 1160px;
+  --gsi-control-radius: 10px;
+  --gsi-panel-radius: 16px;
+  --gsi-card-radius: 16px;
+  --dur-press: 80ms;
+  --dur-fast: 140ms;
+  --dur-base: 200ms;
+  --dur-smooth: 280ms;
+  --dur-page: 300ms;
+  /* Emil Kowalski custom easing curves + progressive linear() spring */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+  --gsi-motion: var(--ease-out);
+  /* Material 3 Expressive shape scale & split spatial/effects motion */
+  --m3e-shape-pill: 22px;
+  --m3e-shape-pill-lg: 26px;
+  --m3e-shape-pressed: 10px;
+  --m3e-shape-active: 12px;
+  --m3e-shape-chrome-pressed: 16px;
+  --m3e-shape-card: 16px;
+  --m3e-spring-spatial: var(--ease-spring);
+  --m3e-spring-effects: var(--ease-out);
+  --m3e-dur-morph: 260ms;
+  --m3e-dur-morph-press: 110ms;
+  --m3e-dur-effects: 150ms;
+  /* Artwork roles are supplied per generated room; these defaults keep a
+     missing cover from making the layout unreadable. */
+  --art-primary: #55505f;
+  --art-secondary: #8a8292;
+  --art-surface: #17151b;
+  --art-soft: #b7afbc;
+  --art-ink: #f8f5ef;
+  --art-glow: #6d6475;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+a,
+[role="button"],
+summary {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"],
+.floating-path a,
+.segmented-control button,
+.filter-btn,
+.theme-toggle {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 9999;
+  padding: 10px 16px;
+  border: 2px solid var(--gsi-mode-control, #e7c4ff);
+  border-radius: 999px;
+  background: var(--gsi-mode-surface-strong, #141219);
+  color: var(--gsi-mode-ink, #f6f1ea);
+  font: 800 12px/1 var(--gsi-ui-font, "Space Grotesk", sans-serif);
+  letter-spacing: .06em;
+  text-decoration: none;
+  transition: top 140ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.skip-link:focus-visible {
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  outline: 2px solid var(--gsi-mode-control, #e7c4ff);
+  outline-offset: 2px;
+}
+
+.cover-missing {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: color-mix(in oklab, var(--accent, var(--art-primary, #555)) 22%, #141419);
+  color: var(--art-soft, #b7afbc);
+  font: 800 13px/1 var(--gsi-ui-font, "Space Grotesk", sans-serif);
+  letter-spacing: .12em;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(
+      0, 0.011 0.8%, 0.044 1.6%, 0.168 3.3%, 0.63 8.8%, 0.838 12%,
+      0.964 15.1%, 1.035 18.4%, 1.06 21.8%, 1.055 25.4%, 1.019 34.4%,
+      0.999 44.3%, 0.996 55.6%, 1.001 74.6%, 1
+    );
+  }
+}
+
+/* Unified View Transitions (cross-document navigation, shared covers, theme & grid state) */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  ::view-transition-old(root) {
+    animation: gsi-vt-fade-out 180ms var(--ease-exit) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: gsi-vt-fade-in 240ms var(--ease-out) both;
+  }
+
+  :active-view-transition-type(forward)::view-transition-old(root),
+  html[data-vt-dir="forward"]::view-transition-old(root) {
+    animation: gsi-vt-forward-out 200ms var(--ease-exit) both;
+  }
+
+  :active-view-transition-type(forward)::view-transition-new(root),
+  html[data-vt-dir="forward"]::view-transition-new(root) {
+    animation: gsi-vt-forward-in 280ms var(--ease-out) both;
+  }
+
+  :active-view-transition-type(back)::view-transition-old(root),
+  html[data-vt-dir="back"]::view-transition-old(root) {
+    animation: gsi-vt-back-out 180ms var(--ease-exit) both;
+  }
+
+  :active-view-transition-type(back)::view-transition-new(root),
+  html[data-vt-dir="back"]::view-transition-new(root) {
+    animation: gsi-vt-back-in 240ms var(--ease-out) both;
+  }
+
+  ::view-transition-group(active-cover) {
+    animation-duration: 320ms;
+    animation-timing-function: var(--ease-drawer);
+  }
+
+  ::view-transition-old(active-cover),
+  ::view-transition-new(active-cover) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--gsi-card-radius, 16px);
+    overflow: clip;
+  }
+
+  :active-view-transition-type(theme)::view-transition-old(root),
+  html[data-vt-type="theme"]::view-transition-old(root) {
+    animation: none;
+    z-index: 1;
+  }
+
+  :active-view-transition-type(theme)::view-transition-new(root),
+  html[data-vt-type="theme"]::view-transition-new(root) {
+    z-index: 2;
+    mix-blend-mode: normal;
+    animation: gsi-theme-reveal 420ms var(--ease-drawer) both;
+  }
+
+  :active-view-transition-type(grid)::view-transition-old(archive-grid),
+  html[data-vt-type="grid"]::view-transition-old(archive-grid) {
+    animation: gsi-grid-out 160ms var(--ease-exit) both;
+  }
+
+  :active-view-transition-type(grid)::view-transition-new(archive-grid),
+  html[data-vt-type="grid"]::view-transition-new(archive-grid) {
+    animation: gsi-grid-in 240ms var(--ease-out) both;
+  }
+
+  ::view-transition-group(active-format-pill),
+  ::view-transition-group(active-view-pill) {
+    animation-duration: 240ms;
+    animation-timing-function: var(--ease-spring);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes gsi-vt-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes gsi-vt-fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes gsi-vt-forward-out {
+  to { opacity: 0; scale: 0.99; }
+}
+
+@keyframes gsi-vt-forward-in {
+  from { opacity: 0; translate: 0 12px; }
+}
+
+@keyframes gsi-vt-back-out {
+  to { opacity: 0; translate: 0 10px; }
+}
+
+@keyframes gsi-vt-back-in {
+  from { opacity: 0; scale: 0.992; }
+}
+
+@keyframes gsi-theme-reveal {
+  from { clip-path: circle(0px at var(--vt-x, 90%) var(--vt-y, 44px)); }
+  to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 90%) var(--vt-y, 44px)); }
+}
+
+@keyframes gsi-grid-out {
+  to { opacity: 0; scale: 0.985; }
+}
+
+@keyframes gsi-grid-in {
+  from { opacity: 0; translate: 0 8px; }
+}
+
+/* Reading-room scroll progress bar & compositor-only scroll-driven reveals */
+.gsi-scroll-progress {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+  transform-origin: left center;
+  background: color-mix(in oklab, var(--art-control, var(--accent, #e7c4ff)) 84%, white);
+  opacity: 0.85;
+}
+
+@supports not (animation-timeline: scroll()) {
+  .gsi-scroll-progress {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gsi-scroll-progress {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes gsi-scroll-progress {
+      from { scale: 0 1; }
+      to { scale: 1 1; }
+    }
+
+    .gsi-scroll-progress {
+      animation: gsi-scroll-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes gsi-scroll-rise {
+      from {
+        opacity: 0.72;
+        translate: 0 14px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .grid > .card,
+    .grid > .filter-album-group,
+    .section-card,
+    .album-song,
+    .transmission-card {
+      animation: gsi-scroll-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+  }
+}

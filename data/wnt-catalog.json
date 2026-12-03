@@ -1,0 +1,1351 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-03T23:30:57.121Z",
+  "filters": [
+    {
+      "key": "personal",
+      "label": "Personal",
+      "description": "Songs that got tangled with memory, body, recovery, desire or some version of me."
+    },
+    {
+      "key": "bassline",
+      "label": "Bassline",
+      "description": "the type'a bass that makes you zone out and vibe in. Click and figure out what makes each song special"
+    },
+    {
+      "key": "ulas",
+      "label": "Selection",
+      "description": "the ever changing list of songs that I hand-picked for you to delve into"
+    },
+    {
+      "key": "dreamy",
+      "label": "Dreamy",
+      "description": "A song carries the potential to make you feel like you're not breathing the same air for its duration, these songs make full use of that potential and promise to be packed with their own atmosphere."
+    },
+    {
+      "key": "bite",
+      "label": "Bite",
+      "description": "Careful, these songs have teeth! But they're quite fun to listen to if you keep your distance. Please do not feed them, though."
+    },
+    {
+      "key": "pop",
+      "label": "Pop",
+      "description": "Uplifting, beautifully mixed, stupid but with identity"
+    },
+    {
+      "key": "distortion",
+      "label": "Distortion",
+      "description": "Tracks that let the riffs breathe, sometimes so much so that you won't hear the lyrics. But that's part of the fun, right?"
+    },
+    {
+      "key": "p53",
+      "label": "P53",
+      "description": "Songs that have made an appearance on the radio, all in one place. Read more about them, or check out their transmissions."
+    }
+  ],
+  "entries": [
+    {
+      "slug": "metric-empty",
+      "pageType": "entry",
+      "track": "Empty",
+      "artist": "Metric",
+      "album": "Live It Out",
+      "year": "2005",
+      "tags": [
+        "personal"
+      ],
+      "tagLabels": [
+        "Personal"
+      ],
+      "accent": "#ff2f92",
+      "cover": "covers/metric-empty.jpg",
+      "url": "entries/metric-empty.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [
+        {
+          "title": "Charge",
+          "text": "Strength. Makes me feel aware."
+        },
+        {
+          "title": "Sonic Attraction",
+          "text": "The distinct inverted V shape in the rhythm of the song , mixed with the blandness in change of lyrical emotion.. Perfectly matches the depicted inability to see what was coming but being met with damage and having to give in once it’s all too late. Even the starting riff’s excitement is met with the riff at the very end’s decline. The distortion kicking in, in silence and after harmony of the initial lyrical part is almost like a strong bass drop in a sense."
+        },
+        {
+          "title": "Version of ulaş",
+          "text": "I discovered this entire album in between the midterm 2 grind of the third year. The first few listens were each incrementally pleasant, and currently it's one of my favorites off the album. Though that doesn’t really mean much because I’ll be saying that for at least 9 other songs in this album."
+        },
+        {
+          "title": "Comment",
+          "text": "The song begins in some form of suspicion from what I can tell. Initially it's just recognizing the damaging system, then trying to precisely figure out what it was “Ask the line on your face, what the line on your hand meant” perfectly matches that, but then it's more centered on the feeling of the current and then the crash. Quite difficult to describe, but personally I find that there is power in being able to go over something. “Sickness was fixing me some”, it always does. Hardships, breakups have always been…"
+        }
+      ],
+      "p53Note": "",
+      "albumNote": "I don't think I repeated an album more in my life, I am it and it is me.",
+      "artistNote": "Their discography has a ring that feels like home, there is an Ulaş to discover in every metric song you may listen to."
+    },
+    {
+      "slug": "beach-house-wishes",
+      "pageType": "entry",
+      "track": "Wishes",
+      "artist": "Beach House",
+      "album": "Bloom",
+      "year": "2012",
+      "tags": [
+        "dreamy"
+      ],
+      "tagLabels": [
+        "Dreamy"
+      ],
+      "accent": "#010101",
+      "cover": "covers/beach-house-wishes.jpg",
+      "url": "entries/beach-house-wishes.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "matt-maeson-year-after-year",
+      "pageType": "entry",
+      "track": "Year After Year",
+      "artist": "Matt Maeson",
+      "album": "A Quiet And Harmless Living",
+      "year": "2025",
+      "tags": [
+        "personal"
+      ],
+      "tagLabels": [
+        "Personal"
+      ],
+      "accent": "#028aae",
+      "cover": "covers/matt-maeson-stubborn-as-religion.jpg",
+      "url": "entries/matt-maeson-year-after-year.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "10 hits and 0 misses, lyrically very layered and forward as it always is with Matt. I'd say this is a rainy day in a bus kind of album.",
+      "artistNote": "I think the only one of the handful of artists that I listen to for years that have not lost their trajectory. Songs all carry personal depth, with minimal fluff. I'd describe him as being like Lana…"
+    },
+    {
+      "slug": "tame-impala-let-it-happen",
+      "pageType": "entry",
+      "track": "Let It Happen",
+      "artist": "Tame Impala",
+      "album": "Currents",
+      "year": "2015",
+      "tags": [
+        "dreamy"
+      ],
+      "tagLabels": [
+        "Dreamy"
+      ],
+      "accent": "#5d4b63",
+      "cover": "covers/tame-impala-let-it-happen.jpg",
+      "url": "entries/tame-impala-let-it-happen.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "travis-scott-coffee-bean",
+      "pageType": "entry",
+      "track": "Coffee Bean",
+      "artist": "Travis Scott",
+      "album": "ASTROWORLD",
+      "year": "2018",
+      "tags": [
+        "personal",
+        "bassline"
+      ],
+      "tagLabels": [
+        "Personal",
+        "Bassline"
+      ],
+      "accent": "#d9a441",
+      "cover": "covers/travis-scott-coffee-bean.jpg",
+      "url": "entries/travis-scott-coffee-bean.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [
+        {
+          "title": "Charge",
+          "text": "All the right vibes"
+        },
+        {
+          "title": "Sonic Attraction",
+          "text": "The second half of this song, especially the outro where the cello and the bassline take the wheel is almost heavenly. Not that there are many elements to go with it, but simplicity works in its favor."
+        },
+        {
+          "title": "Comment",
+          "text": "My favorite off of Scott’s discography. Such a chill, empowering piece. If I’m listening to this one on repeat, you bet yer ass I’m on my highest. The sun is prolly out, I prolly have some good fit on. Such a vibe."
+        }
+      ],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "metric-combat-baby",
+      "pageType": "entry",
+      "track": "Combat Baby",
+      "artist": "Metric",
+      "album": "Old World Underground, Where Are You Now?",
+      "year": "2003",
+      "tags": [
+        "personal"
+      ],
+      "tagLabels": [
+        "Personal"
+      ],
+      "accent": "#eaff26",
+      "cover": "covers/metric-combat-baby.jpg",
+      "url": "entries/metric-combat-baby.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": "Their discography has a ring that feels like home, there is an Ulaş to discover in every metric song you may listen to."
+    },
+    {
+      "slug": "metric-too-little-too-late",
+      "pageType": "entry",
+      "track": "Too Little Too Late",
+      "artist": "Metric",
+      "album": "Live It Out",
+      "year": "2005",
+      "tags": [
+        "personal",
+        "p53"
+      ],
+      "tagLabels": [
+        "Personal",
+        "P53"
+      ],
+      "accent": "#ff2f92",
+      "cover": "covers/metric-empty.jpg",
+      "url": "entries/metric-too-little-too-late.html",
+      "p53Url": "p53/metric-too-little-too-late.html",
+      "isP53": true,
+      "sections": [
+        {
+          "title": "Comment",
+          "text": "I have so much to say about this song, and this song has so much to say about me. So I'd rather keep it silent here. I'll just advise you to take a listen if you're in this page."
+        }
+      ],
+      "p53Note": "tie my right hand to the bible",
+      "albumNote": "I don't think I repeated an album more in my life, I am it and it is me.",
+      "artistNote": "Their discography has a ring that feels like home, there is an Ulaş to discover in every metric song you may listen to."
+    },
+    {
+      "slug": "metric-poster-of-a-girl",
+      "pageType": "entry",
+      "track": "Poster of a Girl",
+      "artist": "Metric",
+      "album": "Live It Out",
+      "year": "2005",
+      "tags": [
+        "personal"
+      ],
+      "tagLabels": [
+        "Personal"
+      ],
+      "accent": "#ff2f92",
+      "cover": "covers/metric-empty.jpg",
+      "url": "entries/metric-poster-of-a-girl.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "I don't think I repeated an album more in my life, I am it and it is me.",
+      "artistNote": "Their discography has a ring that feels like home, there is an Ulaş to discover in every metric song you may listen to."
+    },
+    {
+      "slug": "k-flay-time-for-you",
+      "pageType": "entry",
+      "track": "Time For You",
+      "artist": "K.Flay",
+      "album": "Life as a Dog",
+      "year": "2020",
+      "tags": [
+        "personal",
+        "ulas"
+      ],
+      "tagLabels": [
+        "Personal",
+        "Selection"
+      ],
+      "accent": "#f38b65",
+      "cover": "covers/k-flay-time-for-you.jpg",
+      "url": "entries/k-flay-time-for-you.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "kendrick-lamar-tv-off",
+      "pageType": "entry",
+      "track": "TV Off",
+      "artist": "Kendrick Lamar",
+      "album": "GNX",
+      "year": "2024",
+      "tags": [
+        "bassline"
+      ],
+      "tagLabels": [
+        "Bassline"
+      ],
+      "accent": "#c7c7c7",
+      "cover": "covers/kendrick-lamar-tv-off.jpg",
+      "url": "entries/kendrick-lamar-tv-off.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [
+        {
+          "title": "Charge",
+          "text": "solidarity, especially when the anthem kicks in"
+        }
+      ],
+      "p53Note": "",
+      "albumNote": "very fitting of its color scheme, just a cool and gray album",
+      "artistNote": "might be my favorite off of the genre"
+    },
+    {
+      "slug": "travis-scott-through-the-late-night",
+      "pageType": "entry",
+      "track": "Through the Late Night",
+      "artist": "Travis Scott",
+      "album": "Birds In The Trap Sing McKnight",
+      "year": "2016",
+      "tags": [
+        "bassline"
+      ],
+      "tagLabels": [
+        "Bassline"
+      ],
+      "accent": "#bc7e79",
+      "cover": "covers/travis-scott-through-the-late-night.jpg",
+      "url": "entries/travis-scott-through-the-late-night.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [
+        {
+          "title": "Lyric/Vocal Detail",
+          "text": "It's dense, yet very simple. The layered bassline is what works in its favor,"
+        },
+        {
+          "title": "Lore",
+          "text": "This song was part of an experiment to defeat the sleepiness that comes with beginning to study. I made it so this was the song that I put on repeat as I began coding. And it seems to have worked, but the cost of it all was that I no longer could listen to this track and waste its neurological potential"
+        }
+      ],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "james-blake-barefoot-in-the-park-feat-rosal-a",
+      "pageType": "entry",
+      "track": "Barefoot in the Park (feat. ROSALÍA)",
+      "artist": "James Blake",
+      "album": "Assume Form (Deluxe)",
+      "year": "2019",
+      "tags": [
+        "bassline"
+      ],
+      "tagLabels": [
+        "Bassline"
+      ],
+      "accent": "#bc927d",
+      "cover": "covers/james-blake-barefoot-in-the-park-feat-rosal-a.jpg",
+      "url": "entries/james-blake-barefoot-in-the-park-feat-rosal-a.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [
+        {
+          "title": "Comment",
+          "text": "apparently to rub off on someone is to pick up on their habits. The Turkish saying \"üzüm üzüme baka baka kararır\" typ'a shit."
+        }
+      ],
+      "p53Note": "",
+      "albumNote": "half of this album is really good and coherent and the other half is dull and much weaker.",
+      "artistNote": "this man is in a lot of great songs, like seriously. His features are generally more consistent than his own work though, I'd say."
+    },
+    {
+      "slug": "tyler-the-creator-november",
+      "pageType": "entry",
+      "track": "November",
+      "artist": "Tyler, The Creator",
+      "album": "Flower Boy",
+      "year": "2017",
+      "tags": [
+        "bassline"
+      ],
+      "tagLabels": [
+        "Bassline"
+      ],
+      "accent": "#feab25",
+      "cover": "covers/tyler-the-creator-november.jpg",
+      "url": "entries/tyler-the-creator-november.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "kanye-west-champion",
+      "pageType": "entry",
+      "track": "Champion",
+      "artist": "Kanye West",
+      "album": "Graduation",
+      "year": "2007",
+      "tags": [
+        "bassline"
+      ],
+      "tagLabels": [
+        "Bassline"
+      ],
+      "accent": "#73328a",
+      "cover": "covers/kanye-west-champion.jpg",
+      "url": "entries/kanye-west-champion.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "slowdive-sugar-for-the-pill",
+      "pageType": "entry",
+      "track": "Sugar for the Pill",
+      "artist": "Slowdive",
+      "album": "Slowdive",
+      "year": "2017",
+      "tags": [
+        "dreamy"
+      ],
+      "tagLabels": [
+        "Dreamy"
+      ],
+      "accent": "#000000",
+      "cover": "covers/slowdive-sugar-for-the-pill.jpg",
+      "url": "entries/slowdive-sugar-for-the-pill.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "broken-social-scene-this-briefest-kiss",
+      "pageType": "entry",
+      "track": "This Briefest Kiss",
+      "artist": "Broken Social Scene",
+      "album": "Remember The Humans",
+      "year": "2026",
+      "tags": [
+        "dreamy"
+      ],
+      "tagLabels": [
+        "Dreamy"
+      ],
+      "accent": "#346ca2",
+      "cover": "covers/broken-social-scene-this-briefest-kiss.jpg",
+      "url": "entries/broken-social-scene-this-briefest-kiss.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "muse-sing-for-absolution",
+      "pageType": "entry",
+      "track": "Sing For Absolution",
+      "artist": "Muse",
+      "album": "Absolution",
+      "year": "2003",
+      "tags": [
+        "distortion"
+      ],
+      "tagLabels": [
+        "Distortion"
+      ],
+      "accent": "#c3c4c3",
+      "cover": "covers/muse-sing-for-absolution.jpg",
+      "url": "entries/muse-sing-for-absolution.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "mitski-first-love-late-spring",
+      "pageType": "entry",
+      "track": "First Love/Late Spring",
+      "artist": "Mitski",
+      "album": "Bury Me At Makeout Creek",
+      "year": "2014",
+      "tags": [
+        "distortion"
+      ],
+      "tagLabels": [
+        "Distortion"
+      ],
+      "accent": "#fefefe",
+      "cover": "covers/mitski-first-love-late-spring.jpg",
+      "url": "entries/mitski-first-love-late-spring.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "silversun-pickups-skin-graph",
+      "pageType": "entry",
+      "track": "Skin Graph",
+      "artist": "Silversun Pickups",
+      "album": "Neck of the Woods",
+      "year": "2012",
+      "tags": [
+        "distortion"
+      ],
+      "tagLabels": [
+        "Distortion"
+      ],
+      "accent": "#3c4c42",
+      "cover": "covers/silversun-pickups-skin-graph.jpg",
+      "url": "entries/silversun-pickups-skin-graph.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "michael-jackson-thriller",
+      "pageType": "entry",
+      "track": "Thriller",
+      "artist": "Michael Jackson",
+      "album": "Thriller",
+      "year": "1982",
+      "tags": [
+        "pop"
+      ],
+      "tagLabels": [
+        "Pop"
+      ],
+      "accent": "#0e1113",
+      "cover": "covers/michael-jackson-thriller.jpg",
+      "url": "entries/michael-jackson-thriller.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "arctic-monkeys-perhaps-vampires-is-a-bit-strong-but",
+      "pageType": "entry",
+      "track": "Perhaps Vampires Is a Bit Strong But...",
+      "artist": "Arctic Monkeys",
+      "album": "Whatever People Say I Am, That's What I'm Not",
+      "year": "2006",
+      "tags": [
+        "bite"
+      ],
+      "tagLabels": [
+        "Bite"
+      ],
+      "accent": "#1d3233",
+      "cover": "covers/arctic-monkeys-perhaps-vampires-is-a-bit-strong-but.jpg",
+      "url": "entries/arctic-monkeys-perhaps-vampires-is-a-bit-strong-but.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "wet-leg-mangetout",
+      "pageType": "entry",
+      "track": "mangetout",
+      "artist": "Wet Leg",
+      "album": "Moisturizer",
+      "year": "2025",
+      "tags": [
+        "personal",
+        "p53"
+      ],
+      "tagLabels": [
+        "Personal",
+        "P53"
+      ],
+      "accent": "#baab8d",
+      "cover": "covers/wet-leg-mangetout.jpg",
+      "url": "entries/wet-leg-mangetout.html",
+      "p53Url": "p53/wet-leg-mangetout.html",
+      "isP53": true,
+      "sections": [
+        {
+          "title": "Sonic Attraction",
+          "text": "The vocal's tonality does a good job in expressing exhaustion and carelessness into humiliation by the end. The ending verse is especially good, in that I found myself anticipating it as I'm looping through the song."
+        },
+        {
+          "title": "Reading",
+          "text": "the entire song is built around the word mangetout sounding like most do, spelling like man get out and then the true meaning which is green beans with edible pods."
+        },
+        {
+          "title": "Comment",
+          "text": "Its very clever, and this band gives me a sort of billie eilish + arctic monkeys + cocaine ever since I found them out."
+        }
+      ],
+      "p53Note": "Bienvenue.",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "arctic-monkeys-secret-door",
+      "pageType": "entry",
+      "track": "Secret Door",
+      "artist": "Arctic Monkeys",
+      "album": "Humbug (Bonus Track Version)",
+      "year": "2009",
+      "tags": [
+        "bite",
+        "p53"
+      ],
+      "tagLabels": [
+        "Bite",
+        "P53"
+      ],
+      "accent": "#520a42",
+      "cover": "covers/arctic-monkeys-secret-door.jpg",
+      "url": "entries/arctic-monkeys-secret-door.html",
+      "p53Url": "p53/arctic-monkeys-secret-door.html",
+      "isP53": true,
+      "sections": [],
+      "p53Note": "I guess the \"OooOo\" by the crowd in the background is supposed to represent the parade of fools singing, fantastic song.",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "miki-matsubara-mayonaka-no-door-stay-with-me",
+      "pageType": "entry",
+      "track": "Mayonaka No Door ~Stay with Me",
+      "artist": "Miki Matsubara",
+      "album": "Pocket Park",
+      "year": "1979",
+      "tags": [
+        "dreamy",
+        "p53"
+      ],
+      "tagLabels": [
+        "Dreamy",
+        "P53"
+      ],
+      "accent": "#bb907a",
+      "cover": "covers/miki-matsubara-mayonaka-no-door-stay-with-me.jpg",
+      "url": "entries/miki-matsubara-mayonaka-no-door-stay-with-me.html",
+      "p53Url": "p53/miki-matsubara-mayonaka-no-door-stay-with-me.html",
+      "isP53": true,
+      "sections": [
+        {
+          "title": "Sonic Attraction",
+          "text": "I lose a bit of conscious at the third minute mark when the saxophone solo kicks in, then I totally transcend at the end with the synth + brass mix"
+        },
+        {
+          "title": "Comment",
+          "text": "this song goes extra hard if I'm driving at twice the speed limit, virtually"
+        }
+      ],
+      "p53Note": "life is giving main character lately, I'd be wrong not to have this song as my soundtrack for the duration",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "matt-maeson-stubborn-as-religion",
+      "pageType": "entry",
+      "track": "Stubborn As Religion",
+      "artist": "Matt Maeson",
+      "album": "A Quiet And Harmless Living",
+      "year": "2025",
+      "tags": [
+        "ulas",
+        "p53"
+      ],
+      "tagLabels": [
+        "Selection",
+        "P53"
+      ],
+      "accent": "#028aae",
+      "cover": "covers/matt-maeson-stubborn-as-religion.jpg",
+      "url": "entries/matt-maeson-stubborn-as-religion.html",
+      "p53Url": "p53/matt-maeson-stubborn-as-religion.html",
+      "isP53": true,
+      "sections": [
+        {
+          "title": "Lyric/Vocal Detail",
+          "text": "\"No one tell the prophet, he's a goddamn alcoholic\""
+        },
+        {
+          "title": "Reading",
+          "text": "with success comes change, and change brings many forms of grief."
+        },
+        {
+          "title": "Version of ulaş",
+          "text": "it is not seldom that I think of how a simpler life would look like, an ulaş that had more time to spend with his family, more time to game..."
+        },
+        {
+          "title": "Comment",
+          "text": "my definition of a shitty bar will always be Carmen, and I already miss it."
+        }
+      ],
+      "p53Note": "such a strong vocal, this man",
+      "albumNote": "10 hits and 0 misses, lyrically very layered and forward as it always is with Matt. I'd say this is a rainy day in a bus kind of album.",
+      "artistNote": "I think the only one of the handful of artists that I listen to for years that have not lost their trajectory. Songs all carry personal depth, with minimal fluff. I'd describe him as being like Lana…"
+    },
+    {
+      "slug": "royal-blood-little-monster",
+      "pageType": "entry",
+      "track": "Little Monster",
+      "artist": "Royal Blood",
+      "album": "Royal Blood (10th Anniversary Edition)",
+      "year": "2014",
+      "tags": [
+        "distortion"
+      ],
+      "tagLabels": [
+        "Distortion"
+      ],
+      "accent": "#cdab4b",
+      "cover": "covers/royal-blood-little-monster.jpg",
+      "url": "entries/royal-blood-little-monster.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [
+        {
+          "title": "Sonic Attraction",
+          "text": "The song makes good use of the fact that its built on basically a single riff, and the anticipation at the end is nice."
+        },
+        {
+          "title": "Lore",
+          "text": "Breaks my focus every time he says wolf like \"woof\", therefore not a good song if I'm trying to concentrate."
+        }
+      ],
+      "p53Note": "",
+      "albumNote": "the album cover looks like \"The Witness\" from Destiny 2 (a video game). I'd like to think this is what they listen to as they reign darkness upon time and space.",
+      "artistNote": "perhaps I should give their other albums a listen, their debut is quite simple yet strong."
+    },
+    {
+      "slug": "royal-blood-ten-tonne-skeleton",
+      "pageType": "entry",
+      "track": "Ten Tonne Skeleton",
+      "artist": "Royal Blood",
+      "album": "Royal Blood (10th Anniversary Edition)",
+      "year": "2014",
+      "tags": [
+        "distortion"
+      ],
+      "tagLabels": [
+        "Distortion"
+      ],
+      "accent": "#c69d46",
+      "cover": "covers/royal-blood-little-monster.jpg",
+      "url": "entries/royal-blood-ten-tonne-skeleton.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "the album cover looks like \"The Witness\" from Destiny 2 (a video game). I'd like to think this is what they listen to as they reign darkness upon time and space.",
+      "artistNote": "perhaps I should give their other albums a listen, their debut is quite simple yet strong."
+    },
+    {
+      "slug": "the-black-keys-10-lovers",
+      "pageType": "entry",
+      "track": "10 Lovers",
+      "artist": "The Black Keys",
+      "album": "Turn Blue",
+      "year": "",
+      "tags": [
+        "dreamy"
+      ],
+      "tagLabels": [
+        "Dreamy"
+      ],
+      "accent": "#0175b0",
+      "cover": "covers/the-black-keys-10-lovers.jpg",
+      "url": "entries/the-black-keys-10-lovers.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "I wish they did more of whatever this was. Yeah it combines cosmic sounds, melancholia, and many misses into a single album but some of these songs are just wonderful.",
+      "artistNote": ""
+    },
+    {
+      "slug": "metric-victim-of-luck",
+      "pageType": "entry",
+      "track": "Victim Of Luck",
+      "artist": "Metric",
+      "album": "Romanticize The Dive",
+      "year": "2026",
+      "tags": [
+        "personal"
+      ],
+      "tagLabels": [
+        "Personal"
+      ],
+      "accent": "#1d2c33",
+      "cover": "covers/metric-romanticize-the-dive.jpg",
+      "url": "entries/metric-victim-of-luck.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [
+        {
+          "title": "Version of ulaş",
+          "text": "\"Trash that mirror, let my black mascara run\" hits close to home. I struggle with living up to the reality I project to judge myself. Embracing what you are is a big part of that discovery."
+        }
+      ],
+      "p53Note": "",
+      "albumNote": "25 years of work, and the lyrical cynicism masked behind lovely synth is still there to stare you dead in the eye. Experimental, in that it mixes some of the highlights from their post-Pagans (2015) era; mature, as it's calmer and less out there. I love this…",
+      "artistNote": "Their discography has a ring that feels like home, there is an Ulaş to discover in every metric song you may listen to."
+    },
+    {
+      "slug": "metric-wild-rut",
+      "pageType": "entry",
+      "track": "Wild Rut",
+      "artist": "Metric",
+      "album": "Romanticize The Dive",
+      "year": "2026",
+      "tags": [],
+      "tagLabels": [],
+      "accent": "#1d2c33",
+      "cover": "covers/metric-romanticize-the-dive.jpg",
+      "url": "entries/metric-wild-rut.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [
+        {
+          "title": "Comment",
+          "text": "straight out of Fantasies, the riff from Sick Muse from the end of the first chorus onwards is a great touch."
+        }
+      ],
+      "p53Note": "",
+      "albumNote": "25 years of work, and the lyrical cynicism masked behind lovely synth is still there to stare you dead in the eye. Experimental, in that it mixes some of the highlights from their post-Pagans (2015) era; mature, as it's calmer and less out there. I love this…",
+      "artistNote": "Their discography has a ring that feels like home, there is an Ulaş to discover in every metric song you may listen to."
+    },
+    {
+      "slug": "metric-time-is-a-bomb",
+      "pageType": "entry",
+      "track": "Time Is A Bomb",
+      "artist": "Metric",
+      "album": "Romanticize The Dive",
+      "year": "2026",
+      "tags": [],
+      "tagLabels": [],
+      "accent": "#1d2c33",
+      "cover": "covers/metric-romanticize-the-dive.jpg",
+      "url": "entries/metric-time-is-a-bomb.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [
+        {
+          "title": "Sonic Attraction",
+          "text": "the entire song ticks down and builds up, the keys are a welcome addition."
+        },
+        {
+          "title": "Reading",
+          "text": "the lyrics throw a lot at you. Between the notes of devotion and fixation, time management and burnout.. The song is all over you before you make sense of it."
+        }
+      ],
+      "p53Note": "",
+      "albumNote": "25 years of work, and the lyrical cynicism masked behind lovely synth is still there to stare you dead in the eye. Experimental, in that it mixes some of the highlights from their post-Pagans (2015) era; mature, as it's calmer and less out there. I love this…",
+      "artistNote": "Their discography has a ring that feels like home, there is an Ulaş to discover in every metric song you may listen to."
+    },
+    {
+      "slug": "metric-crush-forever",
+      "pageType": "entry",
+      "track": "Crush Forever",
+      "artist": "Metric",
+      "album": "Romanticize The Dive",
+      "year": "2026",
+      "tags": [],
+      "tagLabels": [],
+      "accent": "#1d2c33",
+      "cover": "covers/metric-romanticize-the-dive.jpg",
+      "url": "entries/metric-crush-forever.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [
+        {
+          "title": "Charge",
+          "text": "synth-mania"
+        },
+        {
+          "title": "Lyric/Vocal Detail",
+          "text": "have the best but don't be had"
+        },
+        {
+          "title": "Comment",
+          "text": "Pagans in Vegas all over it, the outro is high-key transcending"
+        }
+      ],
+      "p53Note": "",
+      "albumNote": "25 years of work, and the lyrical cynicism masked behind lovely synth is still there to stare you dead in the eye. Experimental, in that it mixes some of the highlights from their post-Pagans (2015) era; mature, as it's calmer and less out there. I love this…",
+      "artistNote": "Their discography has a ring that feels like home, there is an Ulaş to discover in every metric song you may listen to."
+    },
+    {
+      "slug": "metric-moral-compass",
+      "pageType": "entry",
+      "track": "Moral Compass",
+      "artist": "Metric",
+      "album": "Romanticize The Dive",
+      "year": "2026",
+      "tags": [],
+      "tagLabels": [],
+      "accent": "#1d2c33",
+      "cover": "covers/metric-romanticize-the-dive.jpg",
+      "url": "entries/metric-moral-compass.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [
+        {
+          "title": "Lyric/Vocal Detail",
+          "text": "I'm just someone trying to turn a wall into a door"
+        },
+        {
+          "title": "Comment",
+          "text": "Exhausted from keeping a positive attitude, from looping in your own twisted wiring."
+        }
+      ],
+      "p53Note": "",
+      "albumNote": "25 years of work, and the lyrical cynicism masked behind lovely synth is still there to stare you dead in the eye. Experimental, in that it mixes some of the highlights from their post-Pagans (2015) era; mature, as it's calmer and less out there. I love this…",
+      "artistNote": "Their discography has a ring that feels like home, there is an Ulaş to discover in every metric song you may listen to."
+    },
+    {
+      "slug": "metric-as-if-you-re-here",
+      "pageType": "entry",
+      "track": "As If You're Here",
+      "artist": "Metric",
+      "album": "Romanticize The Dive",
+      "year": "2026",
+      "tags": [],
+      "tagLabels": [],
+      "accent": "#1d2c33",
+      "cover": "covers/metric-romanticize-the-dive.jpg",
+      "url": "entries/metric-as-if-you-re-here.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [
+        {
+          "title": "Charge",
+          "text": "Grief"
+        },
+        {
+          "title": "Lyric/Vocal Detail",
+          "text": "\"The illusion proved to be worse than the truth\""
+        },
+        {
+          "title": "Comment",
+          "text": "playing it through the night, to deny it; playing it loud, to fight it, and then playing it quiet. Embracing the loss of someone, in all of its glory."
+        }
+      ],
+      "p53Note": "",
+      "albumNote": "25 years of work, and the lyrical cynicism masked behind lovely synth is still there to stare you dead in the eye. Experimental, in that it mixes some of the highlights from their post-Pagans (2015) era; mature, as it's calmer and less out there. I love this…",
+      "artistNote": "Their discography has a ring that feels like home, there is an Ulaş to discover in every metric song you may listen to."
+    },
+    {
+      "slug": "metric-loyal",
+      "pageType": "entry",
+      "track": "Loyal",
+      "artist": "Metric",
+      "album": "Romanticize The Dive",
+      "year": "2026",
+      "tags": [],
+      "tagLabels": [],
+      "accent": "#1d2c33",
+      "cover": "covers/metric-romanticize-the-dive.jpg",
+      "url": "entries/metric-loyal.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [
+        {
+          "title": "Comment",
+          "text": "the chorus has this parade-like drum section, which I associate with being a symbol of loyalty, almost politically. And ironically, I keep coming back to this song even though the lyrical lethargy is toned down."
+        }
+      ],
+      "p53Note": "",
+      "albumNote": "25 years of work, and the lyrical cynicism masked behind lovely synth is still there to stare you dead in the eye. Experimental, in that it mixes some of the highlights from their post-Pagans (2015) era; mature, as it's calmer and less out there. I love this…",
+      "artistNote": "Their discography has a ring that feels like home, there is an Ulaş to discover in every metric song you may listen to."
+    },
+    {
+      "slug": "metric-antigravity",
+      "pageType": "entry",
+      "track": "Antigravity",
+      "artist": "Metric",
+      "album": "Romanticize The Dive",
+      "year": "2026",
+      "tags": [],
+      "tagLabels": [],
+      "accent": "#1d2c33",
+      "cover": "covers/metric-romanticize-the-dive.jpg",
+      "url": "entries/metric-antigravity.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [
+        {
+          "title": "Comment",
+          "text": "I love how the name of the song is sung in a way that completely contrasts the rest of the song's upbeat theme. Almost ascending after a build up."
+        }
+      ],
+      "p53Note": "",
+      "albumNote": "25 years of work, and the lyrical cynicism masked behind lovely synth is still there to stare you dead in the eye. Experimental, in that it mixes some of the highlights from their post-Pagans (2015) era; mature, as it's calmer and less out there. I love this…",
+      "artistNote": "Their discography has a ring that feels like home, there is an Ulaş to discover in every metric song you may listen to."
+    },
+    {
+      "slug": "metric-clouds-to-break",
+      "pageType": "entry",
+      "track": "Clouds To Break",
+      "artist": "Metric",
+      "album": "Romanticize The Dive",
+      "year": "2026",
+      "tags": [],
+      "tagLabels": [],
+      "accent": "#1d2c33",
+      "cover": "covers/metric-romanticize-the-dive.jpg",
+      "url": "entries/metric-clouds-to-break.html",
+      "p53Url": "",
+      "isP53": false,
+      "sections": [
+        {
+          "title": "Version of ulaş",
+          "text": "first time hearing this intro blew me right into Formentera II's highest moments. The song-long buildup also fits that quite well. Absolute blast."
+        }
+      ],
+      "p53Note": "",
+      "albumNote": "25 years of work, and the lyrical cynicism masked behind lovely synth is still there to stare you dead in the eye. Experimental, in that it mixes some of the highlights from their post-Pagans (2015) era; mature, as it's calmer and less out there. I love this…",
+      "artistNote": "Their discography has a ring that feels like home, there is an Ulaş to discover in every metric song you may listen to."
+    },
+    {
+      "slug": "yeah-yeah-yeahs-slave",
+      "pageType": "p53",
+      "track": "Slave",
+      "artist": "Yeah Yeah Yeahs",
+      "album": "Mosquito (Deluxe Edition)",
+      "year": "2013",
+      "tags": [
+        "p53"
+      ],
+      "tagLabels": [
+        "P53"
+      ],
+      "accent": "#dce32c",
+      "cover": "covers/yeah-yeah-yeahs-slave.jpg",
+      "url": "p53/yeah-yeah-yeahs-slave.html",
+      "p53Url": "p53/yeah-yeah-yeahs-slave.html",
+      "isP53": true,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "beach-house-new-year",
+      "pageType": "p53",
+      "track": "New Year",
+      "artist": "Beach House",
+      "album": "Bloom",
+      "year": "2012",
+      "tags": [
+        "p53"
+      ],
+      "tagLabels": [
+        "P53"
+      ],
+      "accent": "#010101",
+      "cover": "covers/beach-house-wishes.jpg",
+      "url": "p53/beach-house-new-year.html",
+      "p53Url": "p53/beach-house-new-year.html",
+      "isP53": true,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "david-bowie-lazarus",
+      "pageType": "p53",
+      "track": "Lazarus",
+      "artist": "David Bowie",
+      "album": "Blackstar",
+      "year": "2015",
+      "tags": [
+        "p53"
+      ],
+      "tagLabels": [
+        "P53"
+      ],
+      "accent": "#ffffff",
+      "cover": "covers/david-bowie-lazarus.jpg",
+      "url": "p53/david-bowie-lazarus.html",
+      "p53Url": "p53/david-bowie-lazarus.html",
+      "isP53": true,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "depeche-mode-personal-jesus",
+      "pageType": "p53",
+      "track": "Personal Jesus",
+      "artist": "Depeche Mode",
+      "album": "Violator (Deluxe)",
+      "year": "1989",
+      "tags": [
+        "p53"
+      ],
+      "tagLabels": [
+        "P53"
+      ],
+      "accent": "#8c0a0c",
+      "cover": "covers/depeche-mode-personal-jesus.jpg",
+      "url": "p53/depeche-mode-personal-jesus.html",
+      "p53Url": "p53/depeche-mode-personal-jesus.html",
+      "isP53": true,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "peter-murphy-the-prince-old-lady-shade",
+      "pageType": "p53",
+      "track": "The Prince & Old Lady Shade",
+      "artist": "Peter Murphy",
+      "album": "Ninth",
+      "year": "2011",
+      "tags": [
+        "p53"
+      ],
+      "tagLabels": [
+        "P53"
+      ],
+      "accent": "#3c332c",
+      "cover": "covers/peter-murphy-the-prince-old-lady-shade.jpg",
+      "url": "p53/peter-murphy-the-prince-old-lady-shade.html",
+      "p53Url": "p53/peter-murphy-the-prince-old-lady-shade.html",
+      "isP53": true,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "kendrick-lamar-god",
+      "pageType": "p53",
+      "track": "GOD.",
+      "artist": "Kendrick Lamar",
+      "album": "DAMN.",
+      "year": "2017",
+      "tags": [
+        "p53"
+      ],
+      "tagLabels": [
+        "P53"
+      ],
+      "accent": "#fd0303",
+      "cover": "covers/kendrick-lamar-god.jpg",
+      "url": "p53/kendrick-lamar-god.html",
+      "p53Url": "p53/kendrick-lamar-god.html",
+      "isP53": true,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": "might be my favorite off of the genre"
+    },
+    {
+      "slug": "massive-attack-psyche",
+      "pageType": "p53",
+      "track": "Psyche",
+      "artist": "Massive Attack",
+      "album": "Heligoland (Deluxe Edition)",
+      "year": "2010",
+      "tags": [
+        "p53"
+      ],
+      "tagLabels": [
+        "P53"
+      ],
+      "accent": "#f2941b",
+      "cover": "covers/massive-attack-psyche.jpg",
+      "url": "p53/massive-attack-psyche.html",
+      "p53Url": "p53/massive-attack-psyche.html",
+      "isP53": true,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "metric-the-twist",
+      "pageType": "p53",
+      "track": "The Twist",
+      "artist": "Metric",
+      "album": "Grow Up and Blow Away",
+      "year": "2007",
+      "tags": [
+        "p53"
+      ],
+      "tagLabels": [
+        "P53"
+      ],
+      "accent": "#1ab4e4",
+      "cover": "covers/metric-the-twist.jpg",
+      "url": "p53/metric-the-twist.html",
+      "p53Url": "p53/metric-the-twist.html",
+      "isP53": true,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": "Their discography has a ring that feels like home, there is an Ulaş to discover in every metric song you may listen to."
+    },
+    {
+      "slug": "mitski-shouldve-been-me",
+      "pageType": "p53",
+      "track": "Should've Been Me",
+      "artist": "Mitski",
+      "album": "Laurel Hell",
+      "year": "2022",
+      "tags": [
+        "p53"
+      ],
+      "tagLabels": [
+        "P53"
+      ],
+      "accent": "#ac222a",
+      "cover": "covers/mitski-shouldve-been-me.jpg",
+      "url": "p53/mitski-shouldve-been-me.html",
+      "p53Url": "p53/mitski-shouldve-been-me.html",
+      "isP53": true,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "asap-rocky-holy-ghost-feat-joe-fox",
+      "pageType": "p53",
+      "track": "Holy Ghost (feat. Joe Fox)",
+      "artist": "A$AP Rocky",
+      "album": "AT.LONG.LAST.A$AP",
+      "year": "2015",
+      "tags": [
+        "p53"
+      ],
+      "tagLabels": [
+        "P53"
+      ],
+      "accent": "#141413",
+      "cover": "covers/asap-rocky-holy-ghost-feat-joe-fox.jpg",
+      "url": "p53/asap-rocky-holy-ghost-feat-joe-fox.html",
+      "p53Url": "p53/asap-rocky-holy-ghost-feat-joe-fox.html",
+      "isP53": true,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "emily-haines-the-soft-skeleton-doctor-blind",
+      "pageType": "p53",
+      "track": "Doctor Blind",
+      "artist": "Emily Haines & The Soft Skeleton",
+      "album": "Knives Don't Have Your Back",
+      "year": "2006",
+      "tags": [
+        "p53"
+      ],
+      "tagLabels": [
+        "P53"
+      ],
+      "accent": "#bb9b6a",
+      "cover": "covers/emily-haines-the-soft-skeleton-doctor-blind.jpg",
+      "url": "p53/emily-haines-the-soft-skeleton-doctor-blind.html",
+      "p53Url": "p53/emily-haines-the-soft-skeleton-doctor-blind.html",
+      "isP53": true,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "phantogram-running-through-colors",
+      "pageType": "p53",
+      "track": "Running Through Colors",
+      "artist": "Phantogram",
+      "album": "Memory Of A Day (Deluxe)",
+      "year": "2024",
+      "tags": [
+        "p53"
+      ],
+      "tagLabels": [
+        "P53"
+      ],
+      "accent": "#0a9b73",
+      "cover": "covers/phantogram-running-through-colors.jpg",
+      "url": "p53/phantogram-running-through-colors.html",
+      "p53Url": "p53/phantogram-running-through-colors.html",
+      "isP53": true,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    },
+    {
+      "slug": "emily-haines-the-soft-skeleton-minefield-of-memory",
+      "pageType": "p53",
+      "track": "Minefield of Memory",
+      "artist": "Emily Haines & The Soft Skeleton",
+      "album": "Choir of the Mind",
+      "year": "",
+      "tags": [
+        "p53"
+      ],
+      "tagLabels": [
+        "P53"
+      ],
+      "accent": "#d5a494",
+      "cover": "covers/emily-haines-the-soft-skeleton-minefield-of-memory.jpg",
+      "url": "p53/emily-haines-the-soft-skeleton-minefield-of-memory.html",
+      "p53Url": "p53/emily-haines-the-soft-skeleton-minefield-of-memory.html",
+      "isP53": true,
+      "sections": [],
+      "p53Note": "",
+      "albumNote": "",
+      "artistNote": ""
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+<!-- Entry template: the reading-room frame around authored Markdown sections. -->
+<!DOCTYPE html>
+<html lang="en" data-season="winter" data-season-config="winter">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="dark light">
+    <meta name="description" content="Thriller by Michael Jackson, from Thriller, in Chaperone.">
+    <meta name="theme-color" content="#0e1113">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Chaperone">
+    <meta property="og:title" content="Thriller — Michael Jackson">
+    <meta property="og:description" content="Thriller by Michael Jackson, from Thriller, in Chaperone.">
+    <link rel="canonical" href="https://ulasevo.github.io/Chaperone/entries/michael-jackson-thriller.html">
+    <meta property="og:url" content="https://ulasevo.github.io/Chaperone/entries/michael-jackson-thriller.html">
+    
+    <meta property="og:image" content="https://ulasevo.github.io/Chaperone/covers/michael-jackson-thriller.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <link rel="icon" href="../covers/GSI_favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../fonts/SpaceGrotesk-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+    <script>
+    (() => {
+        try {
+            const root = document.documentElement;
+            const qs = new URLSearchParams(window.location.search);
+            const safeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+            const param = qs.get("theme");
+            const stored = safeGet("gsi-theme");
+            const choice = param || stored || "dark";
+            root.dataset.gsiTheme = (choice === "light") ? "light" : "dark";
+            const normSeason = (v) => {
+                const c = String(v || "").trim().toLowerCase();
+                return (c === "none" || c === "off" || c === "normal") ? "default" : c;
+            };
+            const inWinterRange = () => {
+                const d = new Date();
+                const md = (d.getMonth() + 1) * 100 + d.getDate();
+                return md >= 1201 || md <= 105;
+            };
+            const qSeason = normSeason(qs.get("season"));
+            const sSeason = normSeason(safeGet("gsi-season-override"));
+            const cSeason = normSeason(root.dataset.seasonConfig);
+            if (qSeason === "auto") {
+                root.dataset.season = inWinterRange() ? "winter" : "default";
+            } else if (qSeason) {
+                root.dataset.season = qSeason;
+            } else if (sSeason && sSeason !== "auto") {
+                root.dataset.season = sSeason;
+            } else if (cSeason && cSeason !== "auto") {
+                root.dataset.season = cSeason;
+            } else {
+                root.dataset.season = inWinterRange() ? "winter" : "default";
+            }
+            if ((qs.get("id") || qs.get("gift") || "").trim()) {
+                root.dataset.giftGate = "pending";
+                const wraps = {
+                    gluhwein: "#240811",
+                    evergreen: "#0b1e16",
+                    "black-ice": "#0a1019",
+                    tinsel: "#1a120a",
+                    "archival-frost": "#ece7df",
+                };
+                const w = String(qs.get("w") || "").trim().toLowerCase();
+                if (wraps[w]) root.style.setProperty("--gift-pending-bg", wraps[w]);
+            }
+        } catch {}
+    })();
+    </script>
+    <script src="../scripts/season-registry.js" defer></script>
+    <script src="../scripts/motion.js?v=5e768202ab" blocking="render"></script>
+    <script src="../scripts/theme-mode.js?v=f67544db12" defer></script>
+    <link rel="stylesheet" href="../styles/gsi-tokens.css?v=d82e318a87">
+    <link rel="stylesheet" href="../styles/art-room.css?v=898cb03faf">
+    <title>Thriller — Michael Jackson</title>
+<link rel="stylesheet" href="../styles/entry-room.css?v=9ed7e73e8a">
+<link rel="stylesheet" href="../styles/story-studio.css?v=93f9ceae30">
+<link rel="stylesheet" href="../styles/heart-feedback.css?v=1468039895">
+<link rel="stylesheet" href="../styles/gift-unwrap.css?v=ea5a83d809">
+<link rel="stylesheet" href="../styles/theme-mode.css?v=60eca49970">
+</head>
+<body class="art-room entry-room" style="--accent:#0e1113;--art-primary:#141b23;--art-secondary:#dcdccc;--art-field:#13181e;--art-field-soft:#5f6260;--art-field-ink:#f8f5ef;--art-edge-top:#0f1012;--art-edge-right:#0f1012;--art-edge-bottom:#13151a;--art-edge-left:#0e1115;--art-rim-gradient:radial-gradient(ellipse at 8% 3%, color-mix(in srgb, #828987, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 8%, color-mix(in srgb, #0f1113, transparent 62%), transparent 52%),radial-gradient(ellipse at 8% 97%, color-mix(in srgb, #a8aca5, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 8%, color-mix(in srgb, #7c8888, transparent 62%), transparent 52%),radial-gradient(ellipse at 20% 3%, color-mix(in srgb, #889d9c, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 20%, color-mix(in srgb, #181618, transparent 62%), transparent 52%),radial-gradient(ellipse at 20% 97%, color-mix(in srgb, #767774, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 20%, color-mix(in srgb, #78786c, transparent 62%), transparent 52%),radial-gradient(ellipse at 32% 3%, color-mix(in srgb, #9dada7, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 32%, color-mix(in srgb, #111417, transparent 62%), transparent 52%),radial-gradient(ellipse at 32% 97%, color-mix(in srgb, #1b161b, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 32%, color-mix(in srgb, #101317, transparent 62%), transparent 52%),radial-gradient(ellipse at 44% 3%, color-mix(in srgb, #495f62, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 44%, color-mix(in srgb, #3a3f40, transparent 62%), transparent 52%),radial-gradient(ellipse at 44% 97%, color-mix(in srgb, #392f2c, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 44%, color-mix(in srgb, #10151a, transparent 62%), transparent 52%),radial-gradient(ellipse at 56% 3%, color-mix(in srgb, #6a5c50, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 56%, color-mix(in srgb, #3c4144, transparent 62%), transparent 52%),radial-gradient(ellipse at 56% 97%, color-mix(in srgb, #5e5e5d, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 56%, color-mix(in srgb, #cdd1c5, transparent 62%), transparent 52%),radial-gradient(ellipse at 68% 3%, color-mix(in srgb, #39332d, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 68%, color-mix(in srgb, #353b3e, transparent 62%), transparent 52%),radial-gradient(ellipse at 68% 97%, color-mix(in srgb, #5d5e5c, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 68%, color-mix(in srgb, #c3c8bc, transparent 62%), transparent 52%),radial-gradient(ellipse at 80% 3%, color-mix(in srgb, #0f1113, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 80%, color-mix(in srgb, #303438, transparent 62%), transparent 52%),radial-gradient(ellipse at 80% 97%, color-mix(in srgb, #535558, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 80%, color-mix(in srgb, #bfc4ba, transparent 62%), transparent 52%),radial-gradient(ellipse at 92% 3%, color-mix(in srgb, #0f1113, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 92%, color-mix(in srgb, #101315, transparent 62%), transparent 52%),radial-gradient(ellipse at 92% 97%, color-mix(in srgb, #11151b, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 92%, color-mix(in srgb, #b4b5b0, transparent 62%), transparent 52%);--art-section-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #0f1012, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #0f1012, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #13151a, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #0e1115, transparent 62%), transparent 52%);--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #0f1012, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #0f1012, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #13151a, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #0e1115, transparent 62%), transparent 52%);--art-surface:#0c0e13;--art-soft:#6d7277;--art-ink:#f8f5ef;--art-glow:#5a5f5e;--art-light-surface:#989b9e;--art-light-surface-2:#c7c7c1;--art-dark-surface:#0f1217;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#aaadb0;--art-control-hover:#8a8d91;--art-control-ink:#1f1420;--art-edge:#565b61;--art-focus:#f8f5ef;--art-image:url(&quot;../covers/michael-jackson-thriller.jpg&quot;);;--entry-background:linear-gradient(120deg, rgba(0,0,0,.78), rgba(0,0,0,.96)), url(&quot;../covers/michael-jackson-thriller.jpg&quot;);">
+    <a class="skip-link" href="#main-content">Skip to entry</a>
+    <main class="page" id="main-content">
+        <header class="entry-nav">
+            <nav class="signal-trace floating-path" aria-label="Chaperone path">
+                <a id="trace-archive" href="../index.html" aria-label="Chaperone home" title="Chaperone"><span class="gsi-home-mark" data-gsi-mark="favicon-slot"><span class="gsi-home-mark-icon" aria-hidden="true"><img src="../covers/GSI_favicon.svg" alt="" width="19" height="19" loading="eager" decoding="async"></span></span></a>
+                <span id="trace-context-separator" class="trace-separator hidden" aria-hidden="true">→</span>
+                <a id="trace-filter" class="hidden" href="../index.html"></a>
+                <span id="trace-filter-separator" class="trace-separator hidden" aria-hidden="true">→</span>
+                <a id="trace-artist" class="hidden" href="../index.html"></a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="cover-frame">
+                <button class="entry-share-trigger" id="entry-share-trigger" type="button" aria-haspopup="dialog">Share</button>
+                <img class="cover" src="../covers/michael-jackson-thriller.jpg" alt="Thriller cover" loading="eager" fetchpriority="high" decoding="async" width="600" height="600">
+            </div>
+            <div class="meta">
+                <div class="entry-architecture" aria-hidden="true"><span>GENOME</span><span>STABILITY</span><span>INDUCER</span></div>
+                <div class="entry-title-row">
+                    <h1 dir="auto">Thriller</h1>
+                    <button class="heart-trigger heart-trigger--entry" id="heart-trigger" type="button" aria-pressed="false" aria-label="Heart Thriller">
+                        <span class="heart-pulse-ring" aria-hidden="true"></span>
+                        <svg class="heart-svg" viewBox="0 0 24 24" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="gsi-heart-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="var(--art-primary, var(--accent, #ff65ad))"/>
+                                    <stop offset="52%" stop-color="var(--art-glow, var(--art-control, #ff8bc2))"/>
+                                    <stop offset="100%" stop-color="var(--art-secondary, #35c9e9)"/>
+                                </linearGradient>
+                                <linearGradient id="gsi-heart-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="rgba(255,255,255,0)"/>
+                                    <stop offset="50%" stop-color="rgba(255,255,255,0.68)"/>
+                                    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                                </linearGradient>
+                                <clipPath id="gsi-heart-clip">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                </clipPath>
+                            </defs>
+                            <path class="heart-outline-path" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            <path class="heart-fill-path" fill="url(#gsi-heart-grad)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            <g clip-path="url(#gsi-heart-clip)">
+                                <rect class="heart-shimmer-path" x="-6" y="0" width="14" height="24" fill="url(#gsi-heart-sheen)" transform="skewX(-18)"/>
+                            </g>
+                        </svg>
+                    </button>
+                </div>
+                <p><a class="artist-link" data-artist-base-href="../artists/michael-jackson.html" href="../artists/michael-jackson.html">Michael Jackson</a><span class="meta-year-sep" aria-hidden="true">·</span><span class="meta-year">1982</span></p>
+                <p class="album"><a class="album-link" data-album-base-href="../albums/michael-jackson-thriller.html" href="../albums/michael-jackson-thriller.html">Thriller</a></p>
+                
+                <div class="stream-block">
+                    <div class="stream-label">Have a listen:</div>
+                    <div class="stream-links">
+                        <button class="stream-link audition-trigger" type="button" aria-pressed="false" data-preview-url="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/01/2a/b5/012ab507-1b6e-198c-0f9d-5e44a2c2b919/mzaf_16660153232571583201.plus.aac.p.m4a" aria-label="Peek signal of Thriller">PEEK <span class="peek-icon" aria-hidden="true">▶</span></button>
+                        <a class="stream-link" data-link-kind="search" aria-label="Search Spotify for Thriller by Michael Jackson" href="https://open.spotify.com/search/Michael%20Jackson%20Thriller%20Thriller" target="_blank" rel="noopener noreferrer">Spotify</a>
+                        <a class="stream-link" data-link-kind="canonical" aria-label="Open Apple Music for Thriller by Michael Jackson" href="https://music.apple.com/us/album/thriller/655260476?i=655262182&amp;uo=4" target="_blank" rel="noopener noreferrer">Apple Music</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        
+
+        <div class="entry-reading-layout">
+            
+            <div class="sections">
+                
+            </div>
+        </div>
+        <aside class="also-appears" id="also-appears"><span>Also in</span><div><a data-artist-base-href="../artists/michael-jackson.html" href="../artists/michael-jackson.html">Artist: Michael Jackson</a><a data-album-base-href="../albums/michael-jackson-thriller.html" href="../albums/michael-jackson-thriller.html">Album: Thriller</a><a data-filter-route="pop" href="../index.html?filter=pop">Pop</a></div></aside>
+    </main>
+    <dialog id="entry-story-modal" class="story-modal story-studio-modal" aria-labelledby="entry-story-modal-title">
+        <div class="story-modal-shell">
+            <header class="story-modal-header">
+                <div class="story-modal-heading">
+                    <h2 id="entry-story-modal-title" class="story-modal-title">Share Card</h2>
+                </div>
+                <button type="button" class="story-modal-close" id="entry-story-close" aria-label="Close share card">✕</button>
+            </header>
+            <div class="story-modal-body">
+                <div class="story-studio-preview-col">
+                    <div class="story-card-preview-wrap">
+                        <canvas id="entry-story-canvas" role="img" width="1080" height="1920" class="story-card-canvas" aria-label="Chaperone 9:16 share card preview"></canvas>
+                    </div>
+                </div>
+                <div class="story-studio-controls-col">
+                    <div class="story-control-group">
+                        <span class="story-control-label">BACKGROUND</span>
+                        <div class="story-mode-toggle" role="group" aria-label="Card background style">
+                            <button type="button" class="story-mode-btn" data-story-mode="paper" aria-pressed="false">LIT</button>
+                            <button type="button" class="story-mode-btn" data-story-mode="dark" aria-pressed="true">DIM</button>
+                        </div>
+                    </div>
+                    <div class="story-control-group story-sliders-group">
+                        <label class="story-slider-field" for="entry-story-gradient-slider">
+                            <span class="story-slider-header">
+                                <span class="story-control-label">GRADIENT</span>
+                                <span class="story-slider-value" id="entry-story-gradient-value">65%</span>
+                            </span>
+                            <input type="range" id="entry-story-gradient-slider" class="story-range-input" min="0" max="100" step="5" value="65">
+                        </label>
+                        <label class="story-slider-field" for="entry-story-cover-slider">
+                            <span class="story-slider-header">
+                                <span class="story-control-label">COVER SIZE</span>
+                                <span class="story-slider-value" id="entry-story-cover-value">80%</span>
+                            </span>
+                            <input type="range" id="entry-story-cover-slider" class="story-range-input" min="60" max="100" step="2" value="80">
+                        </label>
+                    </div>
+                    <div class="story-control-group">
+                        <span class="story-control-label">QUOTE</span>
+                        <div class="story-quote-chips" id="entry-story-quote-chips"></div>
+                        <textarea id="entry-story-quote-input" class="story-quote-textarea" rows="3" maxlength="320" placeholder="Custom quote (leave blank for none)…"></textarea>
+                    </div>
+                    <div class="story-control-group">
+                        <button type="button" class="story-watermark-toggle" id="entry-story-watermark-toggle" role="switch" aria-checked="true">
+                            <span class="story-watermark-copy">
+                                <span class="story-control-label">WATERMARK</span>
+                                <span class="story-watermark-sample">view now in Chaperone!</span>
+                            </span>
+                            <span class="story-switch-track" aria-hidden="true"><span class="story-switch-thumb"></span></span>
+                        </button>
+                    </div>
+                    <div class="story-control-group story-winter-group">
+                        <button type="button" class="story-watermark-toggle" id="entry-story-winter-toggle" role="switch" aria-checked="true">
+                            <span class="story-watermark-copy">
+                                <span class="story-control-label">WINTER STAMP</span>
+                                <span class="story-watermark-sample">DEC '26 · v1.12 frost postmark</span>
+                            </span>
+                            <span class="story-switch-track" aria-hidden="true"><span class="story-switch-thumb"></span></span>
+                        </button>
+                    </div>
+                    <div class="story-modal-actions">
+                        <button type="button" class="story-btn story-btn-share" id="entry-story-btn-share" disabled>Share card ↗</button>
+                        <button type="button" class="story-btn story-btn-copy-image" id="entry-story-btn-copy-image" disabled>Copy image</button>
+                        <button type="button" class="story-btn story-btn-download" id="entry-story-btn-download" disabled>Download PNG</button>
+                        <button type="button" class="story-btn story-btn-copy" id="entry-story-btn-copy-link">Copy link</button>
+                        <a class="story-btn story-btn-gift" id="entry-story-btn-gift" href="../recommend.html?mode=gift&slug=michael-jackson-thriller">Share with a note ↗</a>
+                        <p class="story-status" id="entry-story-status" role="status" aria-live="polite"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+    <script id="gsi-entry-context" type="application/json">{"filterLabels":{"personal":"Personal","bassline":"Bassline","ulas":"Selection","dreamy":"Dreamy","bite":"Bite","pop":"Pop","distortion":"Distortion","p53":"P53"},"artistSlug":"michael-jackson","artistName":"Michael Jackson","hasArtistRoom":true,"slug":"michael-jackson-thriller","track":"Thriller","album":"Thriller","coverSrc":"../covers/michael-jackson-thriller.jpg","accent":"#0e1113","inP53":false,"trackPalette":{"primary":"#141b23","secondary":"#dcdccc","glow":"#5a5f5e","surface":"#0c0e13"},"sections":[]}</script>
+    <script src="../scripts/gsi-context.js?v=d4220fb163"></script>
+    <script src="../scripts/entry-page.js?v=46ed040bb4"></script>
+    <script src="../scripts/story-studio.js?v=728881e542"></script>
+    <script type="module" src="../scripts/heart-feedback.js?v=a34bdcd389"></script>
+    <script type="module" src="../scripts/gift-unwrap.js?v=b46160d288"></script>
+</body>
+</html>

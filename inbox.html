@@ -1,0 +1,135 @@
+<!-- Private Owner Inbox: authenticated Firestore heart counts, notes, and local archive sync. -->
+<!DOCTYPE html>
+<html lang="en" data-season="winter" data-season-config="winter">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="dark light">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="covers/GSI_favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/SpaceGrotesk-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+    <script>
+    (() => {
+        try {
+            const root = document.documentElement;
+            const qs = new URLSearchParams(window.location.search);
+            const safeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+            const param = qs.get("theme");
+            const stored = safeGet("gsi-theme");
+            const choice = param || stored || "dark";
+            root.dataset.gsiTheme = (choice === "light") ? "light" : "dark";
+            const normSeason = (v) => {
+                const c = String(v || "").trim().toLowerCase();
+                return (c === "none" || c === "off" || c === "normal") ? "default" : c;
+            };
+            const inWinterRange = () => {
+                const d = new Date();
+                const md = (d.getMonth() + 1) * 100 + d.getDate();
+                return md >= 1201 || md <= 105;
+            };
+            const qSeason = normSeason(qs.get("season"));
+            const sSeason = normSeason(safeGet("gsi-season-override"));
+            const cSeason = normSeason(root.dataset.seasonConfig);
+            if (qSeason === "auto") {
+                root.dataset.season = inWinterRange() ? "winter" : "default";
+            } else if (qSeason) {
+                root.dataset.season = qSeason;
+            } else if (sSeason && sSeason !== "auto") {
+                root.dataset.season = sSeason;
+            } else if (cSeason && cSeason !== "auto") {
+                root.dataset.season = cSeason;
+            } else {
+                root.dataset.season = inWinterRange() ? "winter" : "default";
+            }
+            if ((qs.get("id") || qs.get("gift") || "").trim()) {
+                root.dataset.giftGate = "pending";
+                const wraps = {
+                    gluhwein: "#240811",
+                    evergreen: "#0b1e16",
+                    "black-ice": "#0a1019",
+                    tinsel: "#1a120a",
+                    "archival-frost": "#ece7df",
+                };
+                const w = String(qs.get("w") || "").trim().toLowerCase();
+                if (wraps[w]) root.style.setProperty("--gift-pending-bg", wraps[w]);
+            }
+        } catch {}
+    })();
+    </script>
+    <script src="scripts/season-registry.js" defer></script>
+    <script src="scripts/motion.js?v=5e768202ab" blocking="render"></script>
+    <script src="scripts/theme-mode.js?v=f67544db12" defer></script>
+    <link rel="stylesheet" href="styles/gsi-tokens.css?v=d82e318a87">
+    <link rel="stylesheet" href="styles/inbox.css?v=d57f3956b5">
+    <link rel="stylesheet" href="styles/theme-mode.css?v=60eca49970">
+    <title>Chaperone — Private Feedback Inbox</title>
+</head>
+<body class="inbox-room">
+    <main class="inbox-page" id="main-content">
+        <header class="inbox-header">
+            <a class="inbox-home-link" href="index.html">← Chaperone</a>
+            <div class="inbox-auth-controls" id="inbox-auth-controls">
+                <span class="inbox-user-email" id="inbox-user-email" hidden></span>
+                <button type="button" class="inbox-btn inbox-btn-primary" id="inbox-signin-btn">Sign in with Google</button>
+                <button type="button" class="inbox-btn" id="inbox-signout-btn" hidden>Sign out</button>
+            </div>
+        </header>
+
+        <section class="inbox-hero">
+            <p class="inbox-kicker">PRIVATE CURATOR VIEW</p>
+            <h1>Heart Feedback Inbox</h1>
+            <p class="inbox-subtitle">Private listener hearts and notes from GitHub Pages and local sessions. Counts are never shown publicly.</p>
+        </section>
+
+        <p class="inbox-status" id="inbox-status" role="status" aria-live="polite"></p>
+
+        <section class="inbox-gate" id="inbox-gate">
+            <p>Sign in with the archive owner Google account to view private heart counts and listener notes.</p>
+        </section>
+
+        <section class="inbox-dashboard" id="inbox-dashboard" hidden>
+            <div class="inbox-toolbar">
+                <div class="inbox-metrics">
+                    <div class="inbox-metric">
+                        <span class="inbox-metric-label">TOTAL HEARTS</span>
+                        <strong class="inbox-metric-value" id="metric-total-hearts">0</strong>
+                    </div>
+                    <div class="inbox-metric">
+                        <span class="inbox-metric-label">TRACKS HEARTED</span>
+                        <strong class="inbox-metric-value" id="metric-unique-tracks">0</strong>
+                    </div>
+                    <div class="inbox-metric">
+                        <span class="inbox-metric-label">NOTES LEFT</span>
+                        <strong class="inbox-metric-value" id="metric-total-notes">0</strong>
+                    </div>
+                    <div class="inbox-metric">
+                        <span class="inbox-metric-label">RECOMMENDATIONS</span>
+                        <strong class="inbox-metric-value" id="metric-total-recs">0</strong>
+                    </div>
+                </div>
+                <div class="inbox-actions">
+                    <button type="button" class="inbox-btn" id="inbox-refresh-btn">Refresh</button>
+                    <button type="button" class="inbox-btn inbox-btn-primary" id="inbox-sync-btn">Sync to Local Archive</button>
+                    <button type="button" class="inbox-btn" id="inbox-export-btn">Download JSON</button>
+                </div>
+            </div>
+
+            <div class="inbox-grid">
+                <section class="inbox-panel">
+                    <h2>Resonance by Track</h2>
+                    <div class="inbox-track-list" id="inbox-track-list"></div>
+                </section>
+                <section class="inbox-panel">
+                    <h2>Listener Notes</h2>
+                    <div class="inbox-notes-list" id="inbox-notes-list"></div>
+                </section>
+                <section class="inbox-panel inbox-panel-full">
+                    <h2>Listener Recommendations</h2>
+                    <div class="inbox-notes-list" id="inbox-recs-list"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="scripts/inbox.js?v=908347417a"></script>
+</body>
+</html>

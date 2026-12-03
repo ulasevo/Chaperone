@@ -1,0 +1,681 @@
+{
+  "schema": 1,
+  "description": "Generated artist inventory; review prose is never included.",
+  "artists": [
+    {
+      "artist": "A$AP Rocky",
+      "slug": "a-ap-rocky",
+      "page_url": "artists/a-ap-rocky.html",
+      "signal_count": 1,
+      "albums": [
+        "AT.LONG.LAST.A$AP"
+      ],
+      "image": {
+        "file": "a-ap-rocky.jpg",
+        "alt": "A$AP Rocky artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/5eebb137c5f4d0eb8fb5f9227e1b6288/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 95409
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Arctic Monkeys",
+      "slug": "arctic-monkeys",
+      "page_url": "artists/arctic-monkeys.html",
+      "signal_count": 2,
+      "albums": [
+        "Humbug (Bonus Track Version)",
+        "Whatever People Say I Am, That's What I'm Not"
+      ],
+      "image": {
+        "file": "arctic-monkeys.jpg",
+        "alt": "Arctic Monkeys artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/6c03e4c7c36800897fd468633286db24/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 168208
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Beach House",
+      "slug": "beach-house",
+      "page_url": "artists/beach-house.html",
+      "signal_count": 2,
+      "albums": [
+        "Bloom"
+      ],
+      "image": {
+        "file": "beach-house.jpg",
+        "alt": "Beach House artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/bab7f5aedc71370b598262e065d3a0ef/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 117212
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Broken Social Scene",
+      "slug": "broken-social-scene",
+      "page_url": "artists/broken-social-scene.html",
+      "signal_count": 1,
+      "albums": [
+        "Remember The Humans"
+      ],
+      "image": {
+        "file": "broken-social-scene.jpg",
+        "alt": "Broken Social Scene artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/0197a637ccee63ac9b8a9ae584e8349d/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 236306
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "David Bowie",
+      "slug": "david-bowie",
+      "page_url": "artists/david-bowie.html",
+      "signal_count": 1,
+      "albums": [
+        "Blackstar"
+      ],
+      "image": {
+        "file": "david-bowie.jpg",
+        "alt": "David Bowie artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/8301a6a09a24f4bb35950c59717defa0/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 141318
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Depeche Mode",
+      "slug": "depeche-mode",
+      "page_url": "artists/depeche-mode.html",
+      "signal_count": 1,
+      "albums": [
+        "Violator (Deluxe)"
+      ],
+      "image": {
+        "file": "depeche-mode.jpg",
+        "alt": "Depeche Mode artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/b18856da7850c8b8cb10476fefc15657/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 152454
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Emily Haines & The Soft Skeleton",
+      "slug": "emily-haines-the-soft-skeleton",
+      "page_url": "artists/emily-haines-the-soft-skeleton.html",
+      "signal_count": 2,
+      "albums": [
+        "Choir of the Mind",
+        "Knives Don't Have Your Back"
+      ],
+      "image": {
+        "file": "emily-haines-the-soft-skeleton.jpg",
+        "alt": "Emily Haines & The Soft Skeleton artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/0e396253e558c835731be53e7642cee0/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 118148
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "James Blake",
+      "slug": "james-blake",
+      "page_url": "artists/james-blake.html",
+      "signal_count": 1,
+      "albums": [
+        "Assume Form (Deluxe)"
+      ],
+      "image": {
+        "file": "james-blake.jpg",
+        "alt": "James Blake artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/a873f2495d9030268c534a6c689e96a0/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 138176
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "K.Flay",
+      "slug": "k-flay",
+      "page_url": "artists/k-flay.html",
+      "signal_count": 1,
+      "albums": [
+        "Life as a Dog"
+      ],
+      "image": {
+        "file": "k-flay.jpg",
+        "alt": "K.Flay artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/81b47be9885c3693f4e3b20cf9e67db1/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 222481
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Kanye West",
+      "slug": "kanye-west",
+      "page_url": "artists/kanye-west.html",
+      "signal_count": 1,
+      "albums": [
+        "Graduation"
+      ],
+      "image": {
+        "file": "kanye-west.jpg",
+        "alt": "Kanye West artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/bb76c2ee3b068726ab4c37b0aabdb57a/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 27971
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Kendrick Lamar",
+      "slug": "kendrick-lamar",
+      "page_url": "artists/kendrick-lamar.html",
+      "signal_count": 2,
+      "albums": [
+        "DAMN.",
+        "GNX"
+      ],
+      "image": {
+        "file": "kendrick-lamar.jpg",
+        "alt": "Kendrick Lamar artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/be0a7c550567f4af0ed202d7235b74d6/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 142183
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Massive Attack",
+      "slug": "massive-attack",
+      "page_url": "artists/massive-attack.html",
+      "signal_count": 1,
+      "albums": [
+        "Heligoland (Deluxe Edition)"
+      ],
+      "image": {
+        "file": "massive-attack.jpg",
+        "alt": "Massive Attack artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/3bfbf74ea27b926ba5376ea381f51d0b/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 95269
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Matt Maeson",
+      "slug": "matt-maeson",
+      "page_url": "artists/matt-maeson.html",
+      "signal_count": 2,
+      "albums": [
+        "A Quiet And Harmless Living"
+      ],
+      "image": {
+        "file": "matt-maeson.jpg",
+        "alt": "Matt Maeson artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/f3d686ccb8024debcdfe246246eda1da/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 157401
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Metric",
+      "slug": "metric",
+      "page_url": "artists/metric.html",
+      "signal_count": 14,
+      "albums": [
+        "Grow Up and Blow Away",
+        "Live It Out",
+        "Old World Underground, Where Are You Now?",
+        "Romanticize The Dive"
+      ],
+      "image": {
+        "file": "metric.webp",
+        "alt": "Metric artist image",
+        "source": "manual",
+        "source_url": "",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 708,
+          "height": 838,
+          "bytes": 670514
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Michael Jackson",
+      "slug": "michael-jackson",
+      "page_url": "artists/michael-jackson.html",
+      "signal_count": 1,
+      "albums": [
+        "Thriller"
+      ],
+      "image": {
+        "file": "michael-jackson.jpg",
+        "alt": "Michael Jackson artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/ff1c8cf777db1efc2043b90d79dcbfc3/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 180949
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Miki Matsubara",
+      "slug": "miki-matsubara",
+      "page_url": "artists/miki-matsubara.html",
+      "signal_count": 1,
+      "albums": [
+        "Pocket Park"
+      ],
+      "image": {
+        "file": "miki-matsubara.jpg",
+        "alt": "Miki Matsubara artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/f90affc41e23b6d6c03d0960f8e6befc/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 145291
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Mitski",
+      "slug": "mitski",
+      "page_url": "artists/mitski.html",
+      "signal_count": 2,
+      "albums": [
+        "Bury Me At Makeout Creek",
+        "Laurel Hell"
+      ],
+      "image": {
+        "file": "mitski.jpg",
+        "alt": "Mitski artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/95f0e0a39d7dd9eda8239c96d054527a/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 236961
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Muse",
+      "slug": "muse",
+      "page_url": "artists/muse.html",
+      "signal_count": 1,
+      "albums": [
+        "Absolution"
+      ],
+      "image": {
+        "file": "muse.jpg",
+        "alt": "Muse artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/524df130b17c9cffee378b61264037f7/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 74036
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Peter Murphy",
+      "slug": "peter-murphy",
+      "page_url": "artists/peter-murphy.html",
+      "signal_count": 1,
+      "albums": [
+        "Ninth"
+      ],
+      "image": {
+        "file": "peter-murphy.jpg",
+        "alt": "Peter Murphy artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/5f24e30df3bf4543f491042a7d2d6089/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 103535
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Phantogram",
+      "slug": "phantogram",
+      "page_url": "artists/phantogram.html",
+      "signal_count": 1,
+      "albums": [
+        "Memory Of A Day (Deluxe)"
+      ],
+      "image": {
+        "file": "phantogram.jpg",
+        "alt": "Phantogram artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/1957a9af81882046ee16172bb53b1153/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 83766
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Royal Blood",
+      "slug": "royal-blood",
+      "page_url": "artists/royal-blood.html",
+      "signal_count": 2,
+      "albums": [
+        "Royal Blood (10th Anniversary Edition)"
+      ],
+      "image": {
+        "file": "royal-blood.jpg",
+        "alt": "Royal Blood artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/dd47ec0db2813508d1a7a14fbe16062d/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 336790
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Silversun Pickups",
+      "slug": "silversun-pickups",
+      "page_url": "artists/silversun-pickups.html",
+      "signal_count": 1,
+      "albums": [
+        "Neck of the Woods"
+      ],
+      "image": {
+        "file": "silversun-pickups.jpg",
+        "alt": "Silversun Pickups artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/d0eeec849ebce6a3f347e592f5659bf2/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 126881
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Slowdive",
+      "slug": "slowdive",
+      "page_url": "artists/slowdive.html",
+      "signal_count": 1,
+      "albums": [
+        "Slowdive"
+      ],
+      "image": {
+        "file": "slowdive.jpg",
+        "alt": "Slowdive artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/16417737fe6efb615f826ef4902e7faf/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 234518
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Tame Impala",
+      "slug": "tame-impala",
+      "page_url": "artists/tame-impala.html",
+      "signal_count": 1,
+      "albums": [
+        "Currents"
+      ],
+      "image": {
+        "file": "tame-impala.jpg",
+        "alt": "Tame Impala artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/879015e713cc6ad6ffaeec154c027505/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 324354
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "The Black Keys",
+      "slug": "the-black-keys",
+      "page_url": "artists/the-black-keys.html",
+      "signal_count": 1,
+      "albums": [
+        "Turn Blue"
+      ],
+      "image": {
+        "file": "the-black-keys.jpg",
+        "alt": "The Black Keys artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/3b27055c39125c3e3133a595990e86a1/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 130563
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Travis Scott",
+      "slug": "travis-scott",
+      "page_url": "artists/travis-scott.html",
+      "signal_count": 2,
+      "albums": [
+        "ASTROWORLD",
+        "Birds In The Trap Sing McKnight"
+      ],
+      "image": {
+        "file": "travis-scott.jpg",
+        "alt": "Travis Scott artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/8d8316146026d7e6ce377e314536df62/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 162912
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Tyler, The Creator",
+      "slug": "tyler-the-creator",
+      "page_url": "artists/tyler-the-creator.html",
+      "signal_count": 1,
+      "albums": [
+        "Flower Boy"
+      ],
+      "image": {
+        "file": "tyler-the-creator.jpg",
+        "alt": "Tyler, The Creator artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/5eceecd683beab6dd901a7931294a121/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 96104
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Wet Leg",
+      "slug": "wet-leg",
+      "page_url": "artists/wet-leg.html",
+      "signal_count": 1,
+      "albums": [
+        "Moisturizer"
+      ],
+      "image": {
+        "file": "wet-leg.jpg",
+        "alt": "Wet Leg artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/6df9f45478aa0c897b028e06eb189159/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 144480
+        },
+        "status": "local"
+      }
+    },
+    {
+      "artist": "Yeah Yeah Yeahs",
+      "slug": "yeah-yeah-yeahs",
+      "page_url": "artists/yeah-yeah-yeahs.html",
+      "signal_count": 1,
+      "albums": [
+        "Mosquito (Deluxe Edition)"
+      ],
+      "image": {
+        "file": "yeah-yeah-yeahs.jpg",
+        "alt": "Yeah Yeah Yeahs artist image",
+        "source": "deezer",
+        "source_url": "https://cdn-images.dzcdn.net/images/artist/ed15ccc9eb592fd5452c4fba244c58c3/1000x1000-000000-80-0-0.jpg",
+        "metadata": {
+          "exists": true,
+          "valid": true,
+          "width": 1000,
+          "height": 1000,
+          "bytes": 66144
+        },
+        "status": "local"
+      }
+    }
+  ]
+}

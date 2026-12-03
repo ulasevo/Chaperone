@@ -1,0 +1,63 @@
+<!-- Artist template: identity field, grouped albums, and remaining signals. -->
+<!DOCTYPE html>
+<html lang="en" data-season="winter" data-season-config="winter"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="color-scheme" content="dark light"><meta name="theme-color" content="#0d0d0f"><link rel="preload" href="../fonts/SpaceGrotesk-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin><script>
+    (() => {
+        try {
+            const root = document.documentElement;
+            const qs = new URLSearchParams(window.location.search);
+            const safeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+            const param = qs.get("theme");
+            const stored = safeGet("gsi-theme");
+            const choice = param || stored || "dark";
+            root.dataset.gsiTheme = (choice === "light") ? "light" : "dark";
+            const normSeason = (v) => {
+                const c = String(v || "").trim().toLowerCase();
+                return (c === "none" || c === "off" || c === "normal") ? "default" : c;
+            };
+            const inWinterRange = () => {
+                const d = new Date();
+                const md = (d.getMonth() + 1) * 100 + d.getDate();
+                return md >= 1201 || md <= 105;
+            };
+            const qSeason = normSeason(qs.get("season"));
+            const sSeason = normSeason(safeGet("gsi-season-override"));
+            const cSeason = normSeason(root.dataset.seasonConfig);
+            if (qSeason === "auto") {
+                root.dataset.season = inWinterRange() ? "winter" : "default";
+            } else if (qSeason) {
+                root.dataset.season = qSeason;
+            } else if (sSeason && sSeason !== "auto") {
+                root.dataset.season = sSeason;
+            } else if (cSeason && cSeason !== "auto") {
+                root.dataset.season = cSeason;
+            } else {
+                root.dataset.season = inWinterRange() ? "winter" : "default";
+            }
+            if ((qs.get("id") || qs.get("gift") || "").trim()) {
+                root.dataset.giftGate = "pending";
+                const wraps = {
+                    gluhwein: "#240811",
+                    evergreen: "#0b1e16",
+                    "black-ice": "#0a1019",
+                    tinsel: "#1a120a",
+                    "archival-frost": "#ece7df",
+                };
+                const w = String(qs.get("w") || "").trim().toLowerCase();
+                if (wraps[w]) root.style.setProperty("--gift-pending-bg", wraps[w]);
+            }
+        } catch {}
+    })();
+    </script>
+    <script src="../scripts/season-registry.js" defer></script>
+    <script src="../scripts/motion.js?v=5e768202ab" blocking="render"></script><script src="../scripts/theme-mode.js?v=f67544db12" defer></script><link rel="icon" href="../covers/GSI_favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles/gsi-tokens.css?v=d82e318a87"><link rel="stylesheet" href="../styles/art-room.css?v=898cb03faf"><title>Beach House — Chaperone</title><link rel="stylesheet" href="../styles/artist-room.css?v=720068bd7f"><link rel="stylesheet" href="../styles/artist-art.css?v=711ec7d102"><link rel="stylesheet" href="../styles/theme-mode.css?v=60eca49970"></head><body class="art-room artist-room" style="--art-primary:#8c8c8c;--art-secondary:#646464;--art-field:#404040;--art-field-soft:#4e4e4e;--art-field-ink:#f8f5ef;--art-edge-top:#020202;--art-edge-right:#010101;--art-edge-bottom:#010101;--art-edge-left:#010101;--art-rim-gradient:radial-gradient(ellipse at 8% 3%, color-mix(in srgb, #060606, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 8%, color-mix(in srgb, #060606, transparent 62%), transparent 52%),radial-gradient(ellipse at 8% 97%, color-mix(in srgb, #060606, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 8%, color-mix(in srgb, #3f3f3f, transparent 62%), transparent 52%),radial-gradient(ellipse at 20% 3%, color-mix(in srgb, #3c3c3c, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 20%, color-mix(in srgb, #060606, transparent 62%), transparent 52%),radial-gradient(ellipse at 20% 97%, color-mix(in srgb, #3d3d3d, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 20%, color-mix(in srgb, #070707, transparent 62%), transparent 52%),radial-gradient(ellipse at 32% 3%, color-mix(in srgb, #0a0a0a, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 32%, color-mix(in srgb, #3c3c3c, transparent 62%), transparent 52%),radial-gradient(ellipse at 32% 97%, color-mix(in srgb, #252525, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 32%, color-mix(in srgb, #060606, transparent 62%), transparent 52%),radial-gradient(ellipse at 44% 3%, color-mix(in srgb, #777777, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 44%, color-mix(in srgb, #060606, transparent 62%), transparent 52%),radial-gradient(ellipse at 44% 97%, color-mix(in srgb, #2a2a2a, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 44%, color-mix(in srgb, #2f2f2f, transparent 62%), transparent 52%),radial-gradient(ellipse at 56% 3%, color-mix(in srgb, #1a1a1a, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 56%, color-mix(in srgb, #1e1e1e, transparent 62%), transparent 52%),radial-gradient(ellipse at 56% 97%, color-mix(in srgb, #0d0d0d, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 56%, color-mix(in srgb, #7b7b7b, transparent 62%), transparent 52%),radial-gradient(ellipse at 68% 3%, color-mix(in srgb, #202020, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 68%, color-mix(in srgb, #171717, transparent 62%), transparent 52%),radial-gradient(ellipse at 68% 97%, color-mix(in srgb, #696969, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 68%, color-mix(in srgb, #686868, transparent 62%), transparent 52%),radial-gradient(ellipse at 80% 3%, color-mix(in srgb, #0b0b0b, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 80%, color-mix(in srgb, #1d1d1d, transparent 62%), transparent 52%),radial-gradient(ellipse at 80% 97%, color-mix(in srgb, #4e4e4e, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 80%, color-mix(in srgb, #6f6f6f, transparent 62%), transparent 52%),radial-gradient(ellipse at 92% 3%, color-mix(in srgb, #303030, transparent 62%), transparent 52%),radial-gradient(ellipse at 97% 92%, color-mix(in srgb, #181818, transparent 62%), transparent 52%),radial-gradient(ellipse at 92% 97%, color-mix(in srgb, #4d4d4d, transparent 62%), transparent 52%),radial-gradient(ellipse at 3% 92%, color-mix(in srgb, #6c6c6c, transparent 62%), transparent 52%);--art-section-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #020202, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #010101, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #010101, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #010101, transparent 62%), transparent 52%);--art-card-rim-gradient:radial-gradient(ellipse at 50% 0%, color-mix(in srgb, #020202, transparent 62%), transparent 52%),radial-gradient(ellipse at 100% 50%, color-mix(in srgb, #010101, transparent 62%), transparent 52%),radial-gradient(ellipse at 50% 100%, color-mix(in srgb, #010101, transparent 62%), transparent 52%),radial-gradient(ellipse at 0% 50%, color-mix(in srgb, #010101, transparent 62%), transparent 52%);--art-surface:#27272a;--art-soft:#b8b8b8;--art-ink:#f8f5ef;--art-glow:#7e7e7e;--art-light-surface:#c6c6c6;--art-light-surface-2:#bbbbbb;--art-dark-surface:#3d3d3f;--art-light-ink:#1f1420;--art-section-ink:#f8f5ef;--art-dark-ink:#f8f5ef;--art-control:#d4d4d4;--art-control-hover:#c6c6c6;--art-control-ink:#1f1420;--art-edge:#acacac;--art-focus:#1f1420;--art-image:url(&quot;../artist-assets/beach-house.jpg&quot;);"><a class="skip-link" href="#main-content">Skip to artist</a><main id="main-content"><nav class="artist-path floating-path" aria-label="Chaperone path"><a id="artist-archive-return" href="../index.html" aria-label="Chaperone home" title="Chaperone"><span class="gsi-home-mark" data-gsi-mark="favicon-slot"><span class="gsi-home-mark-icon" aria-hidden="true"><img src="../covers/GSI_favicon.svg" alt="" width="19" height="19" loading="eager" decoding="async"></span></span></a><span id="artist-context-separator" class="trace-separator" hidden aria-hidden="true">→</span><a id="artist-filter-return" hidden href="../index.html"></a></nav><header class="artist-heading has-artist-image"><figure class="artist-image-header"><img class="artist-image" src="../artist-assets/beach-house.jpg" alt="Beach House artist image" width="1000" height="1000" loading="eager" fetchpriority="high" decoding="async"></figure><div class="artist-heading-copy"><span>ARTIST SIGNALS / 02</span><h1 dir="auto">Beach House</h1></div></header><section class="album-stack" style="--accent:#010101">
+                <header><img src="../covers/beach-house-wishes.jpg" alt="Bloom cover" loading="lazy" decoding="async" width="600" height="600"><div style="min-width:0"><span class="album-stack-kicker" style="display:block;margin-bottom:6px;font-size:9px;font-weight:950;letter-spacing:.18em">ALBUM</span><h2 dir="auto"><a class="album-title-link" data-context-base-href="../albums/beach-house-bloom.html" href="../albums/beach-house-bloom.html">Bloom</a></h2></div></header>
+                <div><a class="album-entry" data-entry-kind="transmission" data-entry-base-href="../p53/beach-house-new-year.html" href="../p53/beach-house-new-year.html?artist=beach-house" style="--accent:#010101">
+                    <span class="album-entry-mark" aria-hidden="true"></span>
+                    <div class="album-entry-meta"><h3>New Year</h3><small class="album-entry-arc">TRACK 07 OF 10</small></div>
+                    <b class="album-entry-chevron" aria-hidden="true">›</b>
+                </a><a class="album-entry" data-entry-base-href="../entries/beach-house-wishes.html" href="../entries/beach-house-wishes.html?artist=beach-house" style="--accent:#010101">
+                    <span class="album-entry-mark" aria-hidden="true"></span>
+                    <div class="album-entry-meta"><h3>Wishes</h3><small class="album-entry-arc">TRACK 08 OF 10</small></div>
+                    <b class="album-entry-chevron" aria-hidden="true">›</b>
+                </a></div>
+            </section><section class="artist-signals"></section></main><script id="artist-room-data" type="application/json">{"filterKeys":["personal","bassline","ulas","dreamy","bite","pop","distortion","p53"],"filterLabels":{"personal":"Personal","bassline":"Bassline","ulas":"Selection","dreamy":"Dreamy","bite":"Bite","pop":"Pop","distortion":"Distortion","p53":"P53"},"artistSlug":"beach-house"}</script><script src="../scripts/gsi-context.js?v=d4220fb163"></script><script src="../scripts/artist-room.js?v=ba85324f2d"></script></body></html>

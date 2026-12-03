@@ -1,0 +1,64 @@
+/* Shared artwork room: turn reviewed cover art into atmosphere, not another card. */
+body.art-room {
+  position: relative;
+  isolation: isolate;
+  background: var(--art-surface, #111116);
+}
+
+body.art-room::before {
+  position: fixed;
+  inset: -8%;
+  z-index: -2;
+  content: "";
+  pointer-events: none;
+  background-image: var(--art-image, none);
+  background-position: center;
+  background-size: cover;
+  filter: blur(18px) saturate(1.12);
+  opacity: .24;
+  transform: scale(1.08);
+}
+
+body.art-room::after {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 12%, color-mix(in srgb, var(--art-primary, #555), transparent 72%), transparent 38%),
+    radial-gradient(circle at 88% 78%, color-mix(in srgb, var(--art-secondary, #777), transparent 82%), transparent 42%),
+    linear-gradient(128deg, color-mix(in srgb, var(--art-surface, #111), black 8%), rgba(8, 8, 12, .9));
+}
+
+body.art-room :is(main, .page) { position: relative; z-index: 0; }
+
+body.art-room :is(a, button):focus-visible {
+  outline-color: var(--art-soft, #fff);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 700px) {
+  /* Keep the atmospheric layer inside the document box on narrow viewports.
+     The desktop bleed (negative inset + scale) otherwise widens the page and
+     leaves a stray tinted strip beside and below the reading room. */
+  body.art-room::before {
+    position: absolute;
+    inset: 0;
+    opacity: .2;
+    filter: blur(16px) saturate(1.08);
+    transform: none;
+  }
+  body.art-room::after { position: absolute; }
+}

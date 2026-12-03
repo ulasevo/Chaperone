@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" data-season="winter" data-season-config="winter">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0d0d0f">
+  <meta name="description" content="Wrap a song from Chaperone with a personal note and share it with someone.">
+  <title>Let the SONGS show your love · Chaperone</title>
+  <link rel="icon" href="covers/GSI_favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/SpaceGrotesk-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    (() => {
+        try {
+            const root = document.documentElement;
+            const qs = new URLSearchParams(window.location.search);
+            const safeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+            const param = qs.get("theme");
+            const stored = safeGet("gsi-theme");
+            const choice = param || stored || "dark";
+            root.dataset.gsiTheme = (choice === "light") ? "light" : "dark";
+            const normSeason = (v) => {
+                const c = String(v || "").trim().toLowerCase();
+                return (c === "none" || c === "off" || c === "normal") ? "default" : c;
+            };
+            const inWinterRange = () => {
+                const d = new Date();
+                const md = (d.getMonth() + 1) * 100 + d.getDate();
+                return md >= 1201 || md <= 105;
+            };
+            const qSeason = normSeason(qs.get("season"));
+            const sSeason = normSeason(safeGet("gsi-season-override"));
+            const cSeason = normSeason(root.dataset.seasonConfig);
+            if (qSeason === "auto") {
+                root.dataset.season = inWinterRange() ? "winter" : "default";
+            } else if (qSeason) {
+                root.dataset.season = qSeason;
+            } else if (sSeason && sSeason !== "auto") {
+                root.dataset.season = sSeason;
+            } else if (cSeason && cSeason !== "auto") {
+                root.dataset.season = cSeason;
+            } else {
+                root.dataset.season = inWinterRange() ? "winter" : "default";
+            }
+            if ((qs.get("id") || qs.get("gift") || "").trim()) {
+                root.dataset.giftGate = "pending";
+                const wraps = {
+                    gluhwein: "#240811",
+                    evergreen: "#0b1e16",
+                    "black-ice": "#0a1019",
+                    tinsel: "#1a120a",
+                    "archival-frost": "#ece7df",
+                };
+                const w = String(qs.get("w") || "").trim().toLowerCase();
+                if (wraps[w]) root.style.setProperty("--gift-pending-bg", wraps[w]);
+            }
+        } catch {}
+    })();
+    </script>
+  <script src="scripts/season-registry.js" defer></script>
+  <script src="scripts/motion.js?v=5e768202ab" blocking="render"></script>
+  <script src="scripts/theme-mode.js?v=f67544db12" defer></script>
+  <link rel="stylesheet" href="styles/gsi-tokens.css?v=d82e318a87">
+  <link rel="stylesheet" href="styles/recommend.css?v=d4778f01cc">
+  <link rel="stylesheet" href="styles/theme-mode.css?v=60eca49970">
+</head>
+<body class="recommend-room" data-recommend-mode="gift">
+  <a class="skip-link" href="#main-content">Skip to song gift form</a>
+  <main class="recommend-shell" id="main-content">
+    <nav class="recommend-path floating-path" aria-label="Chaperone path">
+      <a href="index.html" aria-label="Chaperone home" title="Chaperone">
+        <span class="gsi-home-mark" data-gsi-mark="favicon-slot">
+          <span class="gsi-home-mark-icon" aria-hidden="true">
+            <img src="covers/GSI_favicon.svg" alt="" width="19" height="19" loading="eager" decoding="async">
+          </span>
+        </span>
+      </a>
+    </nav>
+
+    <div class="recommend-main-grid">
+      <header class="recommend-header">
+        <h1 id="recommend-heading">Let the <span class="songs-emphasis">SONGS</span> show your love</h1>
+        <p id="recommend-lead">Select a song, write a note, choose your wrapper and copy the link. The recipient will unpack your gift when they use the link!</p>
+
+        <div id="gift-preview-slot-desktop" class="gift-preview-slot gift-preview-slot-desktop">
+          <div id="gift-preview-showcase" class="gift-preview-showcase">
+            <span class="gift-preview-eyebrow">LIVE PREVIEW</span>
+            <div id="gift-wrapper-preview" class="gift-wrapper-preview" aria-label="Live gift wrapper preview">
+              <div class="gift-preview-topbar" aria-hidden="true">
+                <span class="gift-preview-brand">
+                  <img src="covers/GSI_favicon.svg" alt="" width="15" height="15">
+                  <span>Chaperone</span>
+                </span>
+                <span class="gift-preview-close">×</span>
+              </div>
+              <div class="gift-preview-center">
+                <p id="gift-preview-headline" class="gift-preview-headline">Somebody sent you a song</p>
+                <p class="gift-preview-sub">but you're going to have to unwrap it first!</p>
+              </div>
+              <div class="gift-preview-holdbar" aria-hidden="true">
+                <span>Hold to unwrap</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="recommend-surface-col">
+        <!-- Seasonal Gift Sender Form -->
+        <form id="gift-form" class="recommend-form gift-form" novalidate>
+          <!-- 1. Select a song -->
+          <section class="gift-field-group" aria-labelledby="gift-song-heading">
+            <div class="gift-field-head">
+              <span id="gift-song-heading" class="gift-field-label">Select a song</span>
+              <span class="gift-field-sub">make sure you read my review of it first</span>
+            </div>
+            <div id="gift-track-list" class="gift-track-list" role="listbox" aria-labelledby="gift-song-heading"></div>
+          </section>
+
+          <!-- 2. Write your note + To / From -->
+          <section class="gift-field-group gift-note-bundle" aria-label="Gift message">
+            <label class="gift-note-field" for="gift-note">
+              <span class="gift-note-head">
+                <span class="gift-field-label">Write your note</span>
+                <em id="gift-note-count" class="gift-note-count">0 / 400</em>
+              </span>
+              <textarea
+                id="gift-note"
+                name="giftNote"
+                maxlength="400"
+                required
+                rows="3"
+                placeholder="The beat makes me think of the way you..."
+              ></textarea>
+            </label>
+
+            <div class="gift-to-from-grid">
+              <label class="gift-inline-field" for="gift-recipient">
+                <span class="gift-inline-label">To:</span>
+                <input
+                  id="gift-recipient"
+                  name="recipient"
+                  type="text"
+                  maxlength="60"
+                  placeholder="my situationship of 3 days"
+                  autocomplete="off"
+                >
+              </label>
+              <label class="gift-inline-field" for="gift-sender">
+                <span class="gift-inline-label">From:</span>
+                <input
+                  id="gift-sender"
+                  name="sender"
+                  type="text"
+                  maxlength="60"
+                  placeholder="ulaş"
+                  autocomplete="nickname"
+                >
+              </label>
+            </div>
+          </section>
+
+          <!-- 3. Choose your wrapper -->
+          <section class="gift-field-group" aria-labelledby="gift-wrapper-heading">
+            <div class="gift-field-head">
+              <span id="gift-wrapper-heading" class="gift-field-label">Choose your wrapper</span>
+            </div>
+            <div id="gift-wrapper-presets" class="gift-wrapper-presets" role="radiogroup" aria-label="Gift wrapper presets"></div>
+          </section>
+
+          <!-- 4. Mobile compact live preview slot (populated <= 900px) -->
+          <div id="gift-preview-slot-mobile" class="gift-preview-slot gift-preview-slot-mobile"></div>
+
+          <!-- 5. Wrap & Copy Link -->
+          <div class="recommend-actions gift-actions">
+            <button type="submit" id="gift-submit-btn" class="gift-submit-btn">Wrap &amp; Copy Link</button>
+            <a href="index.html" class="recommend-back-link">Back to archive</a>
+          </div>
+          <p id="gift-status" class="recommend-status" role="status" aria-live="polite"></p>
+
+          <section id="gift-result" class="gift-result-card" aria-live="polite" hidden>
+            <p id="gift-result-summary" class="gift-result-summary"></p>
+            <div class="gift-link-row">
+              <input id="gift-link-output" type="text" readonly aria-label="Gift link">
+              <button type="button" id="gift-copy-btn" class="gift-copy-btn">Copy link</button>
+            </div>
+            <div class="gift-result-actions">
+              <a id="gift-preview-link" href="index.html" class="gift-result-link">Preview gift ↗</a>
+              <button type="button" id="gift-reset-btn" class="gift-result-reset">Wrap another</button>
+            </div>
+          </section>
+
+          <div class="recommend-mode-footer">
+            <button type="button" id="switch-to-recommend" class="recommend-mode-switch-link">Want to recommend a song for the archive instead?</button>
+          </div>
+        </form>
+
+        <!-- Off-season / Standard Recommend Form -->
+        <form id="recommend-form" class="recommend-form" novalidate hidden>
+          <label for="recommend-link">Link <span>your favorite provider</span>
+            <input id="recommend-link" name="link" type="url" maxlength="2000" required placeholder="https://music.apple.com/..." autocomplete="url">
+          </label>
+          <label for="recommend-note">Notes <span>describe the feeling, the reason, any details that come with what you have shared</span>
+            <textarea id="recommend-note" name="note" maxlength="4000" required rows="7" placeholder="I have been listening to this song since the september of '22 and it just..."></textarea>
+          </label>
+          <label for="recommend-name">Signature <span>username, optional</span>
+            <input id="recommend-name" name="name" type="text" maxlength="80" placeholder="ulaş" autocomplete="nickname">
+          </label>
+          <div class="recommend-actions">
+            <button type="submit" id="recommend-submit-btn">Send recommendation ↗</button>
+            <a href="index.html" class="recommend-back-link">Back to archive</a>
+          </div>
+          <p id="recommend-status" class="recommend-status" role="status" aria-live="polite"></p>
+          <div class="recommend-mode-footer">
+            <button type="button" id="switch-to-gift" class="recommend-mode-switch-link">Or wrap a song as a gift →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script src="scripts/gsi-context.js?v=d4220fb163"></script>
+  <script type="module" src="scripts/recommend.js?v=84e2e3613a"></script>
+</body>
+</html>

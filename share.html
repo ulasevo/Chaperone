@@ -1,0 +1,97 @@
+<!-- Spoiler-free recipient landing page for shared Chaperone song links. -->
+<!DOCTYPE html>
+<html lang="en" data-season="winter" data-season-config="winter">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#0d0d0f">
+    <meta name="description" content="Open on Chaperone to unwrap the song and note.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Chaperone">
+    <meta property="og:title" content="Someone shared a song with you · Chaperone">
+    <meta property="og:description" content="Open on Chaperone to unwrap the song and note.">
+    <link rel="canonical" href="https://ulasevo.github.io/Chaperone/share.html">
+    <meta property="og:url" content="https://ulasevo.github.io/Chaperone/share.html">
+    <meta property="og:image" content="https://ulasevo.github.io/Chaperone/covers/GSI_share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="covers/GSI_favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="fonts/SpaceGrotesk-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+    <script>
+    (() => {
+        try {
+            const root = document.documentElement;
+            const qs = new URLSearchParams(window.location.search);
+            const safeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+            const param = qs.get("theme");
+            const stored = safeGet("gsi-theme");
+            const choice = param || stored || "dark";
+            root.dataset.gsiTheme = (choice === "light") ? "light" : "dark";
+            const normSeason = (v) => {
+                const c = String(v || "").trim().toLowerCase();
+                return (c === "none" || c === "off" || c === "normal") ? "default" : c;
+            };
+            const inWinterRange = () => {
+                const d = new Date();
+                const md = (d.getMonth() + 1) * 100 + d.getDate();
+                return md >= 1201 || md <= 105;
+            };
+            const qSeason = normSeason(qs.get("season"));
+            const sSeason = normSeason(safeGet("gsi-season-override"));
+            const cSeason = normSeason(root.dataset.seasonConfig);
+            if (qSeason === "auto") {
+                root.dataset.season = inWinterRange() ? "winter" : "default";
+            } else if (qSeason) {
+                root.dataset.season = qSeason;
+            } else if (sSeason && sSeason !== "auto") {
+                root.dataset.season = sSeason;
+            } else if (cSeason && cSeason !== "auto") {
+                root.dataset.season = cSeason;
+            } else {
+                root.dataset.season = inWinterRange() ? "winter" : "default";
+            }
+            if ((qs.get("id") || qs.get("gift") || "").trim()) {
+                root.dataset.giftGate = "pending";
+                const wraps = {
+                    gluhwein: "#240811",
+                    evergreen: "#0b1e16",
+                    "black-ice": "#0a1019",
+                    tinsel: "#1a120a",
+                    "archival-frost": "#ece7df",
+                };
+                const w = String(qs.get("w") || "").trim().toLowerCase();
+                if (wraps[w]) root.style.setProperty("--gift-pending-bg", wraps[w]);
+            }
+        } catch {}
+    })();
+    </script>
+    <script src="scripts/season-registry.js" defer></script>
+    <script src="scripts/motion.js?v=5e768202ab" blocking="render"></script>
+    <script src="scripts/theme-mode.js?v=f67544db12" defer></script>
+    <link rel="stylesheet" href="styles/gsi-tokens.css?v=d82e318a87">
+    <link rel="stylesheet" href="styles/gift-unwrap.css?v=ea5a83d809">
+    <link rel="stylesheet" href="styles/theme-mode.css?v=60eca49970">
+    <title>Someone shared a song with you · Chaperone</title>
+</head>
+<body class="share-room">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <main class="share-fallback-shell" id="main-content">
+        <div class="share-fallback-card">
+            <a class="share-fallback-brand" href="index.html" aria-label="Chaperone home">
+                <img src="covers/GSI_favicon.svg" alt="" width="20" height="20" decoding="async">
+                <span>Chaperone</span>
+            </a>
+            <h1 class="share-fallback-title">Shared song</h1>
+            <p class="share-fallback-copy">Open a shared link to unwrap the song and note, or share one from the archive.</p>
+            <div class="share-fallback-actions">
+                <a class="share-fallback-link share-fallback-link--primary" href="recommend.html">Share a song</a>
+                <a class="share-fallback-link" href="index.html">Back to archive</a>
+            </div>
+        </div>
+    </main>
+    <script src="scripts/gsi-context.js?v=d4220fb163"></script>
+    <script type="module" src="scripts/gift-unwrap.js?v=b46160d288"></script>
+</body>
+</html>

@@ -1,0 +1,2863 @@
+{
+  "schema": 1,
+  "description": "Generated GSI media-link and local-art inventory; review prose is never included.",
+  "signals": [
+    {
+      "signal_id": "sig-77f2bab901f777614d7a",
+      "slug": "metric-empty",
+      "artist": "Metric",
+      "track": "Empty",
+      "album": "Live It Out",
+      "tags": [
+        "personal"
+      ],
+      "page_url": "entries/metric-empty.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Metric%20Empty%20Live%20It%20Out",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/empty/1108029976?i=1108031306&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/metric-empty.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 72594,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#e42c86",
+        "secondary": "#ea6ba3",
+        "field": "#68153e",
+        "field_soft": "#993664",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#f8f7f5",
+        "edge_right": "#040404",
+        "edge_bottom": "#f8f7f5",
+        "edge_left": "#f8f7f4",
+        "surface": "#3a1128",
+        "soft": "#ee7cb4",
+        "ink": "#f8f5ef",
+        "glow": "#e64290",
+        "light_surface": "#f3a2ca",
+        "light_surface_2": "#e8b3cb",
+        "dark_surface": "#5e183d",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#f5b3d3",
+        "control_hover": "#f296c3",
+        "control_ink": "#1f1420",
+        "edge": "#ec67a8",
+        "focus": "#1f1420"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f6/31/4c/f6314c97-5387-2f10-b244-cbd818a63f68/mzaf_18394099858903697260.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-83e9035ff69b1b3ab293",
+      "slug": "beach-house-wishes",
+      "artist": "Beach House",
+      "track": "Wishes",
+      "album": "Bloom",
+      "tags": [
+        "dreamy"
+      ],
+      "page_url": "entries/beach-house-wishes.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Beach%20House%20Wishes%20Bloom",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/wishes/509665145?i=509665549&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/beach-house-wishes.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 113802,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#8c8c8c",
+        "secondary": "#646464",
+        "field": "#404040",
+        "field_soft": "#4e4e4e",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#020202",
+        "edge_right": "#010101",
+        "edge_bottom": "#010101",
+        "edge_left": "#010101",
+        "surface": "#27272a",
+        "soft": "#b8b8b8",
+        "ink": "#f8f5ef",
+        "glow": "#7e7e7e",
+        "light_surface": "#c6c6c6",
+        "light_surface_2": "#bbbbbb",
+        "dark_surface": "#3d3d3f",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#d4d4d4",
+        "control_hover": "#c6c6c6",
+        "control_ink": "#1f1420",
+        "edge": "#acacac",
+        "focus": "#1f1420"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f3/fa/0c/f3fa0c76-99ae-1b9d-e9ae-8f2432191a82/mzaf_5609209913508688003.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-f914efdefe1ae05178b4",
+      "slug": "matt-maeson-year-after-year",
+      "artist": "Matt Maeson",
+      "track": "Year After Year",
+      "album": "A Quiet And Harmless Living",
+      "tags": [
+        "personal"
+      ],
+      "page_url": "entries/matt-maeson-year-after-year.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Matt%20Maeson%20Year%20After%20Year%20A%20Quiet%20And%20Harmless%20Living",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/year-after-year/1823989247?i=1823989517&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/matt-maeson-stubborn-as-religion.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 93600,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#028aae",
+        "secondary": "#02010d",
+        "field": "#40aec2",
+        "field_soft": "#286c7d",
+        "field_ink": "#1f1420",
+        "edge_top": "#02010d",
+        "edge_right": "#028aae",
+        "edge_bottom": "#74ccd1",
+        "edge_left": "#010003",
+        "surface": "#082631",
+        "soft": "#62b6cd",
+        "ink": "#f8f5ef",
+        "glow": "#025a76",
+        "light_surface": "#90ccdb",
+        "light_surface_2": "#908f95",
+        "dark_surface": "#083c4c",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#a4d5e2",
+        "control_hover": "#81c5d7",
+        "control_ink": "#1f1420",
+        "edge": "#49abc5",
+        "focus": "#1f1420"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/30/00/22/30002230-e05f-8470-2ffa-2810989222b6/mzaf_9045534835984737583.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-90abee289953c47653c3",
+      "slug": "tame-impala-let-it-happen",
+      "artist": "Tame Impala",
+      "track": "Let It Happen",
+      "album": "Currents",
+      "tags": [
+        "dreamy"
+      ],
+      "page_url": "entries/tame-impala-let-it-happen.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Tame%20Impala%20Let%20It%20Happen%20Currents",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/let-it-happen/1440838039?i=1440838060&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/tame-impala-let-it-happen.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 259331,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#65526b",
+        "secondary": "#12130d",
+        "field": "#65536a",
+        "field_soft": "#453b47",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#12130d",
+        "edge_right": "#12130d",
+        "edge_bottom": "#5c4c63",
+        "edge_left": "#5d4d63",
+        "surface": "#1e1a22",
+        "soft": "#a094a3",
+        "ink": "#f8f5ef",
+        "glow": "#483c4a",
+        "light_surface": "#bbb3be",
+        "light_surface_2": "#979795",
+        "dark_surface": "#2e2733",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#c8c1ca",
+        "control_hover": "#b2a9b5",
+        "control_ink": "#1f1420",
+        "edge": "#908294",
+        "focus": "#f8f5ef"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/25/fe/60/25fe60d3-3e30-c6f9-fdcb-97058fed0c38/mzaf_1903612753893368017.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-08871cf06eff8ea14b6d",
+      "slug": "travis-scott-coffee-bean",
+      "artist": "Travis Scott",
+      "track": "Coffee Bean",
+      "album": "ASTROWORLD",
+      "tags": [
+        "personal",
+        "bassline"
+      ],
+      "page_url": "entries/travis-scott-coffee-bean.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Travis%20Scott%20Coffee%20Bean%20ASTROWORLD",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/coffee-bean/1421658111?i=1421658667&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/travis-scott-coffee-bean.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 137918,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#94b4cb",
+        "secondary": "#836444",
+        "field": "#8b8881",
+        "field_soft": "#887a6a",
+        "field_ink": "#1f1420",
+        "edge_top": "#7ca3c4",
+        "edge_right": "#abbdcc",
+        "edge_bottom": "#b49a74",
+        "edge_left": "#a4bacb",
+        "surface": "#282f38",
+        "soft": "#bdd1df",
+        "ink": "#f8f5ef",
+        "glow": "#8e989c",
+        "light_surface": "#bcc9d2",
+        "light_surface_2": "#c8bbad",
+        "dark_surface": "#404c57",
+        "light_ink": "#1f1420",
+        "section_ink": "#1f1420",
+        "dark_ink": "#f8f5ef",
+        "control": "#cbd7de",
+        "control_hover": "#becdd8",
+        "control_ink": "#1f1420",
+        "edge": "#b2c9da",
+        "focus": "#1f1420"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1c/2e/1d/1c2e1d34-0b7d-3db4-bdd9-bcc799daa584/mzaf_6720860855200829720.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-7d1e74978a7e10b57ee1",
+      "slug": "metric-combat-baby",
+      "artist": "Metric",
+      "track": "Combat Baby",
+      "album": "Old World Underground, Where Are You Now?",
+      "tags": [
+        "personal"
+      ],
+      "page_url": "entries/metric-combat-baby.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Metric%20Combat%20Baby%20Old%20World%20Underground%2C%20Where%20Are%20You%20Now%3F",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/combat-baby/906877401?i=906877416&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/metric-combat-baby.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 71049,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#eaff26",
+        "secondary": "#010203",
+        "field": "#6d7715",
+        "field_soft": "#444b0e",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#55a1c5",
+        "edge_right": "#ffffff",
+        "edge_bottom": "#060807",
+        "edge_left": "#eaff26",
+        "surface": "#3b4013",
+        "soft": "#f2ff78",
+        "ink": "#f8f5ef",
+        "glow": "#98a61a",
+        "light_surface": "#cad183",
+        "light_surface_2": "#8f9090",
+        "dark_surface": "#606818",
+        "light_ink": "#1f1420",
+        "section_ink": "#1f1420",
+        "dark_ink": "#f8f5ef",
+        "control": "#d7de9a",
+        "control_hover": "#ced77c",
+        "control_ink": "#1f1420",
+        "edge": "#f0ff63",
+        "focus": "#1f1420"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3f/7a/d4/3f7ad41a-b636-ab89-15cb-f21422c2c410/mzaf_3723694747585240908.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-c642f8e16bafd04b2a18",
+      "slug": "metric-too-little-too-late",
+      "artist": "Metric",
+      "track": "Too Little Too Late",
+      "album": "Live It Out",
+      "tags": [
+        "personal",
+        "p53"
+      ],
+      "page_url": "entries/metric-too-little-too-late.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Metric%20Too%20Little%20Too%20Late%20Live%20It%20Out",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/too-little-too-late/1108029976?i=1108031310&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/metric-empty.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 72594,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#e42c86",
+        "secondary": "#ea6ba3",
+        "field": "#68153e",
+        "field_soft": "#993664",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#f8f7f5",
+        "edge_right": "#040404",
+        "edge_bottom": "#f8f7f5",
+        "edge_left": "#f8f7f4",
+        "surface": "#3a1128",
+        "soft": "#ee7cb4",
+        "ink": "#f8f5ef",
+        "glow": "#e64290",
+        "light_surface": "#f3a2ca",
+        "light_surface_2": "#e8b3cb",
+        "dark_surface": "#5e183d",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#f5b3d3",
+        "control_hover": "#f296c3",
+        "control_ink": "#1f1420",
+        "edge": "#ec67a8",
+        "focus": "#1f1420"
+      },
+      "p53_order": 7,
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0c/dd/cf/0cddcf56-2cb3-1dfb-a31d-c2c676a4eb8e/mzaf_10598392401753240111.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-19b7748819b25af0faa5",
+      "slug": "metric-poster-of-a-girl",
+      "artist": "Metric",
+      "track": "Poster of a Girl",
+      "album": "Live It Out",
+      "tags": [
+        "personal"
+      ],
+      "page_url": "entries/metric-poster-of-a-girl.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Metric%20Poster%20of%20a%20Girl%20Live%20It%20Out",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/poster-of-a-girl/1108029976?i=1108031311&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/metric-empty.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 72594,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#e42c86",
+        "secondary": "#ea6ba3",
+        "field": "#68153e",
+        "field_soft": "#993664",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#f8f7f5",
+        "edge_right": "#040404",
+        "edge_bottom": "#f8f7f5",
+        "edge_left": "#f8f7f4",
+        "surface": "#3a1128",
+        "soft": "#ee7cb4",
+        "ink": "#f8f5ef",
+        "glow": "#e64290",
+        "light_surface": "#f3a2ca",
+        "light_surface_2": "#e8b3cb",
+        "dark_surface": "#5e183d",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#f5b3d3",
+        "control_hover": "#f296c3",
+        "control_ink": "#1f1420",
+        "edge": "#ec67a8",
+        "focus": "#1f1420"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/05/a3/8b/05a38b39-1953-50d4-7202-7d586c46cabf/mzaf_17535471040748121146.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-0d00b65514adb29066c6",
+      "slug": "k-flay-time-for-you",
+      "artist": "K.Flay",
+      "track": "Time For You",
+      "album": "Life as a Dog",
+      "tags": [
+        "personal",
+        "ulas"
+      ],
+      "page_url": "entries/k-flay-time-for-you.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/K.Flay%20Time%20For%20You%20Life%20as%20a%20Dog",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/tr/album/time-for-you/1535436611?i=1535436621&ls",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/k-flay-time-for-you.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 1200,
+        "height": 1200,
+        "bytes": 441462,
+        "quality": "preferred"
+      },
+      "palette": {
+        "primary": "#f38b65",
+        "secondary": "#85c2c4",
+        "field": "#ef8863",
+        "field_soft": "#c79e88",
+        "field_ink": "#1f1420",
+        "edge_top": "#f38d66",
+        "edge_right": "#f28a64",
+        "edge_bottom": "#ec8662",
+        "edge_left": "#f28c66",
+        "surface": "#3d2621",
+        "soft": "#f8b7a0",
+        "ink": "#f8f5ef",
+        "glow": "#cd9e86",
+        "light_surface": "#e5bbac",
+        "light_surface_2": "#b5cdce",
+        "dark_surface": "#643c30",
+        "light_ink": "#1f1420",
+        "section_ink": "#1f1420",
+        "dark_ink": "#f8f5ef",
+        "control": "#efcbbe",
+        "control_hover": "#efbdab",
+        "control_ink": "#1f1420",
+        "edge": "#f6ab90",
+        "focus": "#1f1420"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/6c/6a/d6/6c6ad6c0-2f22-3366-13d8-a71bd618d5a5/mzaf_13686530956807219952.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-179cf5fc59b11701b497",
+      "slug": "kendrick-lamar-tv-off",
+      "artist": "Kendrick Lamar",
+      "track": "TV Off",
+      "album": "GNX",
+      "tags": [
+        "bassline"
+      ],
+      "page_url": "entries/kendrick-lamar-tv-off.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Kendrick%20Lamar%20TV%20Off%20GNX",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/tv-off-feat-lefty-gunplay/1781316864?i=1781316952&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/kendrick-lamar-tv-off.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 69206,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#e4e4e3",
+        "secondary": "#0c0d12",
+        "field": "#6d6e70",
+        "field_soft": "#48494c",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#dbdada",
+        "edge_right": "#e4e4e2",
+        "edge_bottom": "#090a0e",
+        "edge_left": "#bcbcbc",
+        "surface": "#3a3a3d",
+        "soft": "#eeeeee",
+        "ink": "#f8f5ef",
+        "glow": "#98999a",
+        "light_surface": "#c6c6c6",
+        "light_surface_2": "#949597",
+        "dark_surface": "#5e5e60",
+        "light_ink": "#1f1420",
+        "section_ink": "#1f1420",
+        "dark_ink": "#f8f5ef",
+        "control": "#d4d4d4",
+        "control_hover": "#cacac9",
+        "control_ink": "#1f1420",
+        "edge": "#ececeb",
+        "focus": "#1f1420"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fb/20/31/fb203190-148f-f2be-6ad6-47c5a165f7b9/mzaf_5391716550911069545.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-8588300e1ec13d082647",
+      "slug": "travis-scott-through-the-late-night",
+      "artist": "Travis Scott",
+      "track": "Through the Late Night",
+      "album": "Birds In The Trap Sing McKnight",
+      "tags": [
+        "bassline"
+      ],
+      "page_url": "entries/travis-scott-through-the-late-night.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Travis%20Scott%20Through%20the%20Late%20Night%20Birds%20In%20The%20Trap%20Sing%20McKnight",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/through-the-late-night/1151481435?i=1151481741&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/travis-scott-through-the-late-night.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 85821,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#000001",
+        "secondary": "#bd756c",
+        "field": "#000001",
+        "field_soft": "#482c2a",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#141511",
+        "edge_right": "#bc7e79",
+        "edge_bottom": "#000001",
+        "edge_left": "#000000",
+        "surface": "#08080b",
+        "soft": "#616162",
+        "ink": "#f8f5ef",
+        "glow": "#422926",
+        "light_surface": "#8f8f8f",
+        "light_surface_2": "#dcbdb9",
+        "dark_surface": "#07070a",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#a3a3a4",
+        "control_hover": "#808080",
+        "control_ink": "#1f1420",
+        "edge": "#474748",
+        "focus": "#f8f5ef"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3c/81/25/3c8125ff-9889-2c64-9140-714d551d1ece/mzaf_7481171582220928537.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-c994e28c8aec6e515494",
+      "slug": "james-blake-barefoot-in-the-park-feat-rosal-a",
+      "artist": "James Blake",
+      "track": "Barefoot in the Park (feat. ROSALÍA)",
+      "album": "Assume Form (Deluxe)",
+      "tags": [
+        "bassline"
+      ],
+      "page_url": "entries/james-blake-barefoot-in-the-park-feat-rosal-a.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/James%20Blake%20Barefoot%20in%20the%20Park%20(feat.%20ROSAL%C3%8DA)%20Assume%20Form%20(Deluxe)",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/barefoot-in-the-park-feat-rosal%C3%ADa/1459584222?i=1459584650&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/james-blake-barefoot-in-the-park-feat-rosal-a.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 61744,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#19131f",
+        "secondary": "#59555e",
+        "field": "#19131f",
+        "field_soft": "#312c37",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#212325",
+        "edge_right": "#1b1521",
+        "edge_bottom": "#1a1520",
+        "edge_left": "#18131e",
+        "surface": "#0d0c12",
+        "soft": "#706d74",
+        "ink": "#f8f5ef",
+        "glow": "#2f2a35",
+        "light_surface": "#9a979c",
+        "light_surface_2": "#b6b4b8",
+        "dark_surface": "#110f16",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#acaaae",
+        "control_hover": "#8c898f",
+        "control_ink": "#1f1420",
+        "edge": "#59555e",
+        "focus": "#f8f5ef"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/df/fc/f1/dffcf1ac-6bcc-58fa-51ca-9255cf982342/mzaf_8014565334695080798.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-478434a3ac9d9a730cd7",
+      "slug": "tyler-the-creator-november",
+      "artist": "Tyler, The Creator",
+      "track": "November",
+      "album": "Flower Boy",
+      "tags": [
+        "bassline"
+      ],
+      "page_url": "entries/tyler-the-creator-november.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Tyler%2C%20The%20Creator%20November%20Flower%20Boy",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/tr/album/november/1254572564?i=1254572584&ls",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/tyler-the-creator-november.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 136865,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#feab25",
+        "secondary": "#444323",
+        "field": "#825818",
+        "field_soft": "#6a501c",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#feb32b",
+        "edge_right": "#fea423",
+        "edge_bottom": "#1c140d",
+        "edge_left": "#434323",
+        "surface": "#402d13",
+        "soft": "#fecb78",
+        "ink": "#f8f5ef",
+        "glow": "#bd8724",
+        "light_surface": "#e3c28e",
+        "light_surface_2": "#adac9e",
+        "dark_surface": "#684818",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#edd1a4",
+        "control_hover": "#ecc587",
+        "control_ink": "#1f1420",
+        "edge": "#fec362",
+        "focus": "#1f1420"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f9/74/3a/f9743aac-6037-85ab-2cb5-e5e214e500dc/mzaf_12340842187902083744.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-d75b33d552c06d0c2010",
+      "slug": "kanye-west-champion",
+      "artist": "Kanye West",
+      "track": "Champion",
+      "album": "Graduation",
+      "tags": [
+        "bassline"
+      ],
+      "page_url": "entries/kanye-west-champion.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Kanye%20West%20Champion%20Graduation",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/champion/1442845779?i=1442846321&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/kanye-west-champion.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 101155,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#73328a",
+        "secondary": "#b2538a",
+        "field": "#9f5176",
+        "field_soft": "#a6527e",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#5c3186",
+        "edge_right": "#83338a",
+        "edge_bottom": "#cd7a65",
+        "edge_left": "#b1538a",
+        "surface": "#211329",
+        "soft": "#a880b6",
+        "ink": "#f8f5ef",
+        "glow": "#893e8a",
+        "light_surface": "#c1a5cc",
+        "light_surface_2": "#ddb3cc",
+        "dark_surface": "#331a3e",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#cdb5d5",
+        "control_hover": "#b999c5",
+        "control_ink": "#1f1420",
+        "edge": "#9a6bab",
+        "focus": "#f8f5ef"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c4/a5/60/c4a56079-0608-173b-3bdf-ff9abc6243b0/mzaf_16684516964870716980.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-7fba7be4a804ebf32fa5",
+      "slug": "slowdive-sugar-for-the-pill",
+      "artist": "Slowdive",
+      "track": "Sugar for the Pill",
+      "album": "Slowdive",
+      "tags": [
+        "dreamy"
+      ],
+      "page_url": "entries/slowdive-sugar-for-the-pill.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Slowdive%20Sugar%20for%20the%20Pill%20Slowdive",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/sugar-for-the-pill/1210172617?i=1210172774&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/slowdive-sugar-for-the-pill.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 41941,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#dbdbdb",
+        "secondary": "#acacac",
+        "field": "#636363",
+        "field_soft": "#7f7f7f",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#010101",
+        "edge_right": "#010101",
+        "edge_bottom": "#010101",
+        "edge_left": "#000000",
+        "surface": "#38383b",
+        "soft": "#e9e9e9",
+        "ink": "#f8f5ef",
+        "glow": "#cbcbcb",
+        "light_surface": "#c6c6c6",
+        "light_surface_2": "#c6c6c6",
+        "dark_surface": "#5b5b5d",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#d4d4d4",
+        "control_hover": "#cacaca",
+        "control_ink": "#1f1420",
+        "edge": "#e5e5e5",
+        "focus": "#1f1420"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4f/cb/62/4fcb6216-c0c1-b410-ebba-88541df6388d/mzaf_10315685022387448349.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-bf810a6c238ccffd7e7d",
+      "slug": "broken-social-scene-this-briefest-kiss",
+      "artist": "Broken Social Scene",
+      "track": "This Briefest Kiss",
+      "album": "Remember The Humans",
+      "tags": [
+        "dreamy"
+      ],
+      "page_url": "entries/broken-social-scene-this-briefest-kiss.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Broken%20Social%20Scene%20This%20Briefest%20Kiss%20Remember%20The%20Humans",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/this-briefest-kiss/1871484971?i=1871485311&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/broken-social-scene-this-briefest-kiss.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 212182,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#346ca2",
+        "secondary": "#7b94b4",
+        "field": "#7a86a3",
+        "field_soft": "#7a8ba9",
+        "field_ink": "#1f1420",
+        "edge_top": "#838ca3",
+        "edge_right": "#7a94b4",
+        "edge_bottom": "#b49aa2",
+        "edge_left": "#ac9ba5",
+        "surface": "#13202f",
+        "soft": "#81a4c5",
+        "ink": "#f8f5ef",
+        "glow": "#4d7aa8",
+        "light_surface": "#a6bed6",
+        "light_surface_2": "#bdc8d5",
+        "dark_surface": "#1b3047",
+        "light_ink": "#1f1420",
+        "section_ink": "#1f1420",
+        "dark_ink": "#f8f5ef",
+        "control": "#b6cade",
+        "control_hover": "#9ab6d1",
+        "control_ink": "#1f1420",
+        "edge": "#6d95bc",
+        "focus": "#1f1420"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/75/1d/8c/751d8c44-9e59-2354-b503-bc96d94b26ef/mzaf_7826521379475856773.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-1f07db54107aae82b224",
+      "slug": "muse-sing-for-absolution",
+      "artist": "Muse",
+      "track": "Sing For Absolution",
+      "album": "Absolution",
+      "tags": [
+        "distortion"
+      ],
+      "page_url": "entries/muse-sing-for-absolution.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Muse%20Sing%20For%20Absolution%20Absolution",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/sing-for-absolution/1716096819?i=1716096824&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/muse-sing-for-absolution.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 183798,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#c3c4c4",
+        "secondary": "#d4d5d5",
+        "field": "#babcbb",
+        "field_soft": "#c4c6c5",
+        "field_ink": "#1f1420",
+        "edge_top": "#c3c6ca",
+        "edge_right": "#babcbc",
+        "edge_bottom": "#b3b5b3",
+        "edge_left": "#b2b4b4",
+        "surface": "#333336",
+        "soft": "#dadada",
+        "ink": "#f8f5ef",
+        "glow": "#c9caca",
+        "light_surface": "#c6c6c6",
+        "light_surface_2": "#c5c6c6",
+        "dark_surface": "#525254",
+        "light_ink": "#1f1420",
+        "section_ink": "#1f1420",
+        "dark_ink": "#f8f5ef",
+        "control": "#d3d4d4",
+        "control_hover": "#c9caca",
+        "control_ink": "#1f1420",
+        "edge": "#d4d5d5",
+        "focus": "#1f1420"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a7/b5/41/a7b541b7-1346-f587-d856-a1577ed1d158/mzaf_11757033192007191287.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-72e87ce4192406d8bc61",
+      "slug": "mitski-first-love-late-spring",
+      "artist": "Mitski",
+      "track": "First Love/Late Spring",
+      "album": "Bury Me At Makeout Creek",
+      "tags": [
+        "distortion"
+      ],
+      "page_url": "entries/mitski-first-love-late-spring.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Mitski%20First%20Love%2FLate%20Spring%20Bury%20Me%20At%20Makeout%20Creek",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/first-love-late-spring/1070245429?i=1070245510&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/mitski-first-love-late-spring.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 64477,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#e2e3e3",
+        "secondary": "#3c3b43",
+        "field": "#f1f2f2",
+        "field_soft": "#acacb0",
+        "field_ink": "#1f1420",
+        "edge_top": "#fefefe",
+        "edge_right": "#fefefe",
+        "edge_bottom": "#fefefe",
+        "edge_left": "#fefefe",
+        "surface": "#3a3a3d",
+        "soft": "#edeeee",
+        "ink": "#f8f5ef",
+        "glow": "#a8a8ab",
+        "light_surface": "#c5c6c6",
+        "light_surface_2": "#a9a9ac",
+        "dark_surface": "#5d5e60",
+        "light_ink": "#1f1420",
+        "section_ink": "#1f1420",
+        "dark_ink": "#f8f5ef",
+        "control": "#d4d4d4",
+        "control_hover": "#cacaca",
+        "control_ink": "#1f1420",
+        "edge": "#eaebeb",
+        "focus": "#1f1420"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fd/44/38/fd4438dc-a1ef-6942-346f-db68e8511fca/mzaf_10414107169942300844.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-22278768ea27940e0aa6",
+      "slug": "silversun-pickups-skin-graph",
+      "artist": "Silversun Pickups",
+      "track": "Skin Graph",
+      "album": "Neck of the Woods",
+      "tags": [
+        "distortion"
+      ],
+      "page_url": "entries/silversun-pickups-skin-graph.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Silversun%20Pickups%20Skin%20Graph%20Neck%20of%20the%20Woods",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/skin-graph/1862926396?i=1862926399&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/silversun-pickups-skin-graph.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 129843,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#010201",
+        "secondary": "#cbbc9b",
+        "field": "#010101",
+        "field_soft": "#4e483c",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#3b4c42",
+        "edge_right": "#010101",
+        "edge_bottom": "#6c6345",
+        "edge_left": "#010101",
+        "surface": "#08080b",
+        "soft": "#626262",
+        "ink": "#f8f5ef",
+        "glow": "#484337",
+        "light_surface": "#8f908f",
+        "light_surface_2": "#cbc6b9",
+        "dark_surface": "#08080a",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#a4a4a4",
+        "control_hover": "#808180",
+        "control_ink": "#1f1420",
+        "edge": "#484948",
+        "focus": "#f8f5ef"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/60/ca/58/60ca5845-fcb7-0c44-001d-dc86276390a3/mzaf_5915370504752022459.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-37c39743cfe83ed11df7",
+      "slug": "michael-jackson-thriller",
+      "artist": "Michael Jackson",
+      "track": "Thriller",
+      "album": "Thriller",
+      "tags": [
+        "pop"
+      ],
+      "page_url": "entries/michael-jackson-thriller.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Michael%20Jackson%20Thriller%20Thriller",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/thriller/655260476?i=655262182&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/michael-jackson-thriller.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 89427,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#141b23",
+        "secondary": "#dcdccc",
+        "field": "#13181e",
+        "field_soft": "#5f6260",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#0f1012",
+        "edge_right": "#0f1012",
+        "edge_bottom": "#13151a",
+        "edge_left": "#0e1115",
+        "surface": "#0c0e13",
+        "soft": "#6d7277",
+        "ink": "#f8f5ef",
+        "glow": "#5a5f5e",
+        "light_surface": "#989b9e",
+        "light_surface_2": "#c7c7c1",
+        "dark_surface": "#0f1217",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#aaadb0",
+        "control_hover": "#8a8d91",
+        "control_ink": "#1f1420",
+        "edge": "#565b61",
+        "focus": "#f8f5ef"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/01/2a/b5/012ab507-1b6e-198c-0f9d-5e44a2c2b919/mzaf_16660153232571583201.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-6d43a9d9fa97dd94bad0",
+      "slug": "arctic-monkeys-perhaps-vampires-is-a-bit-strong-but",
+      "artist": "Arctic Monkeys",
+      "track": "Perhaps Vampires Is a Bit Strong But...",
+      "album": "Whatever People Say I Am, That's What I'm Not",
+      "tags": [
+        "bite"
+      ],
+      "page_url": "entries/arctic-monkeys-perhaps-vampires-is-a-bit-strong-but.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Arctic%20Monkeys%20Perhaps%20Vampires%20Is%20a%20Bit%20Strong%20But...%20Whatever%20People%20Say%20I%20Am%2C%20That's%20What%20I'm%20Not",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/perhaps-vampires-is-a-bit-strong-but/111153953?i=111153677&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/arctic-monkeys-perhaps-vampires-is-a-bit-strong-but.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 591,
+        "height": 591,
+        "bytes": 87873,
+        "quality": "too-small"
+      },
+      "palette": {
+        "primary": "#000405",
+        "secondary": "#132424",
+        "field": "#6c7676",
+        "field_soft": "#4a5757",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#1d3333",
+        "edge_right": "#1d3233",
+        "edge_bottom": "#c4d3d3",
+        "edge_left": "#132424",
+        "surface": "#08090c",
+        "soft": "#616364",
+        "ink": "#f8f5ef",
+        "glow": "#070f10",
+        "light_surface": "#8f9191",
+        "light_surface_2": "#979f9f",
+        "dark_surface": "#07090c",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#a3a5a5",
+        "control_hover": "#808282",
+        "control_ink": "#1f1420",
+        "edge": "#474a4b",
+        "focus": "#f8f5ef"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/94/07/af9407d9-23db-0b8c-b9bf-577f39992914/mzaf_12890905776593940803.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-d8e5374800f2310ee658",
+      "slug": "wet-leg-mangetout",
+      "artist": "Wet Leg",
+      "track": "mangetout",
+      "album": "Moisturizer",
+      "tags": [
+        "personal",
+        "p53"
+      ],
+      "page_url": "entries/wet-leg-mangetout.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Wet%20Leg%20mangetout%20Moisturizer",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/tr/album/mangetout/1802918329?i=1802918493&ls",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/wet-leg-mangetout.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 85094,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#b5a58a",
+        "secondary": "#d3dacc",
+        "field": "#b5a58a",
+        "field_soft": "#c0b9a3",
+        "field_ink": "#1f1420",
+        "edge_top": "#b5bdba",
+        "edge_right": "#b5bab6",
+        "edge_bottom": "#b5a58a",
+        "edge_left": "#c2b395",
+        "surface": "#302c29",
+        "soft": "#d1c7b6",
+        "ink": "#f8f5ef",
+        "glow": "#c0b8a1",
+        "light_surface": "#ccc5bb",
+        "light_surface_2": "#c5c7c2",
+        "dark_surface": "#4c463e",
+        "light_ink": "#1f1420",
+        "section_ink": "#1f1420",
+        "dark_ink": "#f8f5ef",
+        "control": "#d8d4ca",
+        "control_hover": "#d1c9bd",
+        "control_ink": "#1f1420",
+        "edge": "#cabeab",
+        "focus": "#1f1420"
+      },
+      "p53_order": 3,
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/61/b4/4c/61b44c9e-258e-87c5-0d0a-1e2376c1165f/mzaf_284004132639539584.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-488417fc9197580ccefe",
+      "slug": "arctic-monkeys-secret-door",
+      "artist": "Arctic Monkeys",
+      "track": "Secret Door",
+      "album": "Humbug (Bonus Track Version)",
+      "tags": [
+        "bite",
+        "p53"
+      ],
+      "page_url": "entries/arctic-monkeys-secret-door.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Arctic%20Monkeys%20Secret%20Door%20Humbug%20(Bonus%20Track%20Version)",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/tr/album/secret-door/330283015?i=330283291&ls",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/arctic-monkeys-secret-door.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 90231,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#520b42",
+        "secondary": "#653c59",
+        "field": "#500a42",
+        "field_soft": "#581d4b",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#530a42",
+        "edge_right": "#854b64",
+        "edge_bottom": "#4e0942",
+        "edge_left": "#e3d4bb",
+        "surface": "#1a0a19",
+        "soft": "#94688a",
+        "ink": "#f8f5ef",
+        "glow": "#591c4a",
+        "light_surface": "#b394ac",
+        "light_surface_2": "#bba9b6",
+        "dark_surface": "#270c23",
+        "light_ink": "#1f1420",
+        "section_ink": "#1f1420",
+        "dark_ink": "#f8f5ef",
+        "control": "#c1a7bb",
+        "control_hover": "#a985a1",
+        "control_ink": "#1f1420",
+        "edge": "#824f77",
+        "focus": "#f8f5ef"
+      },
+      "p53_order": 1,
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/87/80/79/8780790f-fc51-a13e-417d-ce1f449e5542/mzaf_5971917429981500357.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-bed0a3bd996d1b80b7e0",
+      "slug": "miki-matsubara-mayonaka-no-door-stay-with-me",
+      "artist": "Miki Matsubara",
+      "track": "Mayonaka No Door ~Stay with Me",
+      "album": "Pocket Park",
+      "tags": [
+        "dreamy",
+        "p53"
+      ],
+      "page_url": "entries/miki-matsubara-mayonaka-no-door-stay-with-me.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Miki%20Matsubara%20Mayonaka%20No%20Door%20~Stay%20with%20Me%20Pocket%20Park",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/mayonaka-no-door-stay-with-me/1858846278?i=1858846444&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/miki-matsubara-mayonaka-no-door-stay-with-me.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 97073,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#5b9bab",
+        "secondary": "#44737d",
+        "field": "#425f68",
+        "field_soft": "#436770",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#f3f6f9",
+        "edge_right": "#f3f6fa",
+        "edge_bottom": "#5b9bab",
+        "edge_left": "#fdfefe",
+        "surface": "#1c2a31",
+        "soft": "#99c1cb",
+        "ink": "#f8f5ef",
+        "glow": "#538d9b",
+        "light_surface": "#b2cdd4",
+        "light_surface_2": "#adc1c6",
+        "dark_surface": "#2a424b",
+        "light_ink": "#1f1420",
+        "section_ink": "#1f1420",
+        "dark_ink": "#f8f5ef",
+        "control": "#c3dae0",
+        "control_hover": "#adcdd5",
+        "control_ink": "#1f1420",
+        "edge": "#89b7c3",
+        "focus": "#1f1420"
+      },
+      "p53_order": 0,
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5c/a4/e4/5ca4e4b9-296d-6a3a-7d00-cbf14a2c750f/mzaf_8959131982691784733.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-cad08a62f820d0cf19f2",
+      "slug": "matt-maeson-stubborn-as-religion",
+      "artist": "Matt Maeson",
+      "track": "Stubborn As Religion",
+      "album": "A Quiet And Harmless Living",
+      "tags": [
+        "ulas",
+        "p53"
+      ],
+      "page_url": "entries/matt-maeson-stubborn-as-religion.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Matt%20Maeson%20Stubborn%20As%20Religion%20A%20Quiet%20And%20Harmless%20Living",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/1823989247?i=1823989514",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/matt-maeson-stubborn-as-religion.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 93600,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#028aae",
+        "secondary": "#02010d",
+        "field": "#40aec2",
+        "field_soft": "#286c7d",
+        "field_ink": "#1f1420",
+        "edge_top": "#02010d",
+        "edge_right": "#028aae",
+        "edge_bottom": "#74ccd1",
+        "edge_left": "#010003",
+        "surface": "#082631",
+        "soft": "#62b6cd",
+        "ink": "#f8f5ef",
+        "glow": "#025a76",
+        "light_surface": "#90ccdb",
+        "light_surface_2": "#908f95",
+        "dark_surface": "#083c4c",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#a4d5e2",
+        "control_hover": "#81c5d7",
+        "control_ink": "#1f1420",
+        "edge": "#49abc5",
+        "focus": "#1f1420"
+      },
+      "p53_order": 17,
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/04/e6/41/04e64196-61ed-e32b-d031-144f083ab987/mzaf_8944088492244277101.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-c1d33af2ac7d766da276",
+      "slug": "royal-blood-little-monster",
+      "artist": "Royal Blood",
+      "track": "Little Monster",
+      "album": "Royal Blood (10th Anniversary Edition)",
+      "tags": [
+        "distortion"
+      ],
+      "page_url": "entries/royal-blood-little-monster.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Royal%20Blood%20Little%20Monster%20Royal%20Blood%20(10th%20Anniversary%20Edition)",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/song/little-monster/1759342188",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/royal-blood-little-monster.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 169521,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#0a0603",
+        "secondary": "#cdab4b",
+        "field": "#71582a",
+        "field_soft": "#947837",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#0a0603",
+        "edge_right": "#d3ac4b",
+        "edge_bottom": "#aa7c35",
+        "edge_left": "#c59b4a",
+        "surface": "#0a090c",
+        "soft": "#676563",
+        "ink": "#f8f5ef",
+        "glow": "#4e401c",
+        "light_surface": "#939190",
+        "light_surface_2": "#d4c6a0",
+        "dark_surface": "#0b0a0b",
+        "light_ink": "#1f1420",
+        "section_ink": "#1f1420",
+        "dark_ink": "#f8f5ef",
+        "control": "#a7a5a4",
+        "control_hover": "#858381",
+        "control_ink": "#1f1420",
+        "edge": "#4f4c4a",
+        "focus": "#f8f5ef"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ec/76/49/ec764973-76d0-f914-35f8-18752fcc0a8b/mzaf_4401746076017568293.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-c43f7513f87012ff4992",
+      "slug": "royal-blood-ten-tonne-skeleton",
+      "artist": "Royal Blood",
+      "track": "Ten Tonne Skeleton",
+      "album": "Royal Blood (10th Anniversary Edition)",
+      "tags": [
+        "distortion"
+      ],
+      "page_url": "entries/royal-blood-ten-tonne-skeleton.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Royal%20Blood%20Ten%20Tonne%20Skeleton%20Royal%20Blood%20(10th%20Anniversary%20Edition)",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/tr/album/ten-tonne-skeleton/1759342172?i=1759342403&ls",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/royal-blood-little-monster.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 169521,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#0a0603",
+        "secondary": "#cdab4b",
+        "field": "#71582a",
+        "field_soft": "#947837",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#0a0603",
+        "edge_right": "#d3ac4b",
+        "edge_bottom": "#aa7c35",
+        "edge_left": "#c59b4a",
+        "surface": "#0a090c",
+        "soft": "#676563",
+        "ink": "#f8f5ef",
+        "glow": "#4e401c",
+        "light_surface": "#939190",
+        "light_surface_2": "#d4c6a0",
+        "dark_surface": "#0b0a0b",
+        "light_ink": "#1f1420",
+        "section_ink": "#1f1420",
+        "dark_ink": "#f8f5ef",
+        "control": "#a7a5a4",
+        "control_hover": "#858381",
+        "control_ink": "#1f1420",
+        "edge": "#4f4c4a",
+        "focus": "#f8f5ef"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e2/1b/15/e21b15da-5d99-f659-d1b8-22cec7053595/mzaf_7796091981120138930.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-02d3319aa5dd41e5a570",
+      "slug": "the-black-keys-10-lovers",
+      "artist": "The Black Keys",
+      "track": "10 Lovers",
+      "album": "Turn Blue",
+      "tags": [
+        "dreamy"
+      ],
+      "page_url": "entries/the-black-keys-10-lovers.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/The%20Black%20Keys%2010%20Lovers%20Turn%20Blue",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/tr/album/10-lovers/841098321?i=841098369&ls",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/the-black-keys-10-lovers.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 1200,
+        "height": 1200,
+        "bytes": 264612,
+        "quality": "preferred"
+      },
+      "palette": {
+        "primary": "#0175b0",
+        "secondary": "#eb0475",
+        "field": "#0175b0",
+        "field_soft": "#5a4a9a",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#0175b0",
+        "edge_right": "#0175b0",
+        "edge_bottom": "#0175b0",
+        "edge_left": "#0175b0",
+        "surface": "#082232",
+        "soft": "#62a9ce",
+        "ink": "#f8f5ef",
+        "glow": "#534d9b",
+        "light_surface": "#8fc2dc",
+        "light_surface_2": "#f691c2",
+        "dark_surface": "#08344d",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#a4cde3",
+        "control_hover": "#80bad8",
+        "control_ink": "#1f1420",
+        "edge": "#489cc6",
+        "focus": "#1f1420"
+      }
+    },
+    {
+      "signal_id": "sig-120763fe2a870c4c799a",
+      "slug": "metric-victim-of-luck",
+      "artist": "Metric",
+      "track": "Victim Of Luck",
+      "album": "Romanticize The Dive",
+      "tags": [
+        "personal"
+      ],
+      "page_url": "entries/metric-victim-of-luck.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Metric%20Victim%20Of%20Luck%20Romanticize%20The%20Dive",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/victim-of-luck/1861918507?i=1861918529&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/metric-romanticize-the-dive.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 1200,
+        "height": 1200,
+        "bytes": 536584,
+        "quality": "preferred"
+      },
+      "palette": {
+        "primary": "#1d2c33",
+        "secondary": "#635c4c",
+        "field": "#1d2c33",
+        "field_soft": "#383e3d",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#333a3c",
+        "edge_right": "#1d2c33",
+        "edge_bottom": "#1d2c33",
+        "edge_left": "#343a39",
+        "surface": "#0e1116",
+        "soft": "#737c81",
+        "ink": "#f8f5ef",
+        "glow": "#363d3c",
+        "light_surface": "#9ca2a5",
+        "light_surface_2": "#bab7b0",
+        "dark_surface": "#12181d",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#aeb3b6",
+        "control_hover": "#8e9699",
+        "control_ink": "#1f1420",
+        "edge": "#5c676c",
+        "focus": "#f8f5ef"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/98/8e/af/988eafa5-125b-4d61-0877-8575bccd120a/mzaf_8574144780606716752.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-6972bfb6fea54fcf2d51",
+      "slug": "metric-wild-rut",
+      "artist": "Metric",
+      "track": "Wild Rut",
+      "album": "Romanticize The Dive",
+      "tags": [],
+      "page_url": "entries/metric-wild-rut.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Metric%20Wild%20Rut%20Romanticize%20The%20Dive",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/wild-rut/1861918507?i=1861918602&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/metric-romanticize-the-dive.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 1200,
+        "height": 1200,
+        "bytes": 536584,
+        "quality": "preferred"
+      },
+      "palette": {
+        "primary": "#1d2c33",
+        "secondary": "#635c4c",
+        "field": "#1d2c33",
+        "field_soft": "#383e3d",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#333a3c",
+        "edge_right": "#1d2c33",
+        "edge_bottom": "#1d2c33",
+        "edge_left": "#343a39",
+        "surface": "#0e1116",
+        "soft": "#737c81",
+        "ink": "#f8f5ef",
+        "glow": "#363d3c",
+        "light_surface": "#9ca2a5",
+        "light_surface_2": "#bab7b0",
+        "dark_surface": "#12181d",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#aeb3b6",
+        "control_hover": "#8e9699",
+        "control_ink": "#1f1420",
+        "edge": "#5c676c",
+        "focus": "#f8f5ef"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f3/ab/00/f3ab0081-cef5-f988-2971-06e0f9a40fd0/mzaf_11229593425640484898.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-6ab3d531ffd60454e93e",
+      "slug": "metric-time-is-a-bomb",
+      "artist": "Metric",
+      "track": "Time Is A Bomb",
+      "album": "Romanticize The Dive",
+      "tags": [],
+      "page_url": "entries/metric-time-is-a-bomb.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Metric%20Time%20Is%20A%20Bomb%20Romanticize%20The%20Dive",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/time-is-a-bomb/1861918507?i=1861918608&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/metric-romanticize-the-dive.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 1200,
+        "height": 1200,
+        "bytes": 536584,
+        "quality": "preferred"
+      },
+      "palette": {
+        "primary": "#1d2c33",
+        "secondary": "#635c4c",
+        "field": "#1d2c33",
+        "field_soft": "#383e3d",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#333a3c",
+        "edge_right": "#1d2c33",
+        "edge_bottom": "#1d2c33",
+        "edge_left": "#343a39",
+        "surface": "#0e1116",
+        "soft": "#737c81",
+        "ink": "#f8f5ef",
+        "glow": "#363d3c",
+        "light_surface": "#9ca2a5",
+        "light_surface_2": "#bab7b0",
+        "dark_surface": "#12181d",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#aeb3b6",
+        "control_hover": "#8e9699",
+        "control_ink": "#1f1420",
+        "edge": "#5c676c",
+        "focus": "#f8f5ef"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0d/f5/f0/0df5f0e6-cb52-4af1-b5be-7c5d4485c2a7/mzaf_8103727784025904398.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-e03e1d53f0f6a658ac40",
+      "slug": "metric-crush-forever",
+      "artist": "Metric",
+      "track": "Crush Forever",
+      "album": "Romanticize The Dive",
+      "tags": [],
+      "page_url": "entries/metric-crush-forever.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Metric%20Crush%20Forever%20Romanticize%20The%20Dive",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/crush-forever/1861918507?i=1861918610&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/metric-romanticize-the-dive.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 1200,
+        "height": 1200,
+        "bytes": 536584,
+        "quality": "preferred"
+      },
+      "palette": {
+        "primary": "#1d2c33",
+        "secondary": "#635c4c",
+        "field": "#1d2c33",
+        "field_soft": "#383e3d",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#333a3c",
+        "edge_right": "#1d2c33",
+        "edge_bottom": "#1d2c33",
+        "edge_left": "#343a39",
+        "surface": "#0e1116",
+        "soft": "#737c81",
+        "ink": "#f8f5ef",
+        "glow": "#363d3c",
+        "light_surface": "#9ca2a5",
+        "light_surface_2": "#bab7b0",
+        "dark_surface": "#12181d",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#aeb3b6",
+        "control_hover": "#8e9699",
+        "control_ink": "#1f1420",
+        "edge": "#5c676c",
+        "focus": "#f8f5ef"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6a/0b/ae/6a0bae02-77c6-f2c5-bab6-2c9d57e76476/mzaf_2760339800815677121.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-3cd640dd267716a95dc9",
+      "slug": "metric-moral-compass",
+      "artist": "Metric",
+      "track": "Moral Compass",
+      "album": "Romanticize The Dive",
+      "tags": [],
+      "page_url": "entries/metric-moral-compass.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Metric%20Moral%20Compass%20Romanticize%20The%20Dive",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/moral-compass/1861918507?i=1861918617&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/metric-romanticize-the-dive.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 1200,
+        "height": 1200,
+        "bytes": 536584,
+        "quality": "preferred"
+      },
+      "palette": {
+        "primary": "#1d2c33",
+        "secondary": "#635c4c",
+        "field": "#1d2c33",
+        "field_soft": "#383e3d",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#333a3c",
+        "edge_right": "#1d2c33",
+        "edge_bottom": "#1d2c33",
+        "edge_left": "#343a39",
+        "surface": "#0e1116",
+        "soft": "#737c81",
+        "ink": "#f8f5ef",
+        "glow": "#363d3c",
+        "light_surface": "#9ca2a5",
+        "light_surface_2": "#bab7b0",
+        "dark_surface": "#12181d",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#aeb3b6",
+        "control_hover": "#8e9699",
+        "control_ink": "#1f1420",
+        "edge": "#5c676c",
+        "focus": "#f8f5ef"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c4/8e/de/c48ede12-b7e4-2e2e-93b0-157a2eff265d/mzaf_18334511120341991784.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-97033b94fbb116ccbc38",
+      "slug": "metric-as-if-you-re-here",
+      "artist": "Metric",
+      "track": "As If You're Here",
+      "album": "Romanticize The Dive",
+      "tags": [],
+      "page_url": "entries/metric-as-if-you-re-here.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Metric%20As%20If%20You're%20Here%20Romanticize%20The%20Dive",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/as-if-youre-here/1861918507?i=1861918789&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/metric-romanticize-the-dive.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 1200,
+        "height": 1200,
+        "bytes": 536584,
+        "quality": "preferred"
+      },
+      "palette": {
+        "primary": "#1d2c33",
+        "secondary": "#635c4c",
+        "field": "#1d2c33",
+        "field_soft": "#383e3d",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#333a3c",
+        "edge_right": "#1d2c33",
+        "edge_bottom": "#1d2c33",
+        "edge_left": "#343a39",
+        "surface": "#0e1116",
+        "soft": "#737c81",
+        "ink": "#f8f5ef",
+        "glow": "#363d3c",
+        "light_surface": "#9ca2a5",
+        "light_surface_2": "#bab7b0",
+        "dark_surface": "#12181d",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#aeb3b6",
+        "control_hover": "#8e9699",
+        "control_ink": "#1f1420",
+        "edge": "#5c676c",
+        "focus": "#f8f5ef"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a6/0e/6d/a60e6d6e-475d-b989-60fc-fe1ab98550b7/mzaf_16858483144658236920.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-0e1e778d1a66f13fa417",
+      "slug": "metric-loyal",
+      "artist": "Metric",
+      "track": "Loyal",
+      "album": "Romanticize The Dive",
+      "tags": [],
+      "page_url": "entries/metric-loyal.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Metric%20Loyal%20Romanticize%20The%20Dive",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/loyal/1861918507?i=1861918794&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/metric-romanticize-the-dive.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 1200,
+        "height": 1200,
+        "bytes": 536584,
+        "quality": "preferred"
+      },
+      "palette": {
+        "primary": "#1d2c33",
+        "secondary": "#635c4c",
+        "field": "#1d2c33",
+        "field_soft": "#383e3d",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#333a3c",
+        "edge_right": "#1d2c33",
+        "edge_bottom": "#1d2c33",
+        "edge_left": "#343a39",
+        "surface": "#0e1116",
+        "soft": "#737c81",
+        "ink": "#f8f5ef",
+        "glow": "#363d3c",
+        "light_surface": "#9ca2a5",
+        "light_surface_2": "#bab7b0",
+        "dark_surface": "#12181d",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#aeb3b6",
+        "control_hover": "#8e9699",
+        "control_ink": "#1f1420",
+        "edge": "#5c676c",
+        "focus": "#f8f5ef"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/72/03/7f/72037f66-62a7-069e-d88f-2572fba6fcb1/mzaf_11652999211204152772.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-5cce157a10200f301fe2",
+      "slug": "metric-antigravity",
+      "artist": "Metric",
+      "track": "Antigravity",
+      "album": "Romanticize The Dive",
+      "tags": [],
+      "page_url": "entries/metric-antigravity.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Metric%20Antigravity%20Romanticize%20The%20Dive",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/antigravity/1861918507?i=1861918960&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/metric-romanticize-the-dive.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 1200,
+        "height": 1200,
+        "bytes": 536584,
+        "quality": "preferred"
+      },
+      "palette": {
+        "primary": "#1d2c33",
+        "secondary": "#635c4c",
+        "field": "#1d2c33",
+        "field_soft": "#383e3d",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#333a3c",
+        "edge_right": "#1d2c33",
+        "edge_bottom": "#1d2c33",
+        "edge_left": "#343a39",
+        "surface": "#0e1116",
+        "soft": "#737c81",
+        "ink": "#f8f5ef",
+        "glow": "#363d3c",
+        "light_surface": "#9ca2a5",
+        "light_surface_2": "#bab7b0",
+        "dark_surface": "#12181d",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#aeb3b6",
+        "control_hover": "#8e9699",
+        "control_ink": "#1f1420",
+        "edge": "#5c676c",
+        "focus": "#f8f5ef"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/65/b0/a3/65b0a3ba-54e9-f448-57e8-805a79df7e74/mzaf_14903787260673535869.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-8dacc09b450df41a8e1b",
+      "slug": "metric-clouds-to-break",
+      "artist": "Metric",
+      "track": "Clouds To Break",
+      "album": "Romanticize The Dive",
+      "tags": [],
+      "page_url": "entries/metric-clouds-to-break.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Metric%20Clouds%20To%20Break%20Romanticize%20The%20Dive",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/clouds-to-break/1861918507?i=1861918967&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/metric-romanticize-the-dive.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 1200,
+        "height": 1200,
+        "bytes": 536584,
+        "quality": "preferred"
+      },
+      "palette": {
+        "primary": "#1d2c33",
+        "secondary": "#635c4c",
+        "field": "#1d2c33",
+        "field_soft": "#383e3d",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#333a3c",
+        "edge_right": "#1d2c33",
+        "edge_bottom": "#1d2c33",
+        "edge_left": "#343a39",
+        "surface": "#0e1116",
+        "soft": "#737c81",
+        "ink": "#f8f5ef",
+        "glow": "#363d3c",
+        "light_surface": "#9ca2a5",
+        "light_surface_2": "#bab7b0",
+        "dark_surface": "#12181d",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#aeb3b6",
+        "control_hover": "#8e9699",
+        "control_ink": "#1f1420",
+        "edge": "#5c676c",
+        "focus": "#f8f5ef"
+      },
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/60/11/13/60111307-3164-971d-ea80-4e15cabd2f29/mzaf_2541803091606590321.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-c73781a45b932a554ffa",
+      "slug": "yeah-yeah-yeahs-slave",
+      "artist": "Yeah Yeah Yeahs",
+      "track": "Slave",
+      "album": "Mosquito (Deluxe Edition)",
+      "tags": [
+        "p53"
+      ],
+      "page_url": "p53/yeah-yeah-yeahs-slave.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Yeah%20Yeah%20Yeahs%20Slave%20Mosquito%20(Deluxe%20Edition)",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/slave/1440818498?i=1440818705&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/yeah-yeah-yeahs-slave.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 149250,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#010000",
+        "secondary": "#cb0202",
+        "field": "#010000",
+        "field_soft": "#4e0101",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#000000",
+        "edge_right": "#010000",
+        "edge_bottom": "#010101",
+        "edge_left": "#000000",
+        "surface": "#08080b",
+        "soft": "#626161",
+        "ink": "#f8f5ef",
+        "glow": "#480101",
+        "light_surface": "#8f8f8f",
+        "light_surface_2": "#e89090",
+        "dark_surface": "#08070a",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#a4a3a3",
+        "control_hover": "#808080",
+        "control_ink": "#1f1420",
+        "edge": "#484747",
+        "focus": "#f8f5ef"
+      },
+      "p53_order": 2,
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/64/bf/14/64bf1446-83e7-a9e2-8808-fdcb62932651/mzaf_5378623637415827122.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-375aa22843a9b34a2507",
+      "slug": "beach-house-new-year",
+      "artist": "Beach House",
+      "track": "New Year",
+      "album": "Bloom",
+      "tags": [
+        "p53"
+      ],
+      "page_url": "p53/beach-house-new-year.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Beach%20House%20New%20Year%20Bloom",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/new-year/509665145?i=509665493&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/beach-house-wishes.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 113802,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#8c8c8c",
+        "secondary": "#646464",
+        "field": "#404040",
+        "field_soft": "#4e4e4e",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#020202",
+        "edge_right": "#010101",
+        "edge_bottom": "#010101",
+        "edge_left": "#010101",
+        "surface": "#27272a",
+        "soft": "#b8b8b8",
+        "ink": "#f8f5ef",
+        "glow": "#7e7e7e",
+        "light_surface": "#c6c6c6",
+        "light_surface_2": "#bbbbbb",
+        "dark_surface": "#3d3d3f",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#d4d4d4",
+        "control_hover": "#c6c6c6",
+        "control_ink": "#1f1420",
+        "edge": "#acacac",
+        "focus": "#1f1420"
+      },
+      "p53_order": 4,
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f4/66/4d/f4664d41-b42a-9015-5215-009024f8c3f3/mzaf_11589916721960022847.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-02a36b8c8c1f22627bdc",
+      "slug": "david-bowie-lazarus",
+      "artist": "David Bowie",
+      "track": "Lazarus",
+      "album": "Blackstar",
+      "tags": [
+        "p53"
+      ],
+      "page_url": "p53/david-bowie-lazarus.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/David%20Bowie%20Lazarus%20Blackstar",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/lazarus/1676286487?i=1676286742&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/david-bowie-lazarus.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 20056,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#211f20",
+        "secondary": "#ebebeb",
+        "field": "#9b9a9b",
+        "field_soft": "#b9b9b9",
+        "field_ink": "#1f1420",
+        "edge_top": "#ffffff",
+        "edge_right": "#ffffff",
+        "edge_bottom": "#ffffff",
+        "edge_left": "#ffffff",
+        "surface": "#0f0f12",
+        "soft": "#757475",
+        "ink": "#f8f5ef",
+        "glow": "#686667",
+        "light_surface": "#9d9c9d",
+        "light_surface_2": "#c6c6c6",
+        "dark_surface": "#141316",
+        "light_ink": "#1f1420",
+        "section_ink": "#1f1420",
+        "dark_ink": "#f8f5ef",
+        "control": "#afaeaf",
+        "control_hover": "#908f90",
+        "control_ink": "#1f1420",
+        "edge": "#5f5e5e",
+        "focus": "#f8f5ef"
+      },
+      "p53_order": 5,
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a6/39/01/a6390181-57ed-ffab-f674-b65fc72ec360/mzaf_7192440292032142189.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-219356fe89e8c7d81727",
+      "slug": "depeche-mode-personal-jesus",
+      "artist": "Depeche Mode",
+      "track": "Personal Jesus",
+      "album": "Violator (Deluxe)",
+      "tags": [
+        "p53"
+      ],
+      "page_url": "p53/depeche-mode-personal-jesus.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Depeche%20Mode%20Personal%20Jesus%20Violator%20(Deluxe)",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/personal-jesus/1174246686?i=1174246806&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/depeche-mode-personal-jesus.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 32752,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#010006",
+        "secondary": "#8c0a0b",
+        "field": "#010006",
+        "field_soft": "#360408",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#010006",
+        "edge_right": "#010006",
+        "edge_bottom": "#010006",
+        "edge_left": "#010006",
+        "surface": "#08080c",
+        "soft": "#626165",
+        "ink": "#f8f5ef",
+        "glow": "#320408",
+        "light_surface": "#8f8f91",
+        "light_surface_2": "#cc9394",
+        "dark_surface": "#08070c",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#a4a3a5",
+        "control_hover": "#808083",
+        "control_ink": "#1f1420",
+        "edge": "#48474c",
+        "focus": "#f8f5ef"
+      },
+      "p53_order": 6,
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a5/da/1e/a5da1e54-0d7c-0622-98cd-39938f69bf7b/mzaf_10238680678427184128.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-545a3a2034e484d4eed1",
+      "slug": "peter-murphy-the-prince-old-lady-shade",
+      "artist": "Peter Murphy",
+      "track": "The Prince & Old Lady Shade",
+      "album": "Ninth",
+      "tags": [
+        "p53"
+      ],
+      "page_url": "p53/peter-murphy-the-prince-old-lady-shade.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Peter%20Murphy%20The%20Prince%20%26%20Old%20Lady%20Shade%20Ninth",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/the-prince-old-lady-shade/426296580?i=426296597&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/peter-murphy-the-prince-old-lady-shade.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 56707,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#040001",
+        "secondary": "#3c332c",
+        "field": "#040001",
+        "field_soft": "#191311",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#040001",
+        "edge_right": "#040001",
+        "edge_bottom": "#040001",
+        "edge_left": "#040001",
+        "surface": "#09080b",
+        "soft": "#636162",
+        "ink": "#f8f5ef",
+        "glow": "#181210",
+        "light_surface": "#918f8f",
+        "light_surface_2": "#a9a5a2",
+        "dark_surface": "#09070a",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#a5a3a4",
+        "control_hover": "#828080",
+        "control_ink": "#1f1420",
+        "edge": "#4a4748",
+        "focus": "#f8f5ef"
+      },
+      "p53_order": 8,
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/75/9b/68/759b68ba-f55b-0372-e86b-05cd72879e02/mzaf_7110954780132901924.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-be92c2e5c2eb853ed8d5",
+      "slug": "kendrick-lamar-god",
+      "artist": "Kendrick Lamar",
+      "track": "GOD.",
+      "album": "DAMN.",
+      "tags": [
+        "p53"
+      ],
+      "page_url": "p53/kendrick-lamar-god.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Kendrick%20Lamar%20GOD.%20DAMN.",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/god/1440881722?i=1440882179&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/kendrick-lamar-god.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 89681,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#fd0303",
+        "secondary": "#733c4a",
+        "field": "#ea7a83",
+        "field_soft": "#bd626d",
+        "field_ink": "#1f1420",
+        "edge_top": "#fd0304",
+        "edge_right": "#4c2a33",
+        "edge_bottom": "#cbccdc",
+        "edge_left": "#643a46",
+        "surface": "#3f080c",
+        "soft": "#fe6363",
+        "ink": "#f8f5ef",
+        "glow": "#cd171c",
+        "light_surface": "#fe9090",
+        "light_surface_2": "#c1a9af",
+        "dark_surface": "#68090b",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#fea4a4",
+        "control_hover": "#fe8181",
+        "control_ink": "#1f1420",
+        "edge": "#fe4a4a",
+        "focus": "#1f1420"
+      },
+      "p53_order": 9,
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4a/4f/0e/4a4f0e8a-ade9-2241-5da2-851f378ef8d4/mzaf_17393957642115099531.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-dd86a3af673e0584ef35",
+      "slug": "massive-attack-psyche",
+      "artist": "Massive Attack",
+      "track": "Psyche",
+      "album": "Heligoland (Deluxe Edition)",
+      "tags": [
+        "p53"
+      ],
+      "page_url": "p53/massive-attack-psyche.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Massive%20Attack%20Psyche%20Heligoland%20(Deluxe%20Edition)",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/psyche/724835339?i=724836402&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/massive-attack-psyche.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 111655,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#f2931b",
+        "secondary": "#130c14",
+        "field": "#ee8a13",
+        "field_soft": "#9b5a13",
+        "field_ink": "#1f1420",
+        "edge_top": "#f2941c",
+        "edge_right": "#ec830d",
+        "edge_bottom": "#e4840c",
+        "edge_left": "#f28a0e",
+        "surface": "#3d2811",
+        "soft": "#f7bc72",
+        "ink": "#f8f5ef",
+        "glow": "#a46419",
+        "light_surface": "#e7c090",
+        "light_surface_2": "#979498",
+        "dark_surface": "#633f14",
+        "light_ink": "#1f1420",
+        "section_ink": "#1f1420",
+        "dark_ink": "#f8f5ef",
+        "control": "#f0cfa6",
+        "control_hover": "#f1c389",
+        "control_ink": "#1f1420",
+        "edge": "#f6b15b",
+        "focus": "#1f1420"
+      },
+      "p53_order": 10,
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/06/d6/a8/06d6a888-d449-9420-4946-01831c9231cd/mzaf_3624460042354978166.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-28ac093f9610c697695f",
+      "slug": "metric-the-twist",
+      "artist": "Metric",
+      "track": "The Twist",
+      "album": "Grow Up and Blow Away",
+      "tags": [
+        "p53"
+      ],
+      "page_url": "p53/metric-the-twist.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Metric%20The%20Twist%20Grow%20Up%20and%20Blow%20Away",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/the-twist/1108657631?i=1108658090&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/metric-the-twist.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 157778,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#1ab4e4",
+        "secondary": "#fab31e",
+        "field": "#1f5b7e",
+        "field_soft": "#727c5a",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#1ab3e5",
+        "edge_right": "#23132b",
+        "edge_bottom": "#24122a",
+        "edge_left": "#fab31e",
+        "surface": "#0e2f3d",
+        "soft": "#71d1ee",
+        "ink": "#f8f5ef",
+        "glow": "#68b49f",
+        "light_surface": "#95d7ec",
+        "light_surface_2": "#e0c48a",
+        "dark_surface": "#114c61",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#ace2f3",
+        "control_hover": "#8ddaf2",
+        "control_ink": "#1f1420",
+        "edge": "#5ac9ec",
+        "focus": "#1f1420"
+      },
+      "p53_order": 11,
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/83/cd/9f/83cd9f70-b422-07be-dcdb-34b5945ba2b9/mzaf_5593279353334142707.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-92320d5c5fa3df763f9b",
+      "slug": "mitski-shouldve-been-me",
+      "artist": "Mitski",
+      "track": "Should've Been Me",
+      "album": "Laurel Hell",
+      "tags": [
+        "p53"
+      ],
+      "page_url": "p53/mitski-shouldve-been-me.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Mitski%20Should've%20Been%20Me%20Laurel%20Hell",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/shouldve-been-me/1589295663?i=1589296190&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/mitski-shouldve-been-me.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 95742,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#ac222a",
+        "secondary": "#4b2925",
+        "field": "#581a1e",
+        "field_soft": "#532021",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#0b0b0b",
+        "edge_right": "#332423",
+        "edge_bottom": "#141414",
+        "edge_left": "#030303",
+        "surface": "#2e0f14",
+        "soft": "#cc767b",
+        "ink": "#f8f5ef",
+        "glow": "#8a2428",
+        "light_surface": "#da9ea1",
+        "light_surface_2": "#b0a19f",
+        "dark_surface": "#49141a",
+        "light_ink": "#1f1420",
+        "section_ink": "#f8f5ef",
+        "dark_ink": "#f8f5ef",
+        "control": "#e1afb2",
+        "control_hover": "#d69195",
+        "control_ink": "#1f1420",
+        "edge": "#c36066",
+        "focus": "#f8f5ef"
+      },
+      "p53_order": 12,
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/15/a5/5b/15a55bd5-e927-feba-8f01-a751dfa83eac/mzaf_9165820856603546552.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-889cc54187e1b3a786e1",
+      "slug": "asap-rocky-holy-ghost-feat-joe-fox",
+      "artist": "A$AP Rocky",
+      "track": "Holy Ghost (feat. Joe Fox)",
+      "album": "AT.LONG.LAST.A$AP",
+      "tags": [
+        "p53"
+      ],
+      "page_url": "p53/asap-rocky-holy-ghost-feat-joe-fox.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/A%24AP%20Rocky%20Holy%20Ghost%20(feat.%20Joe%20Fox)%20AT.LONG.LAST.A%24AP",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/holy-ghost-feat-joe-fox/994721471?i=994721473&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/asap-rocky-holy-ghost-feat-joe-fox.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 141413,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#e3e3e3",
+        "secondary": "#040304",
+        "field": "#6d6d6d",
+        "field_soft": "#454545",
+        "field_ink": "#f8f5ef",
+        "edge_top": "#1c1c1b",
+        "edge_right": "#1d1c1b",
+        "edge_bottom": "#040404",
+        "edge_left": "#e3e3e3",
+        "surface": "#3a3a3d",
+        "soft": "#eeeeee",
+        "ink": "#f8f5ef",
+        "glow": "#959595",
+        "light_surface": "#c6c6c6",
+        "light_surface_2": "#919091",
+        "dark_surface": "#5e5e60",
+        "light_ink": "#1f1420",
+        "section_ink": "#1f1420",
+        "dark_ink": "#f8f5ef",
+        "control": "#d4d4d4",
+        "control_hover": "#cacaca",
+        "control_ink": "#1f1420",
+        "edge": "#ebebeb",
+        "focus": "#1f1420"
+      },
+      "p53_order": 13,
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c7/c4/58/c7c45884-2dd0-32f8-57b4-995b3faa607d/mzaf_8304114426056011689.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-984b20506ec37e1bfd98",
+      "slug": "emily-haines-the-soft-skeleton-doctor-blind",
+      "artist": "Emily Haines & The Soft Skeleton",
+      "track": "Doctor Blind",
+      "album": "Knives Don't Have Your Back",
+      "tags": [
+        "p53"
+      ],
+      "page_url": "p53/emily-haines-the-soft-skeleton-doctor-blind.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Emily%20Haines%20%26%20The%20Soft%20Skeleton%20Doctor%20Blind%20Knives%20Don't%20Have%20Your%20Back",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/doctor-blind/1107263443?i=1107263457&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/emily-haines-the-soft-skeleton-doctor-blind.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 72290,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#bb9b6a",
+        "secondary": "#4d3e2a",
+        "field": "#bb9b6a",
+        "field_soft": "#917852",
+        "field_ink": "#1f1420",
+        "edge_top": "#bb9b6a",
+        "edge_right": "#bb9b6a",
+        "edge_bottom": "#bb9b6a",
+        "edge_left": "#bb9b6a",
+        "surface": "#312a22",
+        "soft": "#d5c1a3",
+        "ink": "#f8f5ef",
+        "glow": "#957a54",
+        "light_surface": "#d1c4b0",
+        "light_surface_2": "#b1aaa1",
+        "dark_surface": "#4f4232",
+        "light_ink": "#1f1420",
+        "section_ink": "#1f1420",
+        "dark_ink": "#f8f5ef",
+        "control": "#ded3c1",
+        "control_hover": "#d8c8b1",
+        "control_ink": "#1f1420",
+        "edge": "#ceb794",
+        "focus": "#1f1420"
+      },
+      "p53_order": 14,
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/fc/cb/ab/fccbab76-dbe2-4c7e-6587-452e35ed6b9d/mzaf_17299259553754440705.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-dfdc9ad0da83c56dff64",
+      "slug": "phantogram-running-through-colors",
+      "artist": "Phantogram",
+      "track": "Running Through Colors",
+      "album": "Memory Of A Day (Deluxe)",
+      "tags": [
+        "p53"
+      ],
+      "page_url": "p53/phantogram-running-through-colors.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Phantogram%20Running%20Through%20Colors%20Memory%20Of%20A%20Day%20(Deluxe)",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/us/album/running-through-colors/1844778411?i=1844778422&uo=4",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/phantogram-running-through-colors.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 107463,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#0a9b73",
+        "secondary": "#d40a1c",
+        "field": "#0a8e67",
+        "field_soft": "#575c4b",
+        "field_ink": "#1f1420",
+        "edge_top": "#930a3c",
+        "edge_right": "#0a9b73",
+        "edge_bottom": "#0a835c",
+        "edge_left": "#0a8b64",
+        "surface": "#0a2a24",
+        "soft": "#67c1a8",
+        "ink": "#f8f5ef",
+        "glow": "#516855",
+        "light_surface": "#93d3c1",
+        "light_surface_2": "#ec939b",
+        "dark_surface": "#0b4236",
+        "light_ink": "#1f1420",
+        "section_ink": "#1f1420",
+        "dark_ink": "#f8f5ef",
+        "control": "#a7dbcd",
+        "control_hover": "#85cdb9",
+        "control_ink": "#1f1420",
+        "edge": "#4fb79a",
+        "focus": "#1f1420"
+      },
+      "p53_order": 15,
+      "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6d/5a/7d/6d5a7d30-561b-b670-ad6f-d61450fd22fb/mzaf_84453438360719891.plus.aac.p.m4a"
+    },
+    {
+      "signal_id": "sig-c96186d66c941a58cfc0",
+      "slug": "emily-haines-the-soft-skeleton-minefield-of-memory",
+      "artist": "Emily Haines & The Soft Skeleton",
+      "track": "Minefield of Memory",
+      "album": "Choir of the Mind",
+      "tags": [
+        "p53"
+      ],
+      "page_url": "p53/emily-haines-the-soft-skeleton-minefield-of-memory.html",
+      "links": {
+        "spotify": {
+          "url": "https://open.spotify.com/search/Emily%20Haines%20%26%20The%20Soft%20Skeleton%20Minefield%20of%20Memory%20Choir%20of%20the%20Mind",
+          "kind": "search"
+        },
+        "apple": {
+          "url": "https://music.apple.com/tr/album/minefield-of-memory/1254594996?i=1254595454&ls",
+          "kind": "canonical"
+        }
+      },
+      "cover": {
+        "path": "covers/emily-haines-the-soft-skeleton-minefield-of-memory.jpg",
+        "exists": true,
+        "valid": true,
+        "width": 600,
+        "height": 600,
+        "bytes": 77780,
+        "quality": "usable-low-resolution"
+      },
+      "palette": {
+        "primary": "#d5a494",
+        "secondary": "#0a3bb4",
+        "field": "#cc9885",
+        "field_soft": "#827597",
+        "field_ink": "#1f1420",
+        "edge_top": "#d5a494",
+        "edge_right": "#c4917d",
+        "edge_bottom": "#c48e7a",
+        "edge_left": "#d4a393",
+        "surface": "#372c2b",
+        "soft": "#e5c7bd",
+        "ink": "#f8f5ef",
+        "glow": "#8e7f9f",
+        "light_surface": "#d5c1bb",
+        "light_surface_2": "#93a9de",
+        "dark_surface": "#584642",
+        "light_ink": "#1f1420",
+        "section_ink": "#1f1420",
+        "dark_ink": "#f8f5ef",
+        "control": "#e0d0ca",
+        "control_hover": "#dbc4bd",
+        "control_ink": "#1f1420",
+        "edge": "#e1bdb2",
+        "focus": "#1f1420"
+      },
+      "p53_order": 16
+    }
+  ]
+}
