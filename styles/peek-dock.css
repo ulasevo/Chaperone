@@ -1,0 +1,667 @@
+/*
+ * Persistent 52px Bottom-Rail PEEK Dock + M3E Expressive Connected 3-Piece Social Bar.
+ * - #peek-dock sits tucked bottom-left (52px pill with 1-tap Play/Pause/Replay progress ring
+ *   + › expand tab) whenever ANY track is active, tinted in the active track's oklab palette.
+ * - Expanding #peek-dock morphs horizontally at the exact same 52px height into a clean,
+ *   de-encircled scrubber bar (tonal Play/Pause, track + scrubber, borderless Like / ‹ / ✕)
+ *   and smoothly yields #room-bottom-bar on Song Rooms and lifts #wnt-dock on mobile Home.
+ * - #room-bottom-bar renders 3 connected pieces of one continuous 52px M3E bar (Like · Share · Wrap).
+ * Flat M3E oklab tonal surfaces, zero linear-gradient, separate allow-discrete.
+ */
+
+#peek-dock.peek-dock {
+  --peek-seed: var(--art-primary, var(--accent, #7c8ca8));
+  --peek-bg: color-mix(in oklab, var(--peek-seed) 13%, #121117);
+  --peek-ink: color-mix(in oklab, var(--peek-seed) 44%, #ffffff);
+  --peek-muted: color-mix(in oklab, var(--peek-ink) 88%, transparent);
+  --peek-accent: color-mix(in oklab, var(--peek-seed) 44%, #ffffff);
+  --peek-on-accent: color-mix(in oklab, var(--peek-seed) 18%, #0d0c11);
+  --peek-container: color-mix(in oklab, var(--peek-seed) 36%, #1c1926);
+  --peek-on-container: color-mix(in oklab, var(--peek-seed) 14%, #ffffff);
+  --peek-border: color-mix(in oklab, var(--peek-seed) 26%, #b2b5c0);
+  --peek-track: color-mix(in oklab, var(--peek-ink) 66%, var(--peek-bg));
+
+  position: fixed;
+  left: calc(16px + env(safe-area-inset-left, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  right: auto;
+  z-index: var(--z-dock, 95);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  min-height: 52px;
+  gap: 0;
+  padding: 0 4px 0 3px;
+  border-radius: 26px;
+  border: 1px solid var(--peek-border);
+  background: var(--peek-bg);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.26);
+  font-family: var(--gsi-ui-font, "Space Grotesk", system-ui, sans-serif);
+  color: var(--peek-ink);
+  touch-action: pan-y;
+
+  opacity: 0;
+  translate: 0 14px;
+  transition:
+    width var(--dur-smooth, 280ms) var(--ease-spring, cubic-bezier(0.34, 1.32, 0.64, 1)),
+    opacity var(--dur-base, 200ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    translate var(--dur-smooth, 280ms) var(--ease-spring, cubic-bezier(0.34, 1.32, 0.64, 1)),
+    background-color var(--m3e-dur-effects, 150ms) ease,
+    border-color var(--m3e-dur-effects, 150ms) ease,
+    display var(--dur-base, 200ms);
+  transition-behavior: allow-discrete;
+}
+
+:root[data-gsi-theme="light"] #peek-dock.peek-dock {
+  --peek-bg: color-mix(in oklab, var(--peek-seed) 10%, #f7f4f8);
+  --peek-ink: color-mix(in oklab, var(--peek-seed) 42%, #18121c);
+  --peek-muted: color-mix(in oklab, var(--peek-ink) 88%, transparent);
+  --peek-accent: color-mix(in oklab, var(--peek-seed) 42%, #18121c);
+  --peek-on-accent: color-mix(in oklab, var(--peek-seed) 8%, #ffffff);
+  --peek-container: color-mix(in oklab, var(--peek-seed) 30%, #efe7f4);
+  --peek-on-container: color-mix(in oklab, var(--peek-seed) 34%, #120c16);
+  --peek-border: color-mix(in oklab, var(--peek-seed) 28%, #57505e);
+  --peek-track: color-mix(in oklab, var(--peek-ink) 66%, var(--peek-bg));
+  box-shadow: 0 8px 22px rgba(24, 16, 32, 0.14);
+}
+
+#peek-dock.peek-dock[hidden] {
+  display: none;
+}
+
+#peek-dock.peek-dock.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@starting-style {
+  #peek-dock.peek-dock.is-visible {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+/* Tucked state (bottom-left 52px pill: progress ring + › expand tab) */
+#peek-dock[data-expanded="false"] .peek-dock__toggle,
+#peek-dock[data-expanded="false"] .peek-dock__main,
+#peek-dock[data-expanded="false"] .peek-dock__actions {
+  display: none;
+}
+
+#peek-dock[data-expanded="true"] .peek-dock__tucked-btn,
+#peek-dock[data-expanded="true"] .peek-dock__expand {
+  display: none;
+}
+
+#peek-dock .peek-dock__tucked-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--peek-ink);
+  font: 800 13px/1 var(--gsi-ui-font, "Space Grotesk", sans-serif);
+  cursor: pointer;
+}
+
+#peek-dock .peek-dock__tucked-btn:focus-visible {
+  outline: 2px solid var(--peek-accent);
+  outline-offset: 2px;
+}
+
+#peek-dock .peek-dock__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+#peek-dock .peek-dock__ring-track {
+  fill: none;
+  stroke: color-mix(in oklab, var(--peek-track) 55%, transparent);
+  stroke-width: 2.6;
+}
+
+#peek-dock .peek-dock__ring-fill {
+  fill: none;
+  stroke: var(--peek-accent);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 140ms linear;
+}
+
+#peek-dock .peek-dock__tucked-icon {
+  position: relative;
+  z-index: 1;
+  line-height: 1;
+}
+
+#peek-dock .peek-dock__expand {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 42px;
+  flex: 0 0 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--peek-ink);
+  cursor: pointer;
+  transition:
+    background-color var(--m3e-dur-effects, 150ms) ease,
+    color var(--m3e-dur-effects, 150ms) ease;
+}
+
+#peek-dock .peek-dock__expand:focus-visible {
+  outline: 2px solid var(--peek-accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #peek-dock .peek-dock__expand:hover {
+    background: var(--peek-container);
+    color: var(--peek-on-container);
+  }
+}
+
+/* Expanded horizontal scrubber bar (exact same 52px height, zero inner rings) */
+#peek-dock.peek-dock[data-expanded="true"] {
+  width: min(440px, calc(100vw - 156px));
+  height: 52px;
+  min-height: 52px;
+  padding: 0 8px 0 6px;
+  gap: 8px;
+  border-radius: 26px;
+}
+
+#peek-dock .peek-dock__toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--peek-container);
+  color: var(--peek-on-container);
+  font: 800 12px/1 var(--gsi-ui-font, "Space Grotesk", sans-serif);
+  cursor: pointer;
+  transition:
+    border-radius var(--m3e-dur-morph, 260ms) var(--m3e-spring-spatial, cubic-bezier(0.34, 1.32, 0.64, 1)),
+    transform var(--m3e-dur-morph, 260ms) var(--m3e-spring-spatial, cubic-bezier(0.34, 1.32, 0.64, 1)),
+    background-color var(--m3e-dur-effects, 150ms) ease,
+    color var(--m3e-dur-effects, 150ms) ease;
+}
+
+#peek-dock .peek-dock__toggle[aria-pressed="true"] {
+  background: var(--peek-accent);
+  color: var(--peek-on-accent);
+  border-radius: var(--m3e-shape-active, 12px);
+}
+
+#peek-dock .peek-dock__like,
+#peek-dock .peek-dock__collapse,
+#peek-dock .peek-dock__close {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--peek-ink);
+  font: 800 12px/1 var(--gsi-ui-font, "Space Grotesk", sans-serif);
+  cursor: pointer;
+  transition:
+    border-radius var(--m3e-dur-morph, 260ms) var(--m3e-spring-spatial, cubic-bezier(0.34, 1.32, 0.64, 1)),
+    transform var(--m3e-dur-morph, 260ms) var(--m3e-spring-spatial, cubic-bezier(0.34, 1.32, 0.64, 1)),
+    background-color var(--m3e-dur-effects, 150ms) ease,
+    color var(--m3e-dur-effects, 150ms) ease;
+}
+
+#peek-dock .peek-dock__like[aria-pressed="true"] {
+  color: var(--peek-accent);
+  background: transparent;
+}
+
+#peek-dock .peek-dock__toggle:focus-visible,
+#peek-dock .peek-dock__like:focus-visible,
+#peek-dock .peek-dock__collapse:focus-visible,
+#peek-dock .peek-dock__close:focus-visible {
+  outline: 2px solid var(--peek-accent);
+  outline-offset: 2px;
+  background: var(--peek-container);
+  color: var(--peek-on-container);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #peek-dock .peek-dock__toggle:not([aria-pressed="true"]):hover {
+    background: var(--peek-accent);
+    color: var(--peek-on-accent);
+  }
+  #peek-dock .peek-dock__like:hover,
+  #peek-dock .peek-dock__collapse:hover,
+  #peek-dock .peek-dock__close:hover {
+    background: var(--peek-container);
+    color: var(--peek-on-container);
+  }
+}
+
+#peek-dock .peek-dock__toggle:active,
+#peek-dock .peek-dock__like:active,
+#peek-dock .peek-dock__collapse:active,
+#peek-dock .peek-dock__close:active {
+  background: var(--peek-accent);
+  color: var(--peek-on-accent);
+  border-radius: var(--m3e-shape-pressed, 10px);
+  transform: scale(0.92);
+  transition-duration: var(--m3e-dur-morph-press, 110ms);
+}
+
+#peek-dock .peek-dock__like svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+#peek-dock .peek-dock__like[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+#peek-dock .peek-dock__like[hidden] {
+  display: none;
+}
+
+#peek-dock .peek-dock__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+
+#peek-dock .peek-dock__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#peek-dock .peek-dock__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+#peek-dock .peek-dock__title-btn {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--peek-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+#peek-dock .peek-dock__title-btn:focus-visible {
+  outline: 2px solid var(--peek-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+#peek-dock .peek-dock__title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+#peek-dock .peek-dock__time {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--peek-muted);
+  white-space: nowrap;
+}
+
+#peek-dock .peek-dock__scrubber-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 16px;
+}
+
+#peek-dock .peek-dock__track {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 2;
+  height: 4px;
+  border-radius: 999px;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#peek-dock .peek-dock__fill {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--peek-accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+#peek-dock .peek-dock__scrubber {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  padding: 6px 0;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--peek-track);
+  background-clip: content-box;
+  appearance: none;
+  -webkit-appearance: none;
+  touch-action: pan-x;
+  cursor: pointer;
+}
+
+#peek-dock .peek-dock__scrubber:focus-visible {
+  outline: 2px solid var(--peek-accent);
+  outline-offset: 2px;
+}
+
+#peek-dock .peek-dock__scrubber::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+#peek-dock .peek-dock__scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--peek-accent);
+}
+
+#peek-dock .peek-dock__scrubber::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+#peek-dock .peek-dock__scrubber::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--peek-accent);
+}
+
+/* Song Room M3E Expressive Connected 3-Piece Bottom Bar (Like · Share · Wrap) */
+#room-bottom-bar.room-bottom-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  translate: -50% 0;
+  z-index: 94;
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  gap: 2px;
+  padding: 0;
+  border-radius: 26px;
+  border: 0;
+  background: transparent;
+  color: var(--m3e-on-surface, #f6f4f8);
+  box-shadow: none;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.24));
+  transition:
+    opacity var(--dur-base, 200ms) var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)),
+    translate var(--dur-smooth, 280ms) var(--ease-spring, cubic-bezier(0.34, 1.32, 0.64, 1)),
+    visibility var(--dur-base, 200ms);
+}
+
+:root[data-gsi-theme="light"] #room-bottom-bar.room-bottom-bar {
+  filter: drop-shadow(0 8px 18px rgba(24, 16, 32, 0.14));
+}
+
+/* High specificity overrides legacy #entry-share-trigger / #share-transmission / .heart-trigger* rules */
+:root[data-gsi-theme] body.art-room #room-bottom-bar.room-bottom-bar :is(.room-bar-btn, #heart-trigger, #entry-share-trigger, #share-transmission) {
+  position: static !important;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: auto;
+  min-width: 0;
+  height: 52px;
+  min-height: 52px;
+  padding: 0 18px;
+  margin: 0;
+  border-radius: 6px;
+  border: 1px solid var(--gsi-btn-border, var(--m3e-outline, color-mix(in oklab, var(--art-primary, #7c8ca8) 28%, #9b9ea8)));
+  background: var(--gsi-btn-bg, var(--m3e-surface-container-high, color-mix(in oklab, var(--art-primary, #7c8ca8) 18%, #17161e)));
+  color: var(--gsi-btn-ink, var(--m3e-primary, #f6f4f8));
+  font: 700 13px/1 var(--gsi-ui-font, "Space Grotesk", sans-serif);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  cursor: pointer;
+  transition:
+    border-radius var(--m3e-dur-morph, 260ms) var(--m3e-spring-spatial, cubic-bezier(0.34, 1.32, 0.64, 1)),
+    background-color var(--m3e-dur-effects, 150ms) ease,
+    border-color var(--m3e-dur-effects, 150ms) ease,
+    color var(--m3e-dur-effects, 150ms) ease;
+}
+
+:root[data-gsi-theme] body.art-room #room-bottom-bar.room-bottom-bar :is(.room-bar-btn, #heart-trigger, #entry-share-trigger, #share-transmission):first-child {
+  border-radius: 26px 6px 6px 26px;
+  padding-inline-start: 20px;
+}
+
+:root[data-gsi-theme] body.art-room #room-bottom-bar.room-bottom-bar :is(.room-bar-btn, #heart-trigger, #entry-share-trigger, #share-transmission):last-child {
+  border-radius: 6px 26px 26px 6px;
+  padding-inline-end: 20px;
+}
+
+:root[data-gsi-theme] body.art-room #room-bottom-bar.room-bottom-bar :is(.room-bar-btn svg, #heart-trigger .heart-svg) {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  display: block;
+}
+
+:root[data-gsi-theme] body.art-room #room-bottom-bar.room-bottom-bar #heart-trigger .heart-pulse-ring {
+  width: 36px;
+  height: 36px;
+}
+
+:root[data-gsi-theme] body.art-room #room-bottom-bar.room-bottom-bar :is(.room-bar-btn, #heart-trigger, #entry-share-trigger, #share-transmission):focus-visible {
+  outline: 2px solid var(--gsi-btn-hover-border, var(--m3e-primary));
+  outline-offset: 2px;
+  background: var(--gsi-btn-hover-bg, var(--m3e-primary-container));
+  color: var(--gsi-btn-hover-ink, var(--m3e-on-primary-container));
+  border-color: var(--gsi-btn-hover-border, var(--m3e-primary));
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-gsi-theme] body.art-room #room-bottom-bar.room-bottom-bar :is(.room-bar-btn, #heart-trigger, #entry-share-trigger, #share-transmission):not([aria-pressed="true"]):hover {
+    background: var(--gsi-btn-hover-bg, var(--m3e-primary-container));
+    color: var(--gsi-btn-hover-ink, var(--m3e-on-primary-container));
+    border-color: var(--gsi-btn-hover-border, var(--m3e-primary));
+    transform: none;
+  }
+}
+
+:root[data-gsi-theme] body.art-room #room-bottom-bar.room-bottom-bar :is(.room-bar-btn, #heart-trigger, #entry-share-trigger, #share-transmission):active {
+  background: var(--gsi-btn-active-bg, var(--m3e-primary));
+  color: var(--gsi-btn-active-ink, var(--m3e-on-primary));
+  border-color: var(--gsi-btn-active-border, var(--m3e-primary));
+  border-radius: 14px;
+  transform: none;
+  transition-duration: var(--m3e-dur-morph-press, 110ms);
+}
+
+:root[data-gsi-theme] body.art-room #room-bottom-bar.room-bottom-bar #heart-trigger.is-hearted {
+  background: var(--gsi-btn-active-bg, var(--m3e-primary));
+  color: var(--gsi-btn-active-ink, var(--m3e-on-primary));
+  border-color: var(--gsi-btn-active-border, var(--m3e-primary));
+  border-radius: 26px;
+}
+
+:root[data-gsi-theme] body.art-room #room-bottom-bar.room-bottom-bar #heart-trigger.is-hearted .heart-fill-path {
+  fill: currentColor;
+}
+
+:root[data-gsi-theme] body.art-room #room-bottom-bar.room-bottom-bar #heart-trigger.is-hearted .heart-svg {
+  filter: none;
+}
+
+/* Yield #room-bottom-bar cleanly whenever #peek-dock expands */
+body.has-peek-dock-expanded #room-bottom-bar.room-bottom-bar {
+  opacity: 0;
+  translate: -50% 16px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Bottom clearance across ALL rooms */
+body.entry-room .page,
+body.p53-transmission-room .p53-page,
+body.has-peek-dock .p53-landing,
+body.has-peek-dock main,
+body[data-view].has-peek-dock {
+  padding-bottom: calc(var(--space-dock-clear, 112px) + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 760px) {
+  #peek-dock.peek-dock {
+    left: calc(12px + env(safe-area-inset-left, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  #peek-dock.peek-dock[data-expanded="true"] {
+    width: min(440px, calc(100vw - 24px));
+    padding: 0 6px 0 6px;
+    gap: 6px;
+  }
+  #peek-dock .peek-dock__toggle {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+  #peek-dock .peek-dock__like,
+  #peek-dock .peek-dock__collapse,
+  #peek-dock .peek-dock__close {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+  #room-bottom-bar.room-bottom-bar {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  /* Lift WNT Bot on mobile Home ONLY when #peek-dock is expanded */
+  body[data-view].has-peek-dock-expanded #wnt-dock {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 640px) {
+  #peek-dock.peek-dock[data-expanded="false"] {
+    left: calc(10px + env(safe-area-inset-left, 0px));
+    padding: 0 2px;
+  }
+  #peek-dock .peek-dock__tucked-btn {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+  #peek-dock .peek-dock__expand {
+    width: 22px;
+    height: 40px;
+    flex-basis: 22px;
+  }
+  #room-bottom-bar.room-bottom-bar {
+    gap: 2px;
+    padding: 0;
+  }
+  :root[data-gsi-theme] body.art-room #room-bottom-bar.room-bottom-bar :is(.room-bar-btn, #heart-trigger, #entry-share-trigger, #share-transmission) {
+    padding: 0 11px;
+    gap: 4px;
+    font-size: 11.5px;
+  }
+  :root[data-gsi-theme] body.art-room #room-bottom-bar.room-bottom-bar :is(.room-bar-btn, #heart-trigger, #entry-share-trigger, #share-transmission):first-child {
+    padding-inline-start: 13px;
+  }
+  :root[data-gsi-theme] body.art-room #room-bottom-bar.room-bottom-bar :is(.room-bar-btn, #heart-trigger, #entry-share-trigger, #share-transmission):last-child {
+    padding-inline-end: 13px;
+  }
+  :root[data-gsi-theme] body.art-room #room-bottom-bar.room-bottom-bar :is(.room-bar-btn svg, #heart-trigger .heart-svg) {
+    width: 16px;
+    height: 16px;
+    flex-basis: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #peek-dock.peek-dock,
+  #peek-dock .peek-dock__ring-fill,
+  #peek-dock .peek-dock__expand,
+  #peek-dock .peek-dock__toggle,
+  #peek-dock .peek-dock__like,
+  #peek-dock .peek-dock__collapse,
+  #peek-dock .peek-dock__close,
+  #room-bottom-bar.room-bottom-bar,
+  :root[data-gsi-theme] body.art-room #room-bottom-bar.room-bottom-bar :is(.room-bar-btn, #heart-trigger, #entry-share-trigger, #share-transmission) {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  #peek-dock.peek-dock,
+  #room-bottom-bar.room-bottom-bar .room-bar-btn {
+    border: 2px solid ButtonText;
+    background: Canvas;
+    color: CanvasText;
+  }
+  #peek-dock .peek-dock__ring-fill {
+    stroke: Highlight;
+  }
+  #peek-dock .peek-dock__fill {
+    background: Highlight;
+  }
+}

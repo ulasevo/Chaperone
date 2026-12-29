@@ -1,0 +1,671 @@
+/*
+ * Chaperone Command Palette (<dialog id="gsi-command-dialog">).
+ * Flat Material 3 Expressive oklab surface across DIM/LIT themes and
+ * default/winter seasons. Uses @starting-style with separate
+ * transition-behavior: allow-discrete; and zero linear-gradient surfaces.
+ */
+
+.gsi-cmd-dialog {
+  --cmd-surface: color-mix(in oklab, var(--gsi-mode-control, #e7c4ff) 7%, #14131a);
+  --cmd-surface-high: color-mix(in oklab, var(--gsi-mode-control, #e7c4ff) 13%, #1a1822);
+  --cmd-surface-active: color-mix(in oklab, var(--gsi-mode-control, #e7c4ff) 22%, #1e1b28);
+  --cmd-ink: #f6f2ec;
+  --cmd-muted: color-mix(in oklab, #f6f2ec 74%, transparent);
+  --cmd-line: color-mix(in oklab, var(--gsi-mode-control, #e7c4ff) 24%, rgba(255, 255, 255, 0.18));
+  --cmd-header-line: color-mix(in oklab, var(--gsi-mode-control, #e7c4ff) 28%, rgba(246, 242, 236, 0.52));
+  --cmd-accent: var(--gsi-mode-control, #e7c4ff);
+  --cmd-accent-text: var(--gsi-mode-control, #e7c4ff);
+  --cmd-on-accent: var(--gsi-mode-control-ink, #211326);
+  --cmd-backdrop: rgba(6, 6, 10, 0.68);
+
+  position: fixed;
+  z-index: var(--z-modal, 120);
+  box-sizing: border-box;
+  width: min(640px, calc(100vw - 32px));
+  max-width: calc(100vw - 20px);
+  max-height: min(76vh, 620px);
+  margin: clamp(40px, 10vh, 96px) auto auto;
+  padding: 0;
+  border: 1px solid var(--cmd-line);
+  border-radius: 20px;
+  background: var(--cmd-surface);
+  color: var(--cmd-ink);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+  overflow: hidden;
+  font-family: var(--gsi-ui-font, "Space Grotesk", system-ui, sans-serif);
+  opacity: 0;
+  transform: translateY(-10px) scale(0.98);
+  transition:
+    opacity var(--dur-fast, 140ms) var(--ease-exit, cubic-bezier(0.4, 0, 1, 1)),
+    transform var(--dur-fast, 140ms) var(--ease-exit, cubic-bezier(0.4, 0, 1, 1)),
+    overlay var(--dur-fast, 140ms) var(--ease-exit, cubic-bezier(0.4, 0, 1, 1)),
+    display var(--dur-fast, 140ms) var(--ease-exit, cubic-bezier(0.4, 0, 1, 1));
+  transition-behavior: allow-discrete;
+}
+
+.gsi-cmd-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity var(--dur-base, 200ms) var(--m3e-spring-effects, cubic-bezier(0.23, 1, 0.32, 1)),
+    transform var(--m3e-dur-morph, 260ms) var(--m3e-spring-spatial, cubic-bezier(0.34, 1.32, 0.64, 1)),
+    overlay var(--dur-base, 200ms) var(--m3e-spring-effects, cubic-bezier(0.23, 1, 0.32, 1)),
+    display var(--dur-base, 200ms) var(--m3e-spring-effects, cubic-bezier(0.23, 1, 0.32, 1));
+  transition-behavior: allow-discrete;
+}
+
+@starting-style {
+  .gsi-cmd-dialog[open] {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+}
+
+.gsi-cmd-dialog::backdrop {
+  background: rgba(0, 0, 0, 0);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  transition:
+    background-color var(--dur-fast, 140ms) ease,
+    backdrop-filter var(--dur-fast, 140ms) ease,
+    overlay var(--dur-fast, 140ms) ease,
+    display var(--dur-fast, 140ms) ease;
+  transition-behavior: allow-discrete;
+}
+
+.gsi-cmd-dialog[open]::backdrop {
+  background: var(--cmd-backdrop);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition:
+    background-color var(--dur-base, 200ms) ease,
+    backdrop-filter var(--dur-base, 200ms) ease,
+    overlay var(--dur-base, 200ms) ease,
+    display var(--dur-base, 200ms) ease;
+  transition-behavior: allow-discrete;
+}
+
+@starting-style {
+  .gsi-cmd-dialog[open]::backdrop {
+    background: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+  }
+}
+
+/* Light (LIT) theme palette tokens */
+:root[data-gsi-theme="light"] .gsi-cmd-dialog {
+  --cmd-surface: color-mix(in oklab, var(--gsi-mode-control, #8c5de8) 5%, #fbf8f5);
+  --cmd-surface-high: color-mix(in oklab, var(--gsi-mode-control, #8c5de8) 10%, #f3eef5);
+  --cmd-surface-active: color-mix(in oklab, var(--gsi-mode-control, #8c5de8) 19%, #eee7f6);
+  --cmd-ink: #1e1522;
+  --cmd-muted: color-mix(in oklab, #1e1522 76%, transparent);
+  --cmd-line: color-mix(in oklab, var(--gsi-mode-control, #8c5de8) 26%, rgba(30, 21, 34, 0.22));
+  --cmd-header-line: color-mix(in oklab, var(--gsi-mode-control, #8c5de8) 32%, #5c4d63);
+  --cmd-accent: var(--gsi-mode-control, #8c5de8);
+  --cmd-accent-text: color-mix(in oklab, var(--gsi-mode-control, #8c5de8) 62%, #1e1522);
+  --cmd-on-accent: var(--gsi-mode-control-ink, #fffafc);
+  --cmd-backdrop: rgba(24, 18, 30, 0.42);
+  box-shadow: 0 24px 56px rgba(36, 22, 48, 0.22);
+}
+
+/* Winter season tonal adjustments */
+html[data-season="winter"] .gsi-cmd-dialog {
+  --cmd-surface: color-mix(in oklab, #93c5fd 9%, #0e1421);
+  --cmd-surface-high: color-mix(in oklab, #93c5fd 15%, #131c2e);
+  --cmd-surface-active: color-mix(in oklab, #93c5fd 24%, #182338);
+  --cmd-line: var(--season-border-frost, rgba(196, 228, 255, 0.48));
+  --cmd-header-line: color-mix(in oklab, #93c5fd 38%, rgba(226, 240, 255, 0.56));
+}
+
+html[data-season="winter"][data-gsi-theme="light"] .gsi-cmd-dialog {
+  --cmd-surface: color-mix(in oklab, #93c5fd 10%, #f7fafe);
+  --cmd-surface-high: color-mix(in oklab, #93c5fd 17%, #eef4fb);
+  --cmd-surface-active: color-mix(in oklab, #93c5fd 25%, #e6f0fa);
+  --cmd-line: var(--season-border-frost, rgba(45, 62, 86, 0.62));
+  --cmd-header-line: color-mix(in oklab, #475569 52%, #334155);
+  --cmd-accent-text: color-mix(in oklab, var(--gsi-mode-control, #8c5de8) 60%, #162033);
+}
+
+.gsi-cmd-surface {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-height: inherit;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.gsi-cmd-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.gsi-cmd-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px 14px 18px;
+  border-bottom: 1.5px solid var(--cmd-header-line);
+  background: var(--cmd-surface-high);
+  flex-shrink: 0;
+  transition: border-color var(--m3e-dur-effects, 150ms) ease;
+}
+
+.gsi-cmd-header:focus-within {
+  border-bottom-color: var(--cmd-accent-text);
+}
+
+.gsi-cmd-search-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cmd-accent-text);
+  flex-shrink: 0;
+}
+
+.gsi-cmd-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cmd-ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  outline: none;
+}
+
+.gsi-cmd-input::placeholder {
+  color: var(--cmd-muted);
+}
+
+.gsi-cmd-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.gsi-cmd-clear {
+  flex-shrink: 0;
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid var(--cmd-line);
+  border-radius: var(--m3e-shape-pill, 22px);
+  background: var(--cmd-surface);
+  color: var(--cmd-muted);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color var(--m3e-dur-effects, 150ms) ease,
+    background-color var(--m3e-dur-effects, 150ms) ease,
+    border-color var(--m3e-dur-effects, 150ms) ease,
+    border-radius var(--m3e-dur-morph, 260ms) var(--m3e-spring-spatial, cubic-bezier(0.34, 1.32, 0.64, 1));
+}
+
+.gsi-cmd-clear:focus-visible {
+  outline: 2px solid var(--cmd-accent);
+  outline-offset: 2px;
+  color: var(--cmd-ink);
+  border-color: var(--cmd-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gsi-cmd-clear:hover {
+    color: var(--cmd-ink);
+    border-color: var(--cmd-accent);
+    background: var(--cmd-surface-active);
+  }
+}
+
+.gsi-cmd-clear:active {
+  border-radius: var(--m3e-shape-pressed, 10px);
+}
+
+.gsi-cmd-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  padding: 0;
+  border: 1px solid var(--cmd-line);
+  border-radius: var(--m3e-shape-pill, 22px);
+  background: var(--cmd-surface);
+  color: var(--cmd-muted);
+  cursor: pointer;
+  transition:
+    color var(--m3e-dur-effects, 150ms) ease,
+    background-color var(--m3e-dur-effects, 150ms) ease,
+    border-color var(--m3e-dur-effects, 150ms) ease,
+    border-radius var(--m3e-dur-morph, 260ms) var(--m3e-spring-spatial, cubic-bezier(0.34, 1.32, 0.64, 1)),
+    transform var(--m3e-dur-morph, 260ms) var(--m3e-spring-spatial, cubic-bezier(0.34, 1.32, 0.64, 1));
+}
+
+.gsi-cmd-close:focus-visible {
+  outline: 2px solid var(--cmd-accent);
+  outline-offset: 2px;
+  color: var(--cmd-ink);
+  border-color: var(--cmd-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gsi-cmd-close:hover {
+    color: var(--cmd-ink);
+    border-color: var(--cmd-accent);
+    background: var(--cmd-surface-active);
+  }
+}
+
+.gsi-cmd-close:active {
+  border-radius: var(--m3e-shape-pressed, 10px);
+  transform: scale(0.94);
+}
+
+.gsi-cmd-results {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--cmd-accent) 34%, transparent) transparent;
+}
+
+.gsi-cmd-results::-webkit-scrollbar {
+  width: 6px;
+}
+
+.gsi-cmd-results::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gsi-cmd-results::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--cmd-accent) 32%, transparent);
+  border-radius: var(--m3e-shape-pill, 22px);
+}
+
+.gsi-cmd-results::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--cmd-accent) 54%, transparent);
+}
+
+.gsi-cmd-results::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.gsi-cmd-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.gsi-cmd-group-label {
+  padding: 4px 8px 2px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cmd-accent-text);
+}
+
+.gsi-cmd-item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--cmd-ink);
+  text-decoration: none;
+  min-width: 0;
+  box-sizing: border-box;
+  transition:
+    background-color var(--m3e-dur-effects, 150ms) ease,
+    border-color var(--m3e-dur-effects, 150ms) ease;
+}
+
+.gsi-cmd-item.is-active,
+.gsi-cmd-item[aria-selected="true"] {
+  background: var(--cmd-surface-active);
+  border-color: color-mix(in oklab, var(--cmd-item-accent, var(--cmd-accent)) 52%, var(--cmd-line));
+}
+
+.gsi-cmd-item:focus-visible {
+  outline: 2px solid var(--cmd-accent);
+  outline-offset: -2px;
+}
+
+.gsi-cmd-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+  border: 1px solid var(--cmd-line);
+  background: var(--cmd-surface-high);
+}
+
+.gsi-cmd-item--artist .gsi-cmd-thumb {
+  border-radius: 999px;
+  object-position: center 20%;
+}
+
+.gsi-cmd-monogram {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--cmd-line);
+  background: var(--cmd-surface-high);
+  color: var(--cmd-accent-text);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.gsi-cmd-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gsi-cmd-item-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--cmd-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gsi-cmd-item-meta {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--cmd-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gsi-cmd-item.is-active .gsi-cmd-item-meta,
+.gsi-cmd-item[aria-selected="true"] .gsi-cmd-item-meta {
+  color: color-mix(in oklab, var(--cmd-ink) 86%, transparent);
+}
+
+.gsi-cmd-item-excerpt {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: color-mix(in oklab, var(--cmd-ink) 78%, transparent);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gsi-cmd-item-badge {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: var(--m3e-shape-pill, 22px);
+  border: 1px solid var(--cmd-line);
+  background: var(--cmd-surface-high);
+  color: var(--cmd-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.gsi-cmd-item.is-active .gsi-cmd-item-badge,
+.gsi-cmd-item[aria-selected="true"] .gsi-cmd-item-badge {
+  border-color: color-mix(in oklab, var(--cmd-accent) 44%, var(--cmd-line));
+  color: var(--cmd-ink);
+}
+
+.gsi-cmd-item-arrow {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cmd-muted);
+  transition: transform var(--m3e-dur-morph, 260ms) var(--m3e-spring-spatial, cubic-bezier(0.34, 1.32, 0.64, 1)), color var(--m3e-dur-effects, 150ms) ease;
+}
+
+.gsi-cmd-item.is-active .gsi-cmd-item-arrow,
+.gsi-cmd-item[aria-selected="true"] .gsi-cmd-item-arrow {
+  color: var(--cmd-accent-text);
+  transform: translate(2px, -2px);
+}
+
+.gsi-cmd-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--cmd-muted);
+}
+
+.gsi-cmd-empty p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cmd-ink);
+}
+
+.gsi-cmd-empty small {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--cmd-muted);
+}
+
+.gsi-cmd-retry {
+  margin-top: 4px;
+  min-height: 36px;
+  padding: 7px 16px;
+  border: 1px solid var(--cmd-line);
+  border-radius: var(--m3e-shape-pill, 22px);
+  background: var(--cmd-surface-high);
+  color: var(--cmd-ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.gsi-cmd-retry:focus-visible {
+  outline: 2px solid var(--cmd-accent);
+  outline-offset: 2px;
+}
+
+.gsi-cmd-shuffle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 30px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid color-mix(in oklab, var(--cmd-accent) 44%, var(--cmd-line));
+  border-radius: var(--m3e-shape-pill, 22px);
+  background: color-mix(in oklab, var(--cmd-accent) 16%, var(--cmd-surface));
+  color: var(--cmd-ink);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-radius var(--m3e-dur-morph, 260ms) var(--m3e-spring-spatial, cubic-bezier(0.34, 1.32, 0.64, 1)),
+    transform var(--m3e-dur-morph, 260ms) var(--m3e-spring-spatial, cubic-bezier(0.34, 1.32, 0.64, 1)),
+    background-color var(--m3e-dur-effects, 150ms) ease,
+    color var(--m3e-dur-effects, 150ms) ease,
+    border-color var(--m3e-dur-effects, 150ms) ease;
+}
+
+.gsi-cmd-shuffle:focus-visible {
+  outline: 2px solid var(--cmd-accent);
+  outline-offset: 2px;
+  background: var(--cmd-accent);
+  color: var(--cmd-on-accent);
+  border-color: var(--cmd-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gsi-cmd-shuffle:hover {
+    background: var(--cmd-accent);
+    color: var(--cmd-on-accent);
+    border-color: var(--cmd-accent);
+    transform: translateY(-1px);
+  }
+}
+
+.gsi-cmd-shuffle:active {
+  border-radius: var(--m3e-shape-pressed, 10px);
+  background: var(--cmd-accent);
+  color: var(--cmd-on-accent);
+  border-color: var(--cmd-accent);
+  transform: scale(0.97);
+}
+
+@media (max-width: 560px) {
+  .gsi-cmd-dialog {
+    width: calc(100vw - 20px);
+    max-width: calc(100vw - 20px);
+    max-height: min(82dvh, 620px);
+    margin: calc(16px + env(safe-area-inset-top, 0px)) auto auto;
+    border-radius: 18px;
+  }
+
+  .gsi-cmd-header {
+    padding: 12px 12px 12px 14px;
+    gap: 7px;
+  }
+
+  .gsi-cmd-clear {
+    padding: 4px 8px;
+  }
+
+  .gsi-cmd-shuffle {
+    padding: 0 10px;
+  }
+
+  .gsi-cmd-results {
+    padding: 8px 8px 12px;
+  }
+
+  .gsi-cmd-item {
+    grid-template-columns: 36px minmax(0, 1fr) auto auto;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .gsi-cmd-thumb,
+  .gsi-cmd-monogram {
+    width: 36px;
+    height: 36px;
+  }
+
+  .gsi-cmd-item-badge {
+    padding: 2px 7px;
+    font-size: 9.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gsi-cmd-dialog,
+  .gsi-cmd-dialog[open] {
+    transform: none;
+    transition: opacity 120ms ease, overlay 120ms ease, display 120ms ease;
+    transition-behavior: allow-discrete;
+  }
+
+  @starting-style {
+    .gsi-cmd-dialog[open] {
+      opacity: 0;
+      transform: none;
+    }
+  }
+
+  .gsi-cmd-dialog::backdrop,
+  .gsi-cmd-dialog[open]::backdrop {
+    transition: background-color 120ms ease, overlay 120ms ease, display 120ms ease;
+    transition-behavior: allow-discrete;
+  }
+
+  .gsi-cmd-clear,
+  .gsi-cmd-close,
+  .gsi-cmd-item,
+  .gsi-cmd-item-arrow,
+  .gsi-cmd-shuffle {
+    transition-property: color, background-color, border-color, opacity;
+    transition-duration: 120ms;
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .gsi-cmd-dialog {
+    border: 2px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  .gsi-cmd-header {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+
+  .gsi-cmd-item.is-active,
+  .gsi-cmd-item[aria-selected="true"] {
+    outline: 2px solid Highlight;
+    border-color: Highlight;
+  }
+
+  .gsi-cmd-close,
+  .gsi-cmd-clear,
+  .gsi-cmd-shuffle,
+  .gsi-cmd-retry {
+    border: 1px solid ButtonText;
+    color: ButtonText;
+    background: ButtonFace;
+  }
+}

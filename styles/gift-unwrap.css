@@ -1,0 +1,635 @@
+/*
+ * Festive Gift Unwrap Gate — 100% opaque full-viewport tactile wrapper.
+ * Supports 5 distinct material overlays (embossed frame, tartan weave, halftone snow,
+ * satin ribbon cross, and letterpress cotton paper) and a flattened single-card note reveal.
+ */
+
+html[data-gift-gate="pending"] body {
+  overflow: hidden !important;
+}
+
+html[data-gift-gate="pending"] body > main,
+html[data-gift-gate="active"] body > main {
+  visibility: hidden;
+}
+
+html[data-gift-gate="pending"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1199;
+  background: var(--gift-pending-bg, #240811);
+}
+
+.gift-unwrap-gate,
+.gift-unwrap-gate *,
+.gift-unwrap-gate *::before,
+.gift-unwrap-gate *::after {
+  box-sizing: border-box;
+}
+
+.gift-unwrap-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  min-height: 100dvh;
+  background-color: var(--gift-pending-bg, #240811);
+  color: var(--gate-ink, #fbf4ec);
+  font-family: var(--gsi-ui-font, "Space Grotesk", sans-serif);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 1;
+  transition: opacity 220ms ease;
+}
+
+.gift-unwrap-gate:focus {
+  outline: none;
+}
+
+.gift-unwrap-gate.is-closing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Tactile material overlays per wrapper preset (strictly non-interactive) */
+.gift-unwrap-gate::before,
+.gift-unwrap-gate::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 1. Glühwein: Double-line embossed gilt corner frame */
+.gift-unwrap-gate[data-wrapper-preset="gluhwein"]::before {
+  inset: 14px;
+  border: 1px solid rgba(229, 184, 135, 0.28);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 5px transparent, inset 0 0 0 6px rgba(229, 184, 135, 0.12);
+}
+
+.gift-unwrap-gate[data-wrapper-preset="gluhwein"]::after {
+  inset: 22px;
+  background:
+    linear-gradient(to right, rgba(229, 184, 135, 0.55) 18px, transparent 18px) 0 0 / 100% 1.5px no-repeat,
+    linear-gradient(to left, rgba(229, 184, 135, 0.55) 18px, transparent 18px) 100% 0 / 100% 1.5px no-repeat,
+    linear-gradient(to right, rgba(229, 184, 135, 0.55) 18px, transparent 18px) 0 100% / 100% 1.5px no-repeat,
+    linear-gradient(to left, rgba(229, 184, 135, 0.55) 18px, transparent 18px) 100% 100% / 100% 1.5px no-repeat,
+    linear-gradient(to bottom, rgba(229, 184, 135, 0.55) 18px, transparent 18px) 0 0 / 1.5px 100% no-repeat,
+    linear-gradient(to bottom, rgba(229, 184, 135, 0.55) 18px, transparent 18px) 100% 0 / 1.5px 100% no-repeat,
+    linear-gradient(to top, rgba(229, 184, 135, 0.55) 18px, transparent 18px) 0 100% / 1.5px 100% no-repeat,
+    linear-gradient(to top, rgba(229, 184, 135, 0.55) 18px, transparent 18px) 100% 100% / 1.5px 100% no-repeat;
+}
+
+/* 2. Evergreen: Subtle stitched fabric border framing the tartan weave */
+.gift-unwrap-gate[data-wrapper-preset="evergreen"]::before {
+  inset: 12px;
+  border: 1px dashed rgba(217, 194, 134, 0.28);
+  border-radius: 12px;
+}
+
+/* 3. Black Ice: Frosted vignette edge + crystalline hairline frame */
+.gift-unwrap-gate[data-wrapper-preset="black-ice"]::before {
+  box-shadow: inset 0 0 90px rgba(156, 201, 240, 0.14);
+}
+
+/* 4. Tinsel: Satin gift-ribbon cross (vertical + horizontal champagne foil bands) */
+.gift-unwrap-gate[data-wrapper-preset="tinsel"]::before {
+  background: linear-gradient(
+    90deg,
+    transparent calc(50% - 26px),
+    rgba(236, 201, 126, 0.34) calc(50% - 26px),
+    rgba(236, 201, 126, 0.16) calc(50% - 24px),
+    rgba(255, 236, 184, 0.24) 50%,
+    rgba(236, 201, 126, 0.16) calc(50% + 24px),
+    rgba(236, 201, 126, 0.34) calc(50% + 26px),
+    transparent calc(50% + 26px)
+  );
+}
+
+.gift-unwrap-gate[data-wrapper-preset="tinsel"]::after {
+  background: linear-gradient(
+    180deg,
+    transparent calc(44% - 24px),
+    rgba(236, 201, 126, 0.32) calc(44% - 24px),
+    rgba(236, 201, 126, 0.14) calc(44% - 22px),
+    rgba(255, 236, 184, 0.22) 44%,
+    rgba(236, 201, 126, 0.14) calc(44% + 22px),
+    rgba(236, 201, 126, 0.32) calc(44% + 24px),
+    transparent calc(44% + 24px)
+  );
+}
+
+/* 5. Archival Frost: Debossed letterpress postcard double-rule frame */
+.gift-unwrap-gate[data-wrapper-preset="archival-frost"]::before {
+  inset: 14px;
+  border: 1px solid rgba(22, 25, 34, 0.16);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px rgba(22, 25, 34, 0.08);
+}
+
+.gift-gate-shell {
+  position: relative;
+  z-index: 1;
+  width: min(520px, 100%);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(22px, env(safe-area-inset-top)) 22px max(30px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Top bar: Chaperone logo left, clean × close button right */
+.gift-gate-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gift-gate-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--gate-ink, #fbf4ec);
+}
+
+.gift-gate-brand img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+}
+
+.gift-gate-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--gate-bar-border, rgba(251, 244, 236, 0.32));
+  background: var(--gate-bar-bg, rgba(251, 244, 236, 0.13));
+  color: var(--gate-ink, #fbf4ec);
+  font: 500 24px/1 var(--gsi-ui-font, "Space Grotesk", sans-serif);
+  cursor: pointer;
+  transition: transform 140ms ease, background 150ms ease, border-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gift-gate-close:hover {
+    border-color: var(--gate-ink, #fbf4ec);
+  }
+}
+
+.gift-gate-close:active {
+  transform: scale(0.95);
+}
+
+.gift-gate-close:focus-visible {
+  outline: 2px solid var(--gate-ink, #fbf4ec);
+  outline-offset: 2px;
+}
+
+/* Stages */
+.gift-stage {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.gift-stage[hidden] {
+  display: none;
+}
+
+.gift-sealed-copy {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 24px 8px;
+}
+
+.gift-gate-headline {
+  margin: 0;
+  max-width: 17ch;
+  font-family: var(--gsi-display-font, "Space Grotesk", sans-serif);
+  font-size: clamp(31px, 8.6vw, 48px);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+  color: var(--gate-ink, #fbf4ec);
+  text-wrap: balance;
+}
+
+.gift-gate-subtext {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(15px, 4vw, 17px);
+  line-height: 1.48;
+  color: var(--gate-muted, rgba(251, 244, 236, 0.76));
+  text-wrap: balance;
+}
+
+/* Single full-width Hold-to-Unwrap Bar */
+.gift-hold-area {
+  width: 100%;
+  padding-bottom: 6px;
+}
+
+.gift-hold-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 60px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gate-bar-border, rgba(251, 244, 236, 0.34));
+  background: var(--gate-bar-bg, rgba(251, 244, 236, 0.13));
+  color: var(--gate-ink, #fbf4ec);
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease;
+}
+
+.gift-hold-bar * {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+}
+
+.gift-hold-bar.is-holding {
+  transform: scale(0.985);
+  border-color: var(--gate-bar-fill, #fbf4ec);
+}
+
+.gift-hold-bar:focus-visible {
+  outline: 2px solid var(--gate-ink, #fbf4ec);
+  outline-offset: 3px;
+}
+
+.gift-hold-bar:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.gift-hold-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--gate-bar-fill, #fbf4ec);
+  transform-origin: left center;
+  transform: scaleX(var(--hold-progress, 0));
+  will-change: transform;
+}
+
+.gift-hold-bar:not(.is-holding):not(.is-complete) .gift-hold-fill {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gift-hold-label {
+  position: relative;
+  z-index: 1;
+  font: 700 15.5px/1 var(--gsi-ui-font, "Space Grotesk", sans-serif);
+  letter-spacing: -0.01em;
+}
+
+.gift-hold-label-base {
+  color: var(--gate-ink, #fbf4ec);
+}
+
+.gift-hold-label-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gate-bar-fill-ink, #240811);
+  clip-path: inset(0 calc((1 - var(--hold-progress, 0)) * 100%) 0 0);
+}
+
+.gift-hold-bar:not(.is-holding):not(.is-complete) .gift-hold-label-fill {
+  transition: clip-path 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Flattened Single-Card Post-Unwrap Reveal */
+.gift-revealed-stage {
+  justify-content: center;
+  animation: giftRevealFade 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes giftRevealFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gift-reveal-card {
+  width: 100%;
+  padding: 26px 24px 24px;
+  border-radius: 26px;
+  border: 1px solid var(--gate-bar-border, rgba(251, 244, 236, 0.28));
+  background: rgba(12, 10, 14, 0.56);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.34);
+}
+
+.gift-unwrap-gate[data-light="true"] .gift-reveal-card {
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 20px 44px rgba(22, 25, 34, 0.12);
+}
+
+.gift-reveal-track {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.gift-reveal-cover {
+  width: 84px;
+  height: 84px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--gate-bar-border, rgba(251, 244, 236, 0.24));
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+}
+
+.gift-reveal-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.gift-reveal-title {
+  margin: 0;
+  font-family: var(--gsi-display-font, "Space Grotesk", sans-serif);
+  font-size: clamp(20px, 5.2vw, 24px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--gate-ink, #fbf4ec);
+}
+
+.gift-reveal-artist {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--gate-muted, rgba(251, 244, 236, 0.76));
+}
+
+/* Breathing open note area — zero nested box border */
+.gift-reveal-note-section {
+  padding-top: 18px;
+  border-top: 1px solid var(--gate-bar-border, rgba(251, 244, 236, 0.2));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gift-reveal-note {
+  margin: 0;
+  font-family: var(--gsi-reading-font, "Space Grotesk", sans-serif);
+  font-size: 16.5px;
+  line-height: 1.62;
+  color: var(--gate-ink, #fbf4ec);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.gift-reveal-sender {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gate-accent, #e5b887);
+}
+
+.gift-reveal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gift-continue-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--gate-bar-fill, #fbf4ec);
+  background: var(--gate-bar-fill, #fbf4ec);
+  color: var(--gate-bar-fill-ink, #240811);
+  font: 700 15px/1 var(--gsi-ui-font, "Space Grotesk", sans-serif);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gift-continue-btn:hover {
+    opacity: 0.94;
+  }
+}
+
+.gift-continue-btn:active {
+  transform: scale(0.985);
+}
+
+.gift-continue-btn:focus-visible {
+  outline: 2px solid var(--gate-ink, #fbf4ec);
+  outline-offset: 3px;
+}
+
+.gift-peek-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--gate-bar-border, rgba(251, 244, 236, 0.28));
+  background: transparent;
+  color: var(--gate-ink, #fbf4ec);
+  font: 700 12px/1 var(--gsi-ui-font, "Space Grotesk", sans-serif);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: none;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.gift-peek-btn[hidden] {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gift-peek-btn:hover {
+    border-color: var(--gate-ink, #fbf4ec);
+    background: var(--gate-bar-bg, rgba(251, 244, 236, 0.1));
+  }
+}
+
+.gift-peek-btn:focus-visible {
+  outline: 2px solid var(--gate-ink, #fbf4ec);
+  outline-offset: 2px;
+}
+
+.gift-peek-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.gift-error-stage {
+  justify-content: space-between;
+}
+
+/* Standalone share.html fallback when opened without ?id= */
+body.share-room {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--gsi-mode-bg, #0d0d0f);
+  color: var(--gsi-mode-ink, #f6f1ea);
+  font-family: var(--gsi-ui-font, "Space Grotesk", sans-serif);
+}
+
+.share-fallback-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  box-sizing: border-box;
+}
+
+.share-fallback-card {
+  width: min(440px, 100%);
+  padding: 28px 24px;
+  border-radius: 20px;
+  border: 1px solid var(--gsi-mode-line, rgba(246, 241, 234, 0.2));
+  background: var(--gsi-mode-surface, rgba(18, 16, 23, 0.84));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.share-fallback-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  align-self: flex-start;
+  color: var(--gsi-mode-ink, #f6f1ea);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.share-fallback-brand img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+}
+
+.share-fallback-title {
+  margin: 0;
+  font-family: var(--gsi-display-font, "Space Grotesk", sans-serif);
+  font-size: clamp(26px, 6vw, 32px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.share-fallback-copy {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--gsi-mode-muted, rgba(246, 241, 234, 0.74));
+}
+
+.share-fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.share-fallback-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--gsi-mode-line, rgba(246, 241, 234, 0.24));
+  color: var(--gsi-mode-ink, #f6f1ea);
+  font: 700 13.5px/1 var(--gsi-ui-font, "Space Grotesk", sans-serif);
+  text-decoration: none;
+  box-shadow: none;
+}
+
+.share-fallback-link--primary {
+  background: var(--gsi-mode-ink, #f6f1ea);
+  border-color: var(--gsi-mode-ink, #f6f1ea);
+  color: var(--gsi-mode-bg, #0d0d0f);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .share-fallback-link:hover {
+    opacity: 0.88;
+  }
+}
+
+.share-fallback-link:focus-visible {
+  outline: 2px solid var(--gsi-mode-control, #e7c4ff);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-unwrap-gate,
+  .gift-revealed-stage,
+  .gift-hold-bar,
+  .gift-hold-fill,
+  .gift-hold-label-fill {
+    animation: none !important;
+    transition: none !important;
+  }
+}
